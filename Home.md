@@ -10,7 +10,7 @@ This repository contains the following projects:
 
 For each projects, we have the following package:
 
-* `di` - Koin dependency injection definitions
+* `di` - dependency injection definitions
 * `model`-  The weather model
 * `repository` - weather data repository components (retrofit/okhttp and local)
 * `util` - util classes & extensions
@@ -20,56 +20,41 @@ For each projects, we have the following package:
 
 The application is devided in 3 view:
 
-* `splash` - activity - search default location)
-* `result` - activity & fragments - Weather of teh day + next days (click on a weather to open it in detail view)
+* `splash` - activity - load default location
+* `result` - activity & fragments - Weather of the day + next days (click on a weather to open it in detail view)
 * `detail` - activity - Weather detail
 
 ### Tests
 
 The `fr.ekito.myweatherapp.mock.view` in `test` folder, contains Presenter/ViewModel mock tests
 
+
+## Kotlin Hot Stuffs
+
+### MVP
+
+### Intents Arguments
+
+### RxScheduler & with()
+
+### RxViewModel
+
+
 ## Part 1: MVP to MVVM with Arch Components
 
 Migrate app from MVP to MVVM with Android Architecture Components
 
-## Steps
-
-### 1. Preparing
-
-#### UIModel
+### 1. Preparing UI Models
 
 Write UIModel.kt file in `view` package
 Add content:
 
 ```kotlin
-open class UIModel()
-data class ErrorUIModel(val error : Throwable) : UIModel()
+open class State()
+data class ErrorState(val error : Throwable) : State()
 ```
 
-#### Converting a Presenter class to a ViewModel class
-
-* rename file from Presenter to ViewModel
-* remove contract & overrides
-* remove view variable
-* use `RxViewModel()` instead `RxPresenter()`
-
-#### Using your ViewModel in your Android View
-
-* remove old presenter property and replace with viewModel property : 
-
-```kotlin
-val viewModel : <YOUR_VIEWMODEL>  by viewModel()
-```
-
-* in given Activity/Fragment `onCreate/onViewCreated`: setup LiveData observer:
-
-```kotlin
-viewModel.<LiveData>.observe(this, Observer{ 
-	// Handle your UIModel here
-})
-```
-
-### 2. Detail View
+### 2. First migration : The detail view
 
 **TL;DR**
 
@@ -80,7 +65,7 @@ viewModel.<LiveData>.observe(this, Observer{
 * Write UI states with model:
 
 ```kotlin
-data class WeatherDetailUIModel(val weather : DailyForecastModel) : UIModel()
+data class WeatherDetailState(val weather : DailyForecastModel) : UIModel()
 ```
 
 * Update ViewModel to use UIModels
@@ -209,9 +194,9 @@ in SplashPresenterMockTest.kt
 * Write UIEvents, in `UIEvent.kt`:
 
 ```kotlin
-open class UIEvent()
-data class SearchLocationSucceed(val location : String) : UIEvent()
-data class SearchLocationFailed(val location : String, val error : Throwable) : UIEvent()
+open class Event()
+data class SearchLocationSucceed(val location : String) : Event()
+data class SearchLocationFailed(val location : String, val error : Throwable) : Event()
 ```
 
 * Write UI states with model:
