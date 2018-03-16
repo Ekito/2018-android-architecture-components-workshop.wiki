@@ -34,7 +34,7 @@ Migrate app from MVP to MVVM with Android Architecture Components
 
 ## Steps
 
-### 0. Prepare...
+### 0. Hot spots & prepare...
 
 ### 1. Weather Detail View
 
