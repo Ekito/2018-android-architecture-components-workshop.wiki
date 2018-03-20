@@ -47,8 +47,8 @@ In Package `util`
 	* `With` is an extension to help you write a Rx request directly with `SchedulerProvider`
 * MVVM
 	* `RxViewModel` is an abstract `ViewModel` which help you handle Rx disposable, with `launch { }` function
-	* SingleLiveEvent 
-* Arguments.kt
+	* SingleLiveEvent is a special LiveData component, that won't retain last published state
+* Arguments.kt help you declare intent argument as lazy val property
 
 ### Koin for dependency injection
 
@@ -101,18 +101,12 @@ class DetailViewModel : RxViewModel() {
 
 * We need to expose our ViewModel states. Let's write with the `states` **LiveData** property: `val states = MutableLiveData<State>()`
   
-* Now, update the `getDetail()` function to use the `states` property to write `WeatherDetailState`,`LoadingState` and `ErrorState`: `states.value = WeatherDetailState(...)` instead of calling MVP View
+* Now, update the `getDetail()` function to use the `states` property to write `WeatherDetailState`,`LoadingState` and `ErrorState` instead of calling MVP View.
 
 ```kotlin
-fun getDetail(id: String) {
-    states.value = LoadingState()
-    launch {
-        weatherRepository.getWeatherDetail(id).with(schedulerProvider).subscribe(
-            { detail ->
-                states.value = WeatherDetailState(detail)
-            }, { error -> states.value = ErrorState(error) })
-    }
-}
+states.value = LoadingState()
+states.value = WeatherDetailState(...)
+states.value = ErrorState()
 ```
 
 ### TODO - Update Koin configuration
@@ -147,7 +141,7 @@ viewModel.apply {
 }
 ```    
 
-* Listen for incoming states, and use the `When` pattern matching from Kotlin like follow:
+* Listen for incoming states, and use the `When` pattern matching from Kotlin to bind `ErrorState` and `WeatherDetailState`:
 
 ```kotlin
 viewModel.states.observe(this, Observer { state ->
@@ -161,6 +155,9 @@ viewModel.states.observe(this, Observer { state ->
 ``` 
 
 * Now we can call the `getWeather()` function, with `detailId` property
+
+**note:** *not all states from view are necessarely bound. The view decide to bind what it needs from the given ViewModel _contract_ (the inner State or Event of ViewModel)*
+
 
 
 ### TODO - DetailViewModelMockTest
@@ -226,9 +223,8 @@ This file contains generic events that can be used by ViewModel.
 ### TODO - SplashViewModel
 
 * Rename `SplashPresenter` class to `SplashViewModel`
-* Remove `SplashContract` file and overrides
-* Remove `view` property
-* `SplashViewModel` must now inherits from `RxViewModel()`
+* Remove `SplashContract` file and overrides and remove `view` property
+* Inherits from `RxViewModel()`
 * We keep our dependencies in constructor, as we will use Koin to inject it for us.
 
 ```kotlin
@@ -242,6 +238,7 @@ class SplashViewModel(
 * We need to expose our ViewModel evnts. Let's write with the `events` **SingleLiveEvent** property: `val events = SingleLiveEvent<Event>()`
 
 * Update the `getLastWeather()` function, to use the `events` SingleLiveEvent prooperty with `LoadingEvent`, `SuccessEvent` and `FailedEvent` events.
+
 
 
 ### TODO - Update Koin configuration
@@ -264,27 +261,27 @@ viewModel { SplashViewModel(get(), get(), get()) }
 
 ### TODO - SplashActivity
 
-We need to declare our ViewModel in `SplashActivity.kt` to call `getLastWeather()` and listen to events.
+We need to declare our ViewModel in `SplashActivity.kt` to call `getLastWeather()` and listen for events.
 
-* Remove onStart and onStop functions, overrides from Contract
+* Remove onStart and onStop functions, remove overrides from Contract
 * Let's use a ViewModel that is injected by constructor. Let's do it with Koin, and declare our viewModel property:
 
 ```kotlin
 private val viewModel by viewModel<SplashViewModel>()
 ```
 
-**_Note_**: the Koin `by viewModel<>` declaration is the equivalent to `ViewModelProviders.of(this).get(...)` in lazy version, with constructor injection
+**_Note_**: *the Koin `by viewModel<>()` declaration is the equivalent to `ViewModelProviders.of(this).get(...)` in lazy version, with constructor dependency injection*
 
-* In `onCreate` function, listen for incoming events on `viewModel.events`. Bind the 3 used events from the ViewModel: `viewModel.events.observe(this, Observer { event ->`
+* In `onCreate` function, listen for incoming events on `viewModel.events`. Bind the 3 used events from the ViewModel as follow:
 
 ```kotlin
 is LoadingEvent -> showIsLoading()
 is SuccessEvent -> showIsLoaded()
-is FailedEvent -> showError(event.error)
+is FailedEvent -> showError(...)
 ```    
 
 * And don't forget to call the `viewModel.getLastWeather()` function
-* Fix showError function, to use `viewModel` instead of `presenter`
+* Fix any use of `presenter` to `viewModel`
 
 
 ### TODO - SplashViewModelMockTest
@@ -295,7 +292,7 @@ Update the corresponding tests:
 * Uncomment `InstantTaskExecutorRule`
 * Rename `presenter` property to `viewModel`
 * Change type of `view` property to `Observer<Event>`
-* Update `before()` function to observe your viewModel (`viewModel.events.observeForever(view)`)
+* Update `before()` function to observe your viewModel
 * Update the tests using `ArgumentCaptor` to check the returned events 
 
 <br/>
@@ -308,7 +305,7 @@ Our last ViewModel will be shared by all components from Weather View. We will m
 ### TODO - Clean up
 
 * Remove `WeatherListPresenter`
-* Remove `WeatherListContract` & `WeatherHeaderContract` and overrides in `WeatherHeaderPresenter`
+* Remove `WeatherListContract` & `WeatherHeaderContract` and overrides in `WeatherHeaderPresenter` and `WeatherListPresenter`
 
 ### TODO - WeatherViewModel with States
 
@@ -332,24 +329,9 @@ data class WeatherListState(
     }
 ```  
 
-* Expose a flux of `State` with MutableLiveData property `states` 
+* Expose states with LiveData as a `states` property 
 * Update `getWeather()` function to use `states` with `LoadingState`, `WeatherListState` & `ErrorState`
-
-```kotlin
- fun getWeather() {
-    states.value = LoadingState()
-    launch {
-        val lastLocation = locationRepository.lastLocation
-        weatherRepository.getWeather(lastLocation)
-            .with(schedulerProvider)
-            .subscribe(
-                { weather -> states.value = WeatherListState.from(lastLocation, weather) },
-                { error -> states.value = ErrorState(error) })
-    }
-}
-```
-
-* Remove the `loadNewLocation()` function
+* Empty the `loadNewLocation()` function
 
 ### TODO - Update Koin configuration
 
@@ -376,80 +358,66 @@ viewModel { WeatherViewModel(get(), get(), get()) }
 
 ### TODO - WeatherActivity
 
+The `WeatherActivity` will be now responsible to launch the first call on `getWeather()`, and handle global error.
+
 * Declare the `WeatherViewModel` with Koin: `private val viewModel by viewModel<WeatherViewModel>()` 
-* Listen to states with the `viewModel`, and bind the `ErrorState` **only**
-
-```kotlin
-is ErrorState -> showError(state.error)
-``` 
-
+* Listen for states with from the `viewModel`, and bind the `ErrorState` **only** to `showError` function
 * Call the `getWeather()` fucntion from ViewModel
 
 
 ### TODO - WeatherListFragment
 
-* Remove overrides from `WeatherListContract` and `presenter` property
+The `WeatherListFragment` just need to bind incoming weather data
+
 * Remove onResume, onPause, showError
-* Declare the **SHARED** `WeatherViewModel` with Koin: `private val viewModel by sharedViewModel<WeatherViewModel>()` 
-* Listen to states with the `viewModel` in `onViewCreated` function, and bind the `WeatherViewModel.WeatherListState` **only**. Map list content `state.lasts` to `WeatherItem`:
+* Declare the **SHARED** ViewModel `WeatherViewModel` with: `private val viewModel by sharedViewModel<WeatherViewModel>()` 
+* Listen from `viewModel` states in `onViewCreated` function, and bind the `WeatherViewModel.WeatherListState` **only** to `showWeatherItemList` function. 
+
+You will need to map incoming list content (just use `lasts` property from `WeatherListState`) to `WeatherItem`:
 
 ```kotlin
-is WeatherViewModel.WeatherListState -> showWeatherItemList(state.lasts.map { WeatherItem.from(it) })
+is WeatherViewModel.WeatherListState -> showWeatherItemList(state.lasts.map { ... })
 ```
 
 ### TODO - WeatherHeaderFragment
 
 * Remove overrides from `WeatherHeaderContract` and `presenter` property
 * Remove onResume, onPause, showError
-* Declare the **SHARED** `WeatherViewModel` with Koin: `private val viewModel by sharedViewModel<WeatherViewModel>()` 
-* Listen to states with the `viewModel`, and bind the `WeatherViewModel.WeatherListState` **only**
-
-```kotlin
-is WeatherViewModel.WeatherListState -> showWeather(state.location,state.first)
-```
-
-* Create empty function `loadNewLocation(location : String)` in `WeatherViewModel`
+* Declare the **SHARED** `WeatherViewModel` with: `private val viewModel by sharedViewModel<WeatherViewModel>()` 
+* Listen from `viewModel` states, and bind the `WeatherViewModel.WeatherListState` **only** to `showWeather` function
+* Be sure to have the empty function `loadNewLocation(location : String)` in `WeatherViewModel`
 
 
 ### TODO - WeatherViewModel with Load Events
 
-Now we need to handle events, to inform our view that we try to reload a new weather from given location. We use events, to not push states and break actual views, but side events that let the UI decide what to do on given events.
+Now we need to handle events, to notify our view that we try to reload a new weather from given location. We use events and not states, because we won't break actual view if anything goes wrong. We use events that let the UI decide what to do.
 
-* Update the `WeatherViewModel`, to expose a `SingleLiveEvent<Event>` with a `events` property
-* Add the following events, at the end of the `WeatherViewModel` class:
+* Update the `WeatherViewModel` to expose a `SingleLiveEvent<Event>` with a `events` property
+* Add the following events at the end of the `WeatherViewModel` class:
 
 ```kotlin
 data class LoadingLocationEvent(val location: String) : Event()
 data class LoadLocationFailedEvent(val location: String, val error: Throwable) : Event()
 ```
 
-* Update a `loadNewLocation()` function to get weather for given location (`weatherRepository.getWeather(lastLocation)`), push `WeatherListState` if Ok but with sending `LoadingLocationEvent` and `LoadLocationFailedEvent`. You can will reuse/refactor the `getWeather()` function.
+* Write the `loadNewLocation()` function to get weather for given location and push `WeatherListState`. Events will be used: 
+	* `LoadingLocationEvent` at beginning of request
+	* `LoadLocationFailedEvent` if request failed
 
-```kotlin
-fun loadNewLocation(newLocation: String) {
-    events.value = LoadingLocationEvent(newLocation)
-    locationRepository.lastLocation = newLocation
-    launch {
-        weatherRepository.getWeather(newLocation)
-            .with(schedulerProvider)
-            .subscribe(
-                { weather -> states.value = WeatherListState.from(newLocation, weather) },
-                { error -> events.value = FailedEvent(error) })
-    }
-}
-```
+**_Note_**:*You can will reuse the `getWeather()` function*
+
 
 ### TODO - WeatherHeaderFragment with Load Events
 
 * Listen to events with the `viewModel`, and bind the `WeatherViewModel.LoadingLocationEvent` and `WeatherViewModel.LoadLocationFailedEvent` events:
 
 ```kotlin
-is WeatherViewModel.LoadingLocationEvent -> showLoadingLocation(event.location)
-is WeatherViewModel.LoadLocationFailedEvent -> showLocationSearchFailed(event.location, event.error)
+is WeatherViewModel.LoadingLocationEvent -> showLoadingLocation(...)
+is WeatherViewModel.LoadLocationFailedEvent -> showLocationSearchFailed(...)
 ```
 
 * Remove `showLocationSearchSucceed()`
-* Extract Snackbar show on loading, from `promptLocationDialog()` into:
+* Extract Snackbar usage from `promptLocationDialog()` to:
 
 ```kotlin
 fun showLoadingLocation(location: String) {
