@@ -1,7 +1,4 @@
 
-## Part 1: MVP to MVVM with Arch Components
-
-Migrate app from MVP to MVVM with Android Architecture Components
 
 ### Steps
 
