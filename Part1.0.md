@@ -9,6 +9,8 @@ Migrate app from MVP to MVVM with Android Architecture Components
 * [1.2 - ViewModel & Events with the Splash View](./Part1.2)
 * [1.3 - Shared ViewModel between Activity/Fragments, with the Weather View](./Part1.3)
 
+--
+
 ## Step 1.0 - Preparing
 
 This section describes existing content that can help you later in the steps below. Don"t hesitate to browse the source code 👍
