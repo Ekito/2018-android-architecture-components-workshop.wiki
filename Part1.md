@@ -2,26 +2,63 @@
 
 Migrate app from MVP to MVVM with Android Architecture Components
 
+
 # Steps
 
-## 0. Preparing stuffs
+## 0. Preparing
 
-### Kotlin hot spots
+This section describes existing content that can help you later in the steps below. Don"t hesitate to browse the source code 👍
+
+### Our domain data
+
+The application is using a `WeatherRepository` to retrieve weather for given location, in Rx mannner:  
+
+```kotlin
+interface WeatherRepository {
+    fun getWeather(location: String): Single<List<DailyForecastModel>>
+    fun getWeatherDetail(id: String): Single<DailyForecastModel>
+}
+```
+
+The `DailyForecastModel` is our main domain object, to present weather data:
+
+```kotlin
+data class DailyForecastModel(
+    val day: String,
+    val shortText: String,
+    val fullText: String,
+    val iconUrl: String,
+    val icon: String,
+    val temperature: Temperature,
+    val wind: Wind,
+    val humidity: Humidity
+)
+```
+
+### Some useful utils 
 
 In Package `util`
 
-* MVP - RxPresenter()
+* MVP
+	* `BasePresenter` & `BaseView` are the base contracts for MVP comoponents
+	* `RxPresenter` is an abstract Presenter to help you launch Rx disposable with `launch { }`  function, and handle it in disposables to be cleared on unsubscribe
 * Rx
-* Intent Arguments
-* MVVM - RxViewModel()
+	* `SchedulerProvider` is an asbtraction of Rx schedulers. `ApplicationSchedulerProvider` is an Android implementation 
+	* `With` is an extension to help you write a Rx request directly with `SchedulerProvider`
+* MVVM
+	* `RxViewModel` is an abstract `ViewModel` which help you handle Rx disposable, with `launch { }` function
+	* SingleLiveEvent 
+* Arguments.kt
 
 ### Koin for dependency injection
 
 Package `di` contains all the Koin dependency injection configuration
 
-```<Koin - cheat sheet>```
+You can check the Koin [cheat sheet](./koin_cheat_sheet) which gather essentials
 
-### TODO - Prepare View package
+<br/>
+
+### TODO - Prepare View States
 
 In package `view`, we will prepare the global states file. Write the following `States.kt`:
 
@@ -37,6 +74,9 @@ data class ErrorState(val error: Throwable) : State()
 ```
 
 This file describe generics states, that can be reused in ViewModel.
+
+<br/>
+<br/>
 
 ## 1. First ViewModel & LiveData with Weather Detail View
 

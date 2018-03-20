@@ -28,6 +28,10 @@ The application is devided in 3 view:
 
 The `fr.ekito.myweatherapp.mock.view` in `test` folder, contains Presenter/ViewModel mock tests
 
+### Git
+
+git history to follow steps ...
+
 ## [Part 1: MVP to MVVM with Arch Components](./Part1)
 
 Migrate app from MVP to MVVM with Android Architecture Components
