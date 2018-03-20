@@ -32,9 +32,16 @@ The `fr.ekito.myweatherapp.mock.view` in `test` folder, contains Presenter/ViewM
 
 git history to follow steps ...
 
-## [Part 1: MVP to MVVM with Arch Components](./Part1)
+## Part 1: MVP to MVVM with Arch Components
 
 Migrate app from MVP to MVVM with Android Architecture Components
+
+### Steps
+
+* [1.0 - Preparing](./Part1.0)
+* [1.1 - First ViewModel & LiveData with Weather Detail View](./Part1.1)
+* [1.2 - ViewModel & Events with the Splash View](./Part1.2)
+* [1.3 - Shared ViewModel between Activity/Fragments, with the Weather View](./Part1.3)
 
 
 ## [Part 2: Add database persistence with ROOM](./Part2)
