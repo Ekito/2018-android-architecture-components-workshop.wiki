@@ -9,9 +9,10 @@ Migrate app from MVP to MVVM with Android Architecture Components
 * [1.2 - ViewModel & Events with the Splash View](./Part1.2)
 * [1.3 - Shared ViewModel between Activity/Fragments, with the Weather View](./Part1.3)
 
---
+<br/>
+<br/>
 
-## Step 1.0 - Preparing
+## 1.0 - Preparing
 
 This section describes existing content that can help you later in the steps below. Don"t hesitate to browse the source code 👍
 
@@ -82,3 +83,7 @@ data class ErrorState(val error: Throwable) : State()
 This file describe generics states, that can be reused in ViewModel.
 
 
+<br/>
+<br/>
+
+### Next step: [1.1 - First ViewModel & LiveData with Weather Detail View](./Part1.1)

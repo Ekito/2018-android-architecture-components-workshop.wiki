@@ -9,7 +9,10 @@ Migrate app from MVP to MVVM with Android Architecture Components
 * [1.2 - ViewModel & Events with the Splash View](./Part1.2)
 * [1.3 - Shared ViewModel between Activity/Fragments, with the Weather View](./Part1.3)
 
-## Step 1.3 - Shared ViewModel between Activity/Fragments, with the Weather View
+<br/>
+<br/>
+
+## 1.3 - Shared ViewModel between Activity/Fragments, with the Weather View
 
 Our last ViewModel will be shared by all components from Weather View. We will make states that can be bound by WeatherActivity, WeatherHeaderFragment and WeatherListFragment.
 
@@ -156,4 +159,3 @@ From the `WeatherHeaderPresenterMockTest` class:
 * Uncomment `InstantTaskExecutorRule`
 * Update `before()` function to observe with `statesView` and `eventsView`
 * Update the tests using `ArgumentCaptor` to check the returned events 
-

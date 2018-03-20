@@ -10,7 +10,10 @@ Migrate app from MVP to MVVM with Android Architecture Components
 * [1.2 - ViewModel & Events with the Splash View](./Part1.2)
 * [1.3 - Shared ViewModel between Activity/Fragments, with the Weather View](./Part1.3)
 
-## Step 1.1 - First ViewModel & LiveData with Weather Detail View
+<br/>
+<br/>
+
+## 1.1 - First ViewModel & LiveData with Weather Detail View
 
 Our First View Model to migrate. Lets update the `DetailPresenter` class, in package `view/detail` to a ViewModel version.
 
@@ -121,3 +124,8 @@ Assert.assertEquals(LoadingState(), values[0])
 Assert.assertEquals(DetailViewModel.WeatherDetailState(weather), values[1])
 ```
 **note:** *InstantTaskExecutorRule makes your LiveData run instantly*
+
+<br/>
+<br/>
+
+### Next step: [1.2 - ViewModel & Events with the Splash View](./Part1.2)
