@@ -1,0 +1,149 @@
+
+## 3. Shared ViewModel between Activity/Fragments, with the Weather View
+
+Our last ViewModel will be shared by all components from Weather View. We will make states that can be bound by WeatherActivity, WeatherHeaderFragment and WeatherListFragment.
+
+### TODO - Clean up
+
+* Remove `WeatherListPresenter`
+* Remove `WeatherListContract` & `WeatherHeaderContract` and overrides in `WeatherHeaderPresenter` and `WeatherListPresenter`
+
+### TODO - WeatherViewModel with States
+
+* Rename `WeatherHeaderPresenter` to `WeatherViewModel`
+* Rename `getWeatherOfTheDay()` to `getWeather()`
+* Remove `view` property
+* Add the `WeatherListState` class at the end of the ViewModel:
+
+```kotlin
+data class WeatherListState(
+        val location: String,
+        val first: DailyForecastModel,
+        val lasts: List<DailyForecastModel>
+    ) : State() {
+        companion object {
+            fun from(location: String, list: List<DailyForecastModel>): WeatherListState {
+                return if (list.isEmpty()) error("weather list should not be empty")
+                else WeatherListState(location, list.first(), list.takeLast(list.size - 1))
+            }
+        }
+    }
+```  
+
+* Expose states with LiveData as a `states` property 
+* Update `getWeather()` function to use `states` with `LoadingState`, `WeatherListState` & `ErrorState`
+* Empty the `loadNewLocation()` function
+
+### TODO - Update Koin configuration
+
+In `app_module.kt`, replace the presenters configuration to one viewModel:
+
+From
+
+```kotlin
+// Presenter for ResultHeader View
+    factory {
+        WeatherHeaderPresenter(get(), get(), get()) as WeatherHeaderContract.Presenter
+    }
+// Presenter for ResultList View
+factory {
+    WeatherListPresenter(get(), get(), get()) as WeatherListContract.Presenter
+}
+```
+
+to
+
+```kotlin
+viewModel { WeatherViewModel(get(), get(), get()) }
+```
+
+### TODO - WeatherActivity
+
+The `WeatherActivity` will be now responsible to launch the first call on `getWeather()`, and handle global error.
+
+* Declare the `WeatherViewModel` with Koin: `private val viewModel by viewModel<WeatherViewModel>()` 
+* Listen for states with from the `viewModel`, and bind the `ErrorState` **only** to `showError` function
+* Call the `getWeather()` fucntion from ViewModel
+
+
+### TODO - WeatherListFragment
+
+The `WeatherListFragment` just need to bind incoming weather data
+
+* Remove onResume, onPause, showError
+* Declare the **SHARED** ViewModel `WeatherViewModel` with: `private val viewModel by sharedViewModel<WeatherViewModel>()` 
+* Listen from `viewModel` states in `onViewCreated` function, and bind the `WeatherViewModel.WeatherListState` **only** to `showWeatherItemList` function. 
+
+You will need to map incoming list content (just use `lasts` property from `WeatherListState`) to `WeatherItem`:
+
+```kotlin
+is WeatherViewModel.WeatherListState -> showWeatherItemList(state.lasts.map { ... })
+```
+
+### TODO - WeatherHeaderFragment
+
+* Remove overrides from `WeatherHeaderContract` and `presenter` property
+* Remove onResume, onPause, showError
+* Declare the **SHARED** `WeatherViewModel` with: `private val viewModel by sharedViewModel<WeatherViewModel>()` 
+* Listen from `viewModel` states, and bind the `WeatherViewModel.WeatherListState` **only** to `showWeather` function
+* Be sure to have the empty function `loadNewLocation(location : String)` in `WeatherViewModel`
+
+
+### TODO - WeatherViewModel with Load Events
+
+Now we need to handle events, to notify our view that we try to reload a new weather from given location. We use events and not states, because we won't break actual view if anything goes wrong. We use events that let the UI decide what to do.
+
+* Update the `WeatherViewModel` to expose a `SingleLiveEvent<Event>` with a `events` property
+* Add the following events at the end of the `WeatherViewModel` class:
+
+```kotlin
+data class LoadingLocationEvent(val location: String) : Event()
+data class LoadLocationFailedEvent(val location: String, val error: Throwable) : Event()
+```
+
+* Write the `loadNewLocation()` function to get weather for given location and push `WeatherListState`. Events will be used: 
+	* `LoadingLocationEvent` at beginning of request
+	* `LoadLocationFailedEvent` if request failed
+
+**_Note_**:*You can will reuse the `getWeather()` function*
+
+
+### TODO - WeatherHeaderFragment with Load Events
+
+* Listen to events with the `viewModel`, and bind the `WeatherViewModel.LoadingLocationEvent` and `WeatherViewModel.LoadLocationFailedEvent` events:
+
+```kotlin
+is WeatherViewModel.LoadingLocationEvent -> showLoadingLocation(...)
+is WeatherViewModel.LoadLocationFailedEvent -> showLocationSearchFailed(...)
+```
+
+* Remove `showLocationSearchSucceed()`
+* Extract Snackbar usage from `promptLocationDialog()` to:
+
+```kotlin
+fun showLoadingLocation(location: String) {
+    Snackbar.make(
+        weatherHeader,
+        getString(R.string.loading_location) + " $location ...",
+        Snackbar.LENGTH_LONG
+    )
+        .show()
+}
+```
+
+* Fix `showLocationSearchFailed()` to use viewModel
+
+
+### TODO - WeatherViewModelMockTest
+
+From the `WeatherHeaderPresenterMockTest` class:
+
+* Rename `WeatherHeaderPresenterMockTest` class to `WeatherViewModelMockTest`
+* Delete `WeatherListPresenterMockTest `
+* Rename `presenter` property to `viewModel`
+* Change type of `view` property to `Observer<State>`, and rename it `statesView`
+* Add a new view, `eventsView` of type `Observer<Event>` 
+* Uncomment `InstantTaskExecutorRule`
+* Update `before()` function to observe with `statesView` and `eventsView`
+* Update the tests using `ArgumentCaptor` to check the returned events 
+
