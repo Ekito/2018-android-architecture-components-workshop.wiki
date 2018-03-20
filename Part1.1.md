@@ -1,6 +1,16 @@
 
+## Part 1: MVP to MVVM with Arch Components
 
-## 1. First ViewModel & LiveData with Weather Detail View
+Migrate app from MVP to MVVM with Android Architecture Components
+
+### Steps
+
+* [1.0 - Preparing](./Part1.0)
+* [1.1 - First ViewModel & LiveData with Weather Detail View](./Part1.1)
+* [1.2 - ViewModel & Events with the Splash View](./Part1.2)
+* [1.3 - Shared ViewModel between Activity/Fragments, with the Weather View](./Part1.3)
+
+## Step 1.1 - First ViewModel & LiveData with Weather Detail View
 
 Our First View Model to migrate. Lets update the `DetailPresenter` class, in package `view/detail` to a ViewModel version.
 

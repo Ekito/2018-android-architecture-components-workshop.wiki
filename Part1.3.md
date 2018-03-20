@@ -1,5 +1,15 @@
+## Part 1: MVP to MVVM with Arch Components
 
-## 3. Shared ViewModel between Activity/Fragments, with the Weather View
+Migrate app from MVP to MVVM with Android Architecture Components
+
+### Steps
+
+* [1.0 - Preparing](./Part1.0)
+* [1.1 - First ViewModel & LiveData with Weather Detail View](./Part1.1)
+* [1.2 - ViewModel & Events with the Splash View](./Part1.2)
+* [1.3 - Shared ViewModel between Activity/Fragments, with the Weather View](./Part1.3)
+
+## Step 1.3 - Shared ViewModel between Activity/Fragments, with the Weather View
 
 Our last ViewModel will be shared by all components from Weather View. We will make states that can be bound by WeatherActivity, WeatherHeaderFragment and WeatherListFragment.
 

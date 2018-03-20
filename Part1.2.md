@@ -1,4 +1,15 @@
-## 2. ViewModel & Events with the Splash View
+## Part 1: MVP to MVVM with Arch Components
+
+Migrate app from MVP to MVVM with Android Architecture Components
+
+### Steps
+
+* [1.0 - Preparing](./Part1.0)
+* [1.1 - First ViewModel & LiveData with Weather Detail View](./Part1.1)
+* [1.2 - ViewModel & Events with the Splash View](./Part1.2)
+* [1.3 - Shared ViewModel between Activity/Fragments, with the Weather View](./Part1.3)
+
+## Step 1.2 - ViewModel & Events with the Splash View
 
 Our second View Model to migrate. The `SplashPresenter` class from package `view/splash`. But for this screen, we don"t want to keep the last state of the view. We want to reload it every time we open this view. We can't use LiveData as it will retain the last state of our view. Then we must use events, and more particularly the `SingleLiveEvent` type that make events over `LiveData`.
 
