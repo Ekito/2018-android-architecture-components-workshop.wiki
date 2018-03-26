@@ -98,7 +98,8 @@ Add following instances to Koin configuration:
 To finish writing our DAO:
 
 * Uncomment `room_test_modules.kt` file 
-* Uncomment `WeatherDAOTest.kt` file and write the following test:
+* Uncomment `WeatherDAOTest.kt` file 
+* Add the following test and check it's ok:
 
 ```kotlin
  @Test
@@ -116,46 +117,44 @@ To finish writing our DAO:
         Assert.assertEquals(entities, requestedEntities)
     }
 ```
+* Add following test:
+``kotlin
+ @Test
+    fun testFindLatest() {
+        val locationParis = "Paris"
+        val dateParis = Date()
+        val weatherParis = getWeatherAsEntities(locationParis, dateParis)
+        weatherDAO.saveAll(weatherParis)
 
-* Fix DAO for requests
+        val locationBerlin = "Berlin"
+        val dateBerlin = Date()
+        val weatherBerlin = getWeatherAsEntities(locationBerlin, dateBerlin)
+        weatherDAO.saveAll(weatherBerlin)
+
+        val locationTlse = "Toulouse"
+        val dateToulouse = Date()
+        val weatherToulouse = getWeatherAsEntities(locationTlse, dateToulouse)
+        weatherDAO.saveAll(weatherToulouse)
+
+        val result: WeatherEntity = weatherDAO.findLatestWeather().blockingGet().first()
+        val resultList = weatherDAO.findAllBy(result.location, result.date).blockingGet()
+
+        Assert.assertEquals(weatherToulouse, resultList)
+    }
+```
+
+* Fix the `WeatherDAO` for `findAllBy` function: `fun findAllBy(location: String, date: Date): Single<List<WeatherEntity>>` (@Query - get all weather entity for location and date)
+* Fix the `WeatherDAO` for `findLatestWeather` function: `fun findLatestWeather(): Single<List<WeatherEntity>>`(@Query - get latest weather entity)
+* Make `testFindLatest` pass
 
 
 ## 2.3 - Update the weather repository
 
-Rewrite repo with WeatherDAO:
+Now we can put all the Room components together to update our `WeatherRepository`
+
+### Rewrite `WeatherRepositoryImpl` with following version:
 
 ```kotlin
-package fr.ekito.myweatherapp.data.repository
-
-import fr.ekito.myweatherapp.data.datasource.room.WeatherDAO
-import fr.ekito.myweatherapp.data.datasource.room.WeatherEntity
-import fr.ekito.myweatherapp.data.datasource.webservice.WeatherWebDatasource
-import fr.ekito.myweatherapp.domain.DailyForecastModel
-import fr.ekito.myweatherapp.domain.getDailyForecasts
-import fr.ekito.myweatherapp.domain.getLocation
-import io.reactivex.Single
-import java.util.*
-
-/**
- * Weather repository
- */
-interface WeatherRepository {
-    /**
-     * Get weather from given location
-     * if location is null, get last weather or default
-     */
-    fun getWeather(location: String? = null): Single<List<DailyForecastModel>>
-
-    /**
-     * Get weather for given id
-     */
-    fun getWeatherDetail(id: String): Single<DailyForecastModel>
-}
-
-/**
- * Weather repository
- * Make use of WeatherWebDatasource & add some cache
- */
 class WeatherRepositoryImpl(
     private val weatherDatasource: WeatherWebDatasource,
     private val weatherDAO: WeatherDAO
@@ -202,12 +201,16 @@ class WeatherRepositoryImpl(
 }
 ```
 
-Fix Koin configuration:
+### TODO - Update Koin configuration:
+
+Just update the definition for the new constructor:
 
 ```kotlin
-// Weather Data Repository
+    // Weather Data Repository
     bean { WeatherRepositoryImpl(get(), get()) as WeatherRepository }
 ```
+
+### TODO - 
 
 Coment Unit test `WeatherRepositoryTest` and uncomment `WeatherRepositoryTest` android test.
 
