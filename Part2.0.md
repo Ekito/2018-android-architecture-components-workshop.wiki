@@ -10,28 +10,55 @@ Here, we will write our Room entity to store our weather data.
 
 ### TODO - Create the WeatherEntity
 
-* Create the `WeatherEntity` **data class**, in data/datasource/room package 
-* Copy all fields from `DailyForecastModel` and copy complex fields as simple fields
-* Add the `date` field, a `java.util.Date` field to timestamp the entity
-* Tag your class with `@Entity`, `tableName` as "weather"
-* Make the `id` field as the primary key.
+* Create the `WeatherEntity` **data class** in data/datasource/room package 
+* Copy all fields from `DailyForecastModel` and fields from complex types as *simple* fields
+* Add the `date` field (a `java.util.Date` field to timestamp the entity)
+* Tag your class with `@Entity` and use "weather" as `tableName` value 
+* Tag the `id` field the primary key.
 
 ### TODO - Map with WeatherEntity data
 
 We will need to map data:
 
-* Add a mapper function (in companion object method from `WeatherEntity`) to map a `DailyForecastModel` instance and a date to a `WeatherEntity`
+* Add a mapper function (**in companion object** from `WeatherEntity`) to map a `DailyForecastModel` instance and a date to a `WeatherEntity`
 
 ```kotlin
 data class WeatherEntity(...){
-    companion object {
-        fun from(model: DailyForecastModel, date: Date) = //Your mapping here
-    }
+    fun from(model: DailyForecastModel, date: Date) = WeatherEntity(
+            model.id,
+            model.location,
+            model.day,
+            model.shortText,
+            model.fullText,
+            model.iconUrl,
+            model.icon,
+            model.temperature.low,
+            model.temperature.high,
+            model.wind.kph,
+            model.wind.dir,
+            model.humidity.humidity,
+            date
+        )
 }
 ```
 
-* Add a mapper function in `DailyForecastModel` companion object section, add a mapper function to transform an `WeatherEntity` into `DailyForecastModel`
-* Add a mapper function, to map a `WeatherEntity` entity to `DailyForecastModel` instance
+* Add a mapper function in `DailyForecastModel` **companion object** section, to transform an `WeatherEntity` into `DailyForecastModel`
+
+```kotlin
+fun from(entity: WeatherEntity) = DailyForecastModel(
+            entity.location,
+            entity.day,
+            entity.shortText,
+            entity.fullText,
+            entity.iconUrl,
+            entity.icon,
+            Temperature(entity.temp_low, entity.temp_high),
+            Wind(entity.wind_kph, entity.wind_dir),
+            Humidity(entity.humidity),
+            entity.id
+        )
+```
+
 * Create the `Converters` class to help convert Date to Long types:
 
 ```kotlin
@@ -46,7 +73,7 @@ class Converters {
 
 ## 2.2 - Writing your Weather DAO and setup Room database
 
-Now, we need a DAO to work on our data.
+Now, we need a DAO component to work on our `WeatherEntity` data.
 
 ### TODO - Create the WeatherDAO
 
@@ -66,7 +93,7 @@ interface WeatherDAO {
 
 ### TODO - Create the WeatherDatabase
 
-Create the following `WeatherDatabase` **abstract class** to declare setup our Room database, and expose our DAO: 
+Create the `WeatherDatabase` **abstract class** to setup our Room database and expose our DAO: 
 
 
 ```kotlin
@@ -77,6 +104,9 @@ abstract class WeatherDatabase : RoomDatabase() {
     abstract fun weatherDAO(): WeatherDAO
 }
 ```
+
+* Add `weatherDAO()` **abstract function** which returns a WeatherDAO
+* Tag the `WeatherDatabase` class with `@TypeConverters` and class `Converters`
 
 ### TODO - Update dependency injection
 
@@ -93,15 +123,20 @@ Add following instances to Koin configuration:
     bean { get<WeatherDatabase>().weatherDAO() }
 ```
 
-### TODO - Write WeatherDAO requests
+### TODO - Complete WeatherDAO
 
 To complete our DAO, let's write the final functions:
 
 * Uncomment `room_test_modules.kt` file 
 * Uncomment `WeatherDAOTest.kt` file
+* Test `testSave` should pass
+
+
+Make test `testFindLatest` pass
+
 * Fix the `WeatherDAO` for `findAllBy` function: `fun findAllBy(location: String, date: Date): Single<List<WeatherEntity>>` (@Query - get all weather entity for location and date)
 * Fix the `WeatherDAO` for `findLatestWeather` function: `fun findLatestWeather(): Single<List<WeatherEntity>>`(@Query - get weather from weathers grouped by date and ordered by date)
-* Make `testFindLatest` pass
+
 
 
 ## 2.3 - Update the weather repository
