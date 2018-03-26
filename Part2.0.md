@@ -6,78 +6,34 @@ Making the weather app work with embedded database, using the Android Architectu
 
 ## 2.1 - The weather entity
 
-Write the `WeatherEntity` class, in data/datasource/room package. get all the fields from Weather + Complex fields as simple fields.
-Add the `date` field, a `java.util.Date` field to timestamp the entity.
+Here, we will write our Room entity to store our weather data.
 
-Field `id` is the primary key.
+* Create the `WeatherEntity` **data class**, in data/datasource/room package 
+* Copy all fields from `DailyForecastModel` and copy complex fields as simple fields
+* Add the `date` field, a `java.util.Date` field to timestamp the entity
+* Tag your class with `@Entity`, `tableName` as "weather"
+* Make the `id` field as the primary key.
 
-```kotlin
-@Entity(tableName = "weather")
-data class WeatherEntity(
-    @PrimaryKey
-    val id: String,
-    val location: String,
-    val day: String,
-    val shortText: String,
-    val fullText: String,
-    val iconUrl: String,
-    val icon: String,
-    val temp_low: String,
-    val temp_high: String,
-    val wind_kph: Int,
-    val wind_dir: String,
-    val humidity: Int,
-    val date: Date
-)
-```
+We will need to map data:
 
-Add a mapper function, to map a `DailyForecastModel` and a date to `WeatherEntity`
+* Add a mapper function (in companion object method from `WeatherEntity`) to map a `DailyForecastModel` instance and a date to a `WeatherEntity`
 
 ```kotlin
-@Entity(tableName = "weather")
-data class WeatherEntity(
-    @PrimaryKey
-    val id: String,
-    val location: String,
-    val day: String,
-    val shortText: String,
-    val fullText: String,
-    val iconUrl: String,
-    val icon: String,
-    val temp_low: String,
-    val temp_high: String,
-    val wind_kph: Int,
-    val wind_dir: String,
-    val humidity: Int,
-    val date: Date
-) {
+data class WeatherEntity(...){
     companion object {
-        fun from(model: DailyForecastModel, date: Date) = WeatherEntity(
-            model.id,
-            model.location,
-            model.day,
-            model.shortText,
-            model.fullText,
-            model.iconUrl,
-            model.icon,
-            model.temperature.low,
-            model.temperature.high,
-            model.wind.kph,
-            model.wind.dir,
-            model.humidity.humidity,
-            date
-        )
+        fun from(model: DailyForecastModel, date: Date)
     }
 }
 ```
 
-Add the `Converters` class, to help convert Date to Long.
+* Add a mapper function in `DailyForecastModel` companion object section, add a mapper function to transform an `WeatherEntity` into `DailyForecastModel`
+* Create the `Converters` class to help convert Date to Long types:
 
 ```kotlin
 class Converters {
     @TypeConverter
     fun fromTimestamp(value: Long?): Date? {
-        return if (value == null) null else Date(value)
+        return value?.let { Date(value) }
     }
 
     @TypeConverter
