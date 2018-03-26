@@ -13,21 +13,21 @@ Making the weather app work with embedded database using the Android Architectur
 
 ## 2.1 - The weather entity
 
-Here, we will write our Room entity to store our weather data.
+Wwe will write our Room entity to store our weather data.
 
 ### TODO - Create the WeatherEntity
 
-* Create the `WeatherEntity` **data class** in data/datasource/room package 
+* Create the `WeatherEntity` **data class** in `data/datasource/room` package 
 * Copy all fields from `DailyForecastModel` and fields from complex types as *simple* fields
-* Add the `date` field (a `java.util.Date` field to timestamp the entity)
-* Tag your class with `@Entity` and use "weather" as `tableName` value 
-* Tag the `id` field the primary key.
+* Add the `date` field (`java.util.Date`), to timestamp the entity
+* Tag your class with `@Entity` and use **"weather"** as `tableName` value 
+* Tag the `id` field as the **primary key**.
 
 ### TODO - Map with WeatherEntity data
 
 We will need to map data:
 
-* Add a mapper function (**in companion object** from `WeatherEntity`) to map a `DailyForecastModel` instance and a date to a `WeatherEntity`
+* Add a mapper function (**in companion object** from `WeatherEntity` class) to map a `DailyForecastModel` instance and a date to a `WeatherEntity`
 
 ```kotlin
 data class WeatherEntity(...){

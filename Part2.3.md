@@ -13,7 +13,7 @@ Now we can put all the Room components together to update our `WeatherRepository
 
 ### TODO - update the `WeatherRepositoryImpl` class
 
-Let's rewrite the `WeatherRepositoryImpl` class with following version (just replace the class with the following code):
+Let's rewrite the `WeatherRepositoryImpl` class with following version. Just replace the class with the code below, which uses `WeatherDAO` instead of local memory cache:
 
 ```kotlin
 class WeatherRepositoryImpl(
@@ -69,7 +69,7 @@ class WeatherRepositoryImpl(
 
 ### TODO - Update Koin configuration:
 
-Update the definition for the new `WeatherRepositoryImpl` constructor (add an additional `get()`):
+Update the definition for the new `WeatherRepositoryImpl` constructor (add an additional `get()` to fill dependency for constructor):
 
 ```kotlin
     // Weather Data Repository
@@ -78,9 +78,9 @@ Update the definition for the new `WeatherRepositoryImpl` constructor (add an ad
 
 ### TODO - Run last tests
 
-* Uncomment `WeatherRepositoryTest` from android test
+* Uncomment `WeatherRepositoryTest` from Android test
 * Comment Unit test `WeatherRepositoryTest` 
-* Run all tests
+* Run all tests from Android test `WeatherRepositoryTest`
 
 Make sure all tests are passing (Unit & Android)
 

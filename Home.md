@@ -28,6 +28,8 @@ The application is devided in 3 view:
 
 The `fr.ekito.myweatherapp.mock.view` in `test` folder, contains Presenter/ViewModel mock tests
 
+The `fr.ekito.myweatherapp` in `androidTest` folder, contains instrumented tests for Room (commented at start).
+
 ### Git
 
 git history to follow steps ...

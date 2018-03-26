@@ -10,11 +10,11 @@
 
 ## 2.2 - Writing your Weather DAO and setup Room database
 
-Now, we need a DAO component to retrieve our `WeatherEntity` data.
+Let's write a DAO component to retrieve our `WeatherEntity` data.
 
 ### TODO - Create the WeatherDAO
 
-Let's create the new `WeatherDAO` **interface** in our room package:
+Let's create the new `WeatherDAO` **interface** in our room package, with the following code:
 
 ```kotlin
 @Dao
@@ -30,8 +30,7 @@ interface WeatherDAO {
 
 ### TODO - Create the WeatherDatabase
 
-Create the `WeatherDatabase` **abstract class** also in our room package, to setup our Room database and expose our DAO: 
-
+To setup our Room database and expose our DAO, let's create the following `WeatherDatabase` **abstract class**:  
 
 ```kotlin
 @Database(entities = [WeatherEntity::class], version = 1)
@@ -39,8 +38,8 @@ abstract class WeatherDatabase : RoomDatabase() {
 }
 ```
 
-* Add `weatherDAO()` **abstract function** which returns a WeatherDAO
-* Tag the `WeatherDatabase` class with `@TypeConverters` and class `Converters`
+* Add `weatherDAO()` **abstract function** which just returns a WeatherDAO. This will expose our DAO
+* Tag the `WeatherDatabase` class with `@TypeConverters` and class `Converters`? This will add our Data converter
 
 _**note:**_ The `WeatherDatabase` is an asbtract class and expose DAO with abstract functions. Room will compile things for you, on compile time.
 
@@ -64,7 +63,7 @@ _**note:**_ This configuration update will bring a singleton instance for `Weath
 
 ### TODO - Complete WeatherDAO
 
-We need to complete our DAO, with final functions:
+Now, we need to complete our DAO with final functions:
 
 * Uncomment `room_test_modules.kt` file 
 * Uncomment `WeatherDAOTest.kt` file
@@ -75,6 +74,7 @@ Make test `testFindLatest` pass
 
 * Fix the `WeatherDAO` for `findAllBy` function: `fun findAllBy(location: String, date: Date): Single<List<WeatherEntity>>` (@Query - get all weather entity for location and date)
 * Fix the `WeatherDAO` for `findLatestWeather` function: `fun findLatestWeather(): Single<List<WeatherEntity>>`(@Query - get weather from weathers grouped by date and ordered by date)
+* All tests from `WeatherDAOTest.kt` should pass
 
 _**note:**_ `WeatherDAO` is now complete to be used with our *WeatherRepository*. 
 
