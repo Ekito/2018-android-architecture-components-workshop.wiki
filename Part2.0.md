@@ -100,7 +100,7 @@ To finish writing our DAO:
 * Uncomment `room_test_modules.kt` file 
 * Uncomment `WeatherDAOTest.kt` file
 * Fix the `WeatherDAO` for `findAllBy` function: `fun findAllBy(location: String, date: Date): Single<List<WeatherEntity>>` (@Query - get all weather entity for location and date)
-* Fix the `WeatherDAO` for `findLatestWeather` function: `fun findLatestWeather(): Single<List<WeatherEntity>>`(@Query - get weather from weathers grouped by location)
+* Fix the `WeatherDAO` for `findLatestWeather` function: `fun findLatestWeather(): Single<List<WeatherEntity>>`(@Query - get weather from weathers grouped by date and ordered by date)
 * Make `testFindLatest` pass
 
 
@@ -161,7 +161,7 @@ class WeatherRepositoryImpl(
 
 ### TODO - Update Koin configuration:
 
-Just fix the definition for the new constructor (add an additional `get()`):
+Just update the definition for the new `WeatherRepositoryImpl` constructor (add an additional `get()`):
 
 ```kotlin
     // Weather Data Repository
