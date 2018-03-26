@@ -1,4 +1,4 @@
-## Part 2: Add database persistence with ROOM
+## Part 2: Add database persistence with Room
 
 Making the weather app work with embedded database using the Android Architecture Room API
 

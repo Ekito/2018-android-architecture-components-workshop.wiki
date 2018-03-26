@@ -156,3 +156,6 @@ From the `WeatherHeaderPresenterMockTest` class:
 * Uncomment `InstantTaskExecutorRule`
 * Update `before()` function to observe with `statesView` and `eventsView`
 * Update the tests using `ArgumentCaptor` to check the returned events 
+
+
+### Next [Part 2: Add database persistence with Room](./Part2.1)
