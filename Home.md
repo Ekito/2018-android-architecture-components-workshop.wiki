@@ -44,14 +44,13 @@ Migrate app from MVP to MVVM with Android Architecture Components
 * [1.3 - Shared ViewModel between Activity/Fragments, with the Weather View](./Part1.3)
 
 
-## Part 2: Add database persistence with ROOM
+## Part 2: Add database persistence with Room
 
-Making the weather app persistent with ROOM
+Making the weather app work with embedded database, using the Android Architecture Room API
 
 ### Steps
 
-* [2.0 - Preparing](./Part2.0)
-* [2.1 - The weather entity]()
-* [2.2 - Setup your DAO and database]()
+* [2.1 - The weather entity](./Part2.0)
+* [2.2 - Writing the Weather DAO and setup Room database]()
 * [2.3 - Update the weather repository]()
 
