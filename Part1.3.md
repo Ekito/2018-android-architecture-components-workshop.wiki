@@ -157,5 +157,7 @@ From the `WeatherHeaderPresenterMockTest` class:
 * Update `before()` function to observe with `statesView` and `eventsView`
 * Update the tests using `ArgumentCaptor` to check the returned events 
 
+<br>
+<br>
 
 ### Next [Part 2: Add database persistence with Room](./Part2.1)
