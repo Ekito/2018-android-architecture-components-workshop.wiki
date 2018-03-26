@@ -83,4 +83,5 @@ _**note:**_ The `WeatherEntity ` is now complete allow mapping from and to `Dail
 
 <br>
 <br>
+
 ### Next [2.2 - Writing the Weather DAO and setup Room database](./Part2.2)
