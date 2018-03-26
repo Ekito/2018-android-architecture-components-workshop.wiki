@@ -6,7 +6,7 @@ Making the weather app work with embedded database using the Android Architectur
 
 * [2.1 - The weather entity](./Part2.1)
 * [2.2 - Writing the Weather DAO and setup Room database](./Part2.2))
-* [2.3 - Update the weather repository and Run](./Part2.3))
+* [2.3 - Update the weather repository and run](./Part2.3))
 
 <br>
 <br>
@@ -79,3 +79,8 @@ class Converters {
 ```
 
 _**note:**_ The `WeatherEntity ` is now complete allow mapping from and to `DailyForecatModel`. Our `Converters` will be used later in our database setup to convert data.
+
+
+<br>
+<br>
+### Next [2.2 - Writing the Weather DAO and setup Room database](./Part2.2)

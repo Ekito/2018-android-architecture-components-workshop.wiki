@@ -2,12 +2,12 @@
 
 * [2.1 - The weather entity](./Part2.1)
 * [2.2 - Writing the Weather DAO and setup Room database](./Part2.2))
-* [2.3 - Update the weather repository and Run](./Part2.3))
+* [2.3 - Update the weather repository and run](./Part2.3))
 
 <br>
 <br>
 
-## 2.3 - Update the weather repository
+## 2.3 - Update the weather repository and run
 
 Now we can put all the Room components together to update our `WeatherRepository`
 

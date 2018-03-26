@@ -3,7 +3,7 @@
 
 * [2.1 - The weather entity](./Part2.1)
 * [2.2 - Writing the Weather DAO and setup Room database](./Part2.2))
-* [2.3 - Update the weather repository and Run](./Part2.3))
+* [2.3 - Update the weather repository and run](./Part2.3))
 
 <br>
 <br>
@@ -79,3 +79,7 @@ Make test `testFindLatest` pass
 _**note:**_ `WeatherDAO` is now complete to be used with our *WeatherRepository*. 
 
 
+<br>
+<br>
+
+### Next [2.3 - Update the weather repository and run](./Part2.3)
