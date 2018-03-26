@@ -8,11 +8,15 @@ Making the weather app work with embedded database, using the Android Architectu
 
 Here, we will write our Room entity to store our weather data.
 
+### TODO - Create the WeatherEntity
+
 * Create the `WeatherEntity` **data class**, in data/datasource/room package 
 * Copy all fields from `DailyForecastModel` and copy complex fields as simple fields
 * Add the `date` field, a `java.util.Date` field to timestamp the entity
 * Tag your class with `@Entity`, `tableName` as "weather"
 * Make the `id` field as the primary key.
+
+### TODO - Map with WeatherEntity data
 
 We will need to map data:
 
@@ -42,7 +46,11 @@ class Converters {
 
 ## 2.2 - Writing your Weather DAO and setup Room database
 
-Write the `WeatherDAO` interface in room packae:
+Now, we need a DAO to work on our data.
+
+### TODO - Create the WeatherDAO
+
+Let's begin with the following `WeatherDAO` **interface** in our room package:
 
 ```kotlin
 @Dao
@@ -51,21 +59,15 @@ interface WeatherDAO {
     @Insert
     fun saveAll(entities: List<WeatherEntity>)
 
-    @Query("SELECT * FROM weather ORDER BY date DESC")
-    fun findAll(): Single<List<WeatherEntity>>
-
-    @Query("SELECT * FROM weather WHERE location = :location AND date = :date")
-    fun findAllBy(location: String, date: Date): Single<List<WeatherEntity>>
-
-    @Query("SELECT * FROM weather GROUP BY date ORDER BY date DESC LIMIT 1")
-    fun findLatestWeather(): Single<List<WeatherEntity>>
-
     @Query("SELECT * FROM weather WHERE id = :id")
     fun findWeatherById(id: String): Single<WeatherEntity>
 }
 ```
 
-The `WeatherDatabase` abstract class, expose `weatherDAO()` function with returned type `WeatherDAO` 
+### TODO - Create the WeatherDatabase
+
+Write the `WeatherDatabase` abstract class to declare setup our Room database, and expose our DAO: 
+
 
 ```kotlin
 @Database(entities = [WeatherEntity::class], version = 1)
@@ -76,8 +78,9 @@ abstract class WeatherDatabase : RoomDatabase() {
 }
 ```
 
+### TODO - Update dependency injection
 
-Add Koin configuration, to declare database and DAO instance:
+Add following instances to Koin configuration:
 
 ```kotlin
     // Room Database
@@ -86,11 +89,35 @@ Add Koin configuration, to declare database and DAO instance:
             .build()
     }
 
-    // Expose WeatherDAO directly
+    // Expose WeatherDAO
     bean { get<WeatherDatabase>().weatherDAO() }
 ```
 
-Uncomment `room_test_modules.kt` and `WeatherDAOTest`, and ensure it pass.
+### TODO - Write WeatherDAO requests
+
+To finish writing our DAO:
+
+* Uncomment `room_test_modules.kt` file 
+* Uncomment `WeatherDAOTest.kt` file and write the following test:
+
+```kotlin
+ @Test
+    fun testSave() {
+        val location = "Paris"
+
+        val now = Date()
+        val entities = getWeatherAsEntities(location, now)
+
+        weatherDAO.saveAll(entities)
+        val ids = entities.map { it.id }
+
+        val requestedEntities = ids.map { weatherDAO.findWeatherById(it).blockingGet() }
+
+        Assert.assertEquals(entities, requestedEntities)
+    }
+```
+
+* Fix DAO for requests
 
 
 ## 2.3 - Update the weather repository
