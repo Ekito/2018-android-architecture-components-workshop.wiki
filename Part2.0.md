@@ -98,53 +98,9 @@ Add following instances to Koin configuration:
 To finish writing our DAO:
 
 * Uncomment `room_test_modules.kt` file 
-* Uncomment `WeatherDAOTest.kt` file 
-* Add the following test and check it's ok:
-
-```kotlin
- @Test
-    fun testSave() {
-        val location = "Paris"
-
-        val now = Date()
-        val entities = getWeatherAsEntities(location, now)
-
-        weatherDAO.saveAll(entities)
-        val ids = entities.map { it.id }
-
-        val requestedEntities = ids.map { weatherDAO.findWeatherById(it).blockingGet() }
-
-        Assert.assertEquals(entities, requestedEntities)
-    }
-```
-* Add following test:
-``kotlin
- @Test
-    fun testFindLatest() {
-        val locationParis = "Paris"
-        val dateParis = Date()
-        val weatherParis = getWeatherAsEntities(locationParis, dateParis)
-        weatherDAO.saveAll(weatherParis)
-
-        val locationBerlin = "Berlin"
-        val dateBerlin = Date()
-        val weatherBerlin = getWeatherAsEntities(locationBerlin, dateBerlin)
-        weatherDAO.saveAll(weatherBerlin)
-
-        val locationTlse = "Toulouse"
-        val dateToulouse = Date()
-        val weatherToulouse = getWeatherAsEntities(locationTlse, dateToulouse)
-        weatherDAO.saveAll(weatherToulouse)
-
-        val result: WeatherEntity = weatherDAO.findLatestWeather().blockingGet().first()
-        val resultList = weatherDAO.findAllBy(result.location, result.date).blockingGet()
-
-        Assert.assertEquals(weatherToulouse, resultList)
-    }
-```
-
+* Uncomment `WeatherDAOTest.kt` file
 * Fix the `WeatherDAO` for `findAllBy` function: `fun findAllBy(location: String, date: Date): Single<List<WeatherEntity>>` (@Query - get all weather entity for location and date)
-* Fix the `WeatherDAO` for `findLatestWeather` function: `fun findLatestWeather(): Single<List<WeatherEntity>>`(@Query - get latest weather entity)
+* Fix the `WeatherDAO` for `findLatestWeather` function: `fun findLatestWeather(): Single<List<WeatherEntity>>`(@Query - get latest weather entity, from weather grouped by location)
 * Make `testFindLatest` pass
 
 
