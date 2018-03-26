@@ -50,7 +50,7 @@ Now, we need a DAO to work on our data.
 
 ### TODO - Create the WeatherDAO
 
-Let's begin with the following `WeatherDAO` **interface** in our room package:
+Let's create the new `WeatherDAO` **interface** in our room package:
 
 ```kotlin
 @Dao
@@ -66,7 +66,7 @@ interface WeatherDAO {
 
 ### TODO - Create the WeatherDatabase
 
-Write the `WeatherDatabase` abstract class to declare setup our Room database, and expose our DAO: 
+Create the following `WeatherDatabase` **abstract class** to declare setup our Room database, and expose our DAO: 
 
 
 ```kotlin
@@ -95,7 +95,7 @@ Add following instances to Koin configuration:
 
 ### TODO - Write WeatherDAO requests
 
-To finish writing our DAO:
+To complete our DAO, let's write the final functions:
 
 * Uncomment `room_test_modules.kt` file 
 * Uncomment `WeatherDAOTest.kt` file
