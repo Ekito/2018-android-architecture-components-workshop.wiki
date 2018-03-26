@@ -21,44 +21,23 @@ We will need to map data:
 ```kotlin
 data class WeatherEntity(...){
     companion object {
-        fun from(model: DailyForecastModel, date: Date)
+        fun from(model: DailyForecastModel, date: Date) = //Your mapping here
     }
 }
 ```
 
 * Add a mapper function in `DailyForecastModel` companion object section, add a mapper function to transform an `WeatherEntity` into `DailyForecastModel`
+* Add a mapper function, to map a `WeatherEntity` entity to `DailyForecastModel` instance
 * Create the `Converters` class to help convert Date to Long types:
 
 ```kotlin
 class Converters {
     @TypeConverter
-    fun fromTimestamp(value: Long?): Date? {
-        return value?.let { Date(value) }
-    }
+    fun fromTimestamp(value: Long?): Date? = value?.let { Date(value) }
 
     @TypeConverter
-    fun dateToTimestamp(date: Date?): Long? {
-        return date?.time
-    }
+    fun dateToTimestamp(date: Date?): Long? = date?.time
 }
-```
-
-Add a mapper function, from `WeatherEntity` to `DailyForecastModel`:
-
-```kotlin
-
-        fun from(entity: WeatherEntity) = DailyForecastModel(
-            entity.location,
-            entity.day,
-            entity.shortText,
-            entity.fullText,
-            entity.iconUrl,
-            entity.icon,
-            Temperature(entity.temp_low, entity.temp_high),
-            Wind(entity.wind_kph, entity.wind_dir),
-            Humidity(entity.humidity),
-            entity.id
-        )
 ```
 
 ## 2.2 - Writing your Weather DAO and setup Room database
