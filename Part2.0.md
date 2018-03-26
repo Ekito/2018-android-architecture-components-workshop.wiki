@@ -100,7 +100,7 @@ To finish writing our DAO:
 * Uncomment `room_test_modules.kt` file 
 * Uncomment `WeatherDAOTest.kt` file
 * Fix the `WeatherDAO` for `findAllBy` function: `fun findAllBy(location: String, date: Date): Single<List<WeatherEntity>>` (@Query - get all weather entity for location and date)
-* Fix the `WeatherDAO` for `findLatestWeather` function: `fun findLatestWeather(): Single<List<WeatherEntity>>`(@Query - get latest weather entity, from weather grouped by location)
+* Fix the `WeatherDAO` for `findLatestWeather` function: `fun findLatestWeather(): Single<List<WeatherEntity>>`(@Query - get weather from weathers grouped by location)
 * Make `testFindLatest` pass
 
 
@@ -108,7 +108,9 @@ To finish writing our DAO:
 
 Now we can put all the Room components together to update our `WeatherRepository`
 
-### Rewrite `WeatherRepositoryImpl` with following version:
+### TODO - update the `WeatherRepositoryImpl` class
+
+Rewrite `WeatherRepositoryImpl` with following version:
 
 ```kotlin
 class WeatherRepositoryImpl(
@@ -159,17 +161,18 @@ class WeatherRepositoryImpl(
 
 ### TODO - Update Koin configuration:
 
-Just update the definition for the new constructor:
+Just fix the definition for the new constructor (add an additional `get()`):
 
 ```kotlin
     // Weather Data Repository
     bean { WeatherRepositoryImpl(get(), get()) as WeatherRepository }
 ```
 
-### TODO - 
+### TODO - Run last tests
 
-Coment Unit test `WeatherRepositoryTest` and uncomment `WeatherRepositoryTest` android test.
+* Uncomment `WeatherRepositoryTest` from android test
+* Comment Unit test `WeatherRepositoryTest` 
 
-Make it pass
+Make sure all tests are passing
 
 
