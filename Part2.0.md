@@ -173,6 +173,6 @@ Just fix the definition for the new constructor (add an additional `get()`):
 * Uncomment `WeatherRepositoryTest` from android test
 * Comment Unit test `WeatherRepositoryTest` 
 
-Make sure all tests are passing
+Make sure all tests are passing (Unit & Android)
 
 
