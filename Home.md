@@ -34,6 +34,10 @@ The `fr.ekito.myweatherapp` in `androidTest` folder, contains instrumented tests
 
 git history to follow steps ...
 
+### Prepare your environment
+
+Checkout the first step and synchronize your project to download all needed dependencies
+
 ## Part 1: MVP to MVVM with Arch Components
 
 Migrate app from MVP to MVVM with Android Architecture Components
