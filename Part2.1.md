@@ -1,0 +1,81 @@
+## Part 2: Add database persistence with ROOM
+
+Making the weather app work with embedded database using the Android Architecture Room API
+
+### Steps
+
+* [2.1 - The weather entity](./Part2.1)
+* [2.2 - Writing the Weather DAO and setup Room database](./Part2.2))
+* [2.3 - Update the weather repository and Run](./Part2.3))
+
+<br>
+<br>
+
+## 2.1 - The weather entity
+
+Here, we will write our Room entity to store our weather data.
+
+### TODO - Create the WeatherEntity
+
+* Create the `WeatherEntity` **data class** in data/datasource/room package 
+* Copy all fields from `DailyForecastModel` and fields from complex types as *simple* fields
+* Add the `date` field (a `java.util.Date` field to timestamp the entity)
+* Tag your class with `@Entity` and use "weather" as `tableName` value 
+* Tag the `id` field the primary key.
+
+### TODO - Map with WeatherEntity data
+
+We will need to map data:
+
+* Add a mapper function (**in companion object** from `WeatherEntity`) to map a `DailyForecastModel` instance and a date to a `WeatherEntity`
+
+```kotlin
+data class WeatherEntity(...){
+    fun from(model: DailyForecastModel, date: Date) = WeatherEntity(
+            model.id,
+            model.location,
+            model.day,
+            model.shortText,
+            model.fullText,
+            model.iconUrl,
+            model.icon,
+            model.temperature.low,
+            model.temperature.high,
+            model.wind.kph,
+            model.wind.dir,
+            model.humidity.humidity,
+            date
+        )
+}
+```
+
+* Add a mapper function in `DailyForecastModel` **companion object** section, to transform an `WeatherEntity` into `DailyForecastModel`
+
+```kotlin
+fun from(entity: WeatherEntity) = DailyForecastModel(
+            entity.location,
+            entity.day,
+            entity.shortText,
+            entity.fullText,
+            entity.iconUrl,
+            entity.icon,
+            Temperature(entity.temp_low, entity.temp_high),
+            Wind(entity.wind_kph, entity.wind_dir),
+            Humidity(entity.humidity),
+            entity.id
+        )
+```
+
+* Create the `Converters` class to help convert Date to Long types:
+
+```kotlin
+class Converters {
+    @TypeConverter
+    fun fromTimestamp(value: Long?): Date? = value?.let { Date(value) }
+
+    @TypeConverter
+    fun dateToTimestamp(date: Date?): Long? = date?.time
+}
+```
+
+_**note:**_ The `WeatherEntity ` is now complete allow mapping from and to `DailyForecatModel`. Our `Converters` will be used later in our database setup to convert data.
