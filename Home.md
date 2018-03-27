@@ -1,46 +1,53 @@
 # Android Architecture & Architecture Components 
 
-## Weather App
+## The Weather App
 
 This repository contains the following projects:
 
-* `weatherapp` - WeatherApp in MVP style architecture
+* `weatherapp` - A cool Android Weather App
 
 ### Package structure
 
-For each projects, we have the following package:
+This project contains the following packages:
 
-* `di` - Koin dependency injection definitions
 * `model`-  The weather model
-* `repository` - weather data repository components (retrofit/okhttp and local)
-* `util` - util classes & extensions
 * `view` - the views of the app
+* `repository` - weather data repository components
+* `util` - util classes & extensions
+* `di` - Koin dependency injection definitions
 
 ### Views
 
-The application is devided in 3 view:
+The app is composed of 3 view:
 
-* `splash` - activity - search default location)
-* `weather` - activity & fragments - Weather of the day + next days (click on a weather to open it in detail view)
-* `detail` - activity - Weather detail
+* `splash` - the first screen of the app, that load last weather or default weather
+* `weather` - main screen of the app, displaying weather of the day and next days for the given location
+* `detail` - display one weather data day, choosen from weather view
 
 ### Tests
 
-The `fr.ekito.myweatherapp.mock.view` in `test` folder, contains Presenter/ViewModel mock tests
+Yes we have some tests :)
 
-The `fr.ekito.myweatherapp` in `androidTest` folder, contains instrumented tests for Room (commented at start).
+* Unit tests in `test` folder, contains Presenter/ViewModel mock tests
+* Android instrumented in `androidTest` folder, will be used for Room part
 
-### Git
+### Workshop exercices
+
+Follow carefully each exercice and read each step. **TODO sections** will contains what you will have to do in each part. 
+
+### Git steps & tags
 
 git history to follow steps ...
 
 ### Prepare your environment
 
-Checkout the first step and synchronize your project to download all needed dependencies
+Checkout the first step and synchronize your project to download all needed dependencies ...
 
-## Part 1: MVP to MVVM with Arch Components
+<br>
 
-Migrate app from MVP to MVVM with Android Architecture Components
+## Part 1: From MVP to MVVM with Architecture Components
+
+Migrate our MVP architectured app to MVVM with Android Architecture Components
 
 ### Steps
 
@@ -52,7 +59,7 @@ Migrate app from MVP to MVVM with Android Architecture Components
 
 ## Part 2: Add database persistence with Room
 
-Making the weather app work with embedded database using the Android Architecture Room API
+Make the weather app fully persistent using the Android Architecture Room API
 
 ### Steps
 

@@ -1,6 +1,6 @@
-## Part 1: MVP to MVVM with Arch Components
+## Part 1: From MVP to MVVM with Architecture Components
 
-Migrate app from MVP to MVVM with Android Architecture Components
+Migrate our MVP architectured app to MVVM with Android Architecture Components
 
 ### Steps
 
@@ -14,20 +14,11 @@ Migrate app from MVP to MVVM with Android Architecture Components
 
 ## 1.0 - Preparing
 
-This section describes existing content that can help you later in the steps below. Don"t hesitate to browse the source code 👍
+This first section describes existing content that can help you later in the next steps. Don"t hesitate to browse the source code 👍
 
 ### Our domain data
 
-The application is using a `WeatherRepository` to retrieve weather for given location, in Rx mannner:  
-
-```kotlin
-interface WeatherRepository {
-    fun getWeather(location: String): Single<List<DailyForecastModel>>
-    fun getWeatherDetail(id: String): Single<DailyForecastModel>
-}
-```
-
-The `DailyForecastModel` is our main domain object, to present weather data:
+The `DailyForecastModel` is our main domain object, to describe the weather data that we will use:
 
 ```kotlin
 data class DailyForecastModel(
@@ -42,12 +33,23 @@ data class DailyForecastModel(
 )
 ```
 
-### Some useful utils 
+The `WeatherRepository` is dedicated to retrieve weather for given location (use RxJava results):  
+
+```kotlin
+interface WeatherRepository {
+    // Get complete weather for location or default one
+    fun getWeather(location: String): Single<List<DailyForecastModel>>
+    // Get weather for given day
+    fun getWeatherDetail(id: String): Single<DailyForecastModel>
+}
+```
+
+### Also useful content 
 
 In Package `util`
 
 * MVP
-	* `BasePresenter` & `BaseView` are the base contracts for MVP comoponents
+	* `BasePresenter` & `BaseView` are the base contracts for MVP components
 	* `RxPresenter` is an abstract Presenter to help you launch Rx disposable with `launch { }`  function, and handle it in disposables to be cleared on unsubscribe
 * Rx
 	* `SchedulerProvider` is an asbtraction of Rx schedulers. `ApplicationSchedulerProvider` is an Android implementation 
@@ -59,15 +61,15 @@ In Package `util`
 
 ### Koin for dependency injection
 
-Package `di` contains all the Koin dependency injection configuration
+Package `di` contains all the Koin dependency injection configuration. This workshop gives all the necessary steps to configure your components ... and you will see, it's very easy to make dependency injection with Koin.
 
-You can check the Koin [cheat sheet](./koin_cheat_sheet) which gather essentials
+You can also check the [Koin cheat sheet](./koin_cheat_sheet) which gather essentials concepts and snippets.
 
 <br/>
 
 ### TODO - Prepare View States
 
-In package `view`, we will prepare the global states file. Write the following `States.kt`:
+We will prepare some generics states that we will use later. Write the following `States.kt` in package `view`:
 
 ```kotlin
 open class State
@@ -79,8 +81,6 @@ open class LoadingState : State() {
 
 data class ErrorState(val error: Throwable) : State()
 ```
-
-This file describe generics states, that can be reused in ViewModel.
 
 
 <br/>

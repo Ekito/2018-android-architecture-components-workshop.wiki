@@ -7,7 +7,6 @@
 * [1.3 - Shared ViewModel between Activity/Fragments, with the Weather View](./Part1.3)
 
 <br/>
-<br/>
 
 ## 1.2 - ViewModel & Events with the Splash View
 
