@@ -61,16 +61,16 @@ Add following instances to `weatherAppModule` configuration:
 
 _**note:**_ This configuration update will bring a singleton instance for `WeatherDatabase` and another singleton for `WeatherDAO`
 
-### TODO - Complete WeatherDAO
+### TODO - Complete WeatherDAO functions
 
-Now, we need to complete our DAO with final functions:
+We need to complete our DAO with final functions:
 
 * Uncomment `room_test_modules.kt` file 
 * Uncomment `WeatherDAOTest.kt` file
 * Test `testSave` should pass (comment `testFindLatest` to run it without compilation problem)
 
 
-Make test `testFindLatest` pass
+Make test `testFindLatest` pass:
 
 * Fix the `WeatherDAO` for `findAllBy` function: `fun findAllBy(location: String, date: Date): Single<List<WeatherEntity>>` (@Query - get all weather entity for location and date)
 * Fix the `WeatherDAO` for `findLatestWeather` function: `fun findLatestWeather(): Single<List<WeatherEntity>>`(@Query - get weather from weathers grouped by date and ordered by date)
@@ -79,7 +79,6 @@ Make test `testFindLatest` pass
 _**note:**_ `WeatherDAO` is now complete to be used with our *WeatherRepository*. 
 
 
-<br>
 <br>
 
 ### Next [2.3 - Update the weather repository and run](./Part2.3)

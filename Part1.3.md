@@ -7,11 +7,12 @@
 * [1.3 - Shared ViewModel between Activity/Fragments, with the Weather View](./Part1.3)
 
 <br/>
-<br/>
 
 ## 1.3 - Shared ViewModel between Activity/Fragments, with the Weather View
 
-Our last ViewModel will be shared by all components from Weather View. We will make states that can be bound by WeatherActivity, WeatherHeaderFragment and WeatherListFragment.
+The weather view displays all the weather data for current day and for next days. 
+
+We will write our last ViewModel as shared by all components from Weather View. We will make states and events that can be bound by WeatherActivity, WeatherHeaderFragment and WeatherListFragment.
 
 ### TODO - Clean up
 
@@ -19,6 +20,8 @@ Our last ViewModel will be shared by all components from Weather View. We will m
 * Remove `WeatherListContract` & `WeatherHeaderContract` and overrides in `WeatherHeaderPresenter` and `WeatherListPresenter`
 
 ### TODO - WeatherViewModel with States
+
+Let's begin our WeatherViewModel:
 
 * Rename `WeatherHeaderPresenter` to `WeatherViewModel`
 * Rename `getWeatherOfTheDay()` to `getWeather()`
@@ -78,7 +81,7 @@ The `WeatherActivity` will be now responsible to launch the first call on `getWe
 
 ### TODO - WeatherListFragment
 
-The `WeatherListFragment` just need to bind incoming weather data
+The `WeatherListFragment` just need to bind incoming weather data:
 
 * Remove onResume, onPause, showError
 * Declare the **SHARED** ViewModel `WeatherViewModel` with: `private val viewModel by sharedViewModel<WeatherViewModel>()` 
@@ -92,6 +95,8 @@ is WeatherViewModel.WeatherListState -> showWeatherItemList(state.lasts.map { ..
 
 ### TODO - WeatherHeaderFragment
 
+The header part will be bound to the ViewModel as follow:
+
 * Remove overrides from `WeatherHeaderContract` and `presenter` property
 * Remove onResume, onPause, showError
 * Declare the **SHARED** `WeatherViewModel` with: `private val viewModel by sharedViewModel<WeatherViewModel>()` 
@@ -101,7 +106,7 @@ is WeatherViewModel.WeatherListState -> showWeatherItemList(state.lasts.map { ..
 
 ### TODO - WeatherViewModel with Load Events
 
-Now we need to handle events, to notify our view that we try to reload a new weather from given location. We use events and not states, because we won't break actual view if anything goes wrong. We use events that let the UI decide what to do.
+We need to handle events to notify our view that we try to reload a new weather from given location. We use events to let the UI decide what to do on incoming event, and not change the entire UI.
 
 * Update the `WeatherViewModel` to expose a `SingleLiveEvent<Event>` with a `events` property
 * Add the following events at the end of the `WeatherViewModel` class:
@@ -119,6 +124,8 @@ data class LoadLocationFailedEvent(val location: String, val error: Throwable) :
 
 
 ### TODO - WeatherHeaderFragment with Load Events
+
+Let's update our `WeatherHeaderFragment` with events:
 
 * Listen to events with the `viewModel`, and bind the `WeatherViewModel.LoadingLocationEvent` and `WeatherViewModel.LoadLocationFailedEvent` events:
 
@@ -146,7 +153,7 @@ fun showLoadingLocation(location: String) {
 
 ### TODO - WeatherViewModelMockTest
 
-From the `WeatherHeaderPresenterMockTest` class:
+Let's update our tests. From the `WeatherHeaderPresenterMockTest` class:
 
 * Rename `WeatherHeaderPresenterMockTest` class to `WeatherViewModelMockTest`
 * Delete `WeatherListPresenterMockTest `
@@ -157,7 +164,6 @@ From the `WeatherHeaderPresenterMockTest` class:
 * Update `before()` function to observe with `statesView` and `eventsView`
 * Update the tests using `ArgumentCaptor` to check the returned events 
 
-<br>
 <br>
 
 ### Next [Part 2: Add database persistence with Room](./Part2.1)

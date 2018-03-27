@@ -9,13 +9,14 @@ Making the weather app work with embedded database using the Android Architectur
 * [2.3 - Update the weather repository and run](./Part2.3)
 
 <br>
-<br>
 
 ## 2.1 - The weather entity
 
-Wwe will write our Room entity to store our weather data.
+We will write a Room entity to store our weather data.
 
 ### TODO - Create the WeatherEntity
+
+Let's write the entity:
 
 * Create the `WeatherEntity` **data class** in `data/datasource/room` package 
 * Copy all fields from `DailyForecastModel` and fields from complex types as *simple* fields
@@ -80,8 +81,6 @@ class Converters {
 
 _**note:**_ The `WeatherEntity ` is now complete allow mapping from and to `DailyForecatModel`. Our `Converters` will be used later in our database setup to convert data.
 
-
-<br>
 <br>
 
 ### Next [2.2 - Writing the Weather DAO and setup Room database](./Part2.2)

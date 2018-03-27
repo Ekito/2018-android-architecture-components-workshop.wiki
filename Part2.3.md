@@ -5,11 +5,10 @@
 * [2.3 - Update the weather repository and run](./Part2.3)
 
 <br>
-<br>
 
 ## 2.3 - Update the weather repository and run
 
-Now we can put all the Room components together to update our `WeatherRepository`
+We are no ready! We can put all the Room components together to update our `WeatherRepository`
 
 ### TODO - update the `WeatherRepositoryImpl` class
 

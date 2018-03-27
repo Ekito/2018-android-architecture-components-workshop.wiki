@@ -13,6 +13,7 @@ This project contains the following packages:
 * `model`-  The weather model
 * `view` - the views of the app
 * `repository` - weather data repository components
+* `data` - contains the datasource of the app (remote web services, database ...)
 * `util` - util classes & extensions
 * `di` - Koin dependency injection definitions
 
