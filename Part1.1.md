@@ -17,15 +17,13 @@ Lets update the `DetailPresenter` class, in package `view/detail` to a ViewModel
 
 ### TODO - DetailViewModel
 
-Le's rework our Presenter as a ViewModel:
+Let's rework our Presenter as a ViewModel:
+
 * Rename `DetailPresenter` class to `DetailViewModel`
 * Remove `DetailContract` and its overrides
 * Remove `view` property
 * `DetailViewModel` must now inherits from `RxViewModel()`
-
-With standard ViewModel Architecture API, we can't inject directly our constructor. Then our constructor is reduced as its minimum.
-
-* Make dependencies as `lateinit var` properties:
+* Make constructor arguments as `lateinit var` properties:
 
 ```kotlin
 class DetailViewModel : RxViewModel() {
@@ -34,11 +32,9 @@ class DetailViewModel : RxViewModel() {
     lateinit var schedulerProvider: SchedulerProvider
 ```    
 
-* We want to provide `DailyForecastModel` data to our view state. Let's use a **data class**: `data class WeatherDetailState(val weather: DailyForecastModel) : State()` and declare it in the `DetailViewModel` class.
-
-* To expose our ViewModel states, let's write with the `states` property with **LiveData**: `val states = MutableLiveData<State>()`
-  
-* Now, update the `getDetail()` function to use the `states` property to write `WeatherDetailState`,`LoadingState` and `ErrorState` instead of calling MVP View.
+* Write a **data class** to represent our view state: `data class WeatherDetailState(val weather: DailyForecastModel) : State()` and declare it in the `DetailViewModel` class.
+* let's expose our states via a **LiveData** property called `states`: `val states = MutableLiveData<State>()`
+* Update the `getDetail()` function to use the `states` property to write `WeatherDetailState`,`LoadingState` and `ErrorState` instead of calling MVP View.
 
 ```kotlin
 states.value = LoadingState
@@ -47,6 +43,9 @@ states.value = ErrorState(...)
 ```
 
 **_note:_** LiveData property can be updated with `value` or `postValue`. This last is used when app is in background.
+
+**_note:_** ViewModel API is used here without any Koin dependency injection support
+
 
 ### TODO - Update Koin configuration
 
