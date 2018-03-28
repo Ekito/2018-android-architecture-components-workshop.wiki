@@ -69,7 +69,7 @@ You can also check the [Koin cheat sheet](./koin_cheat_sheet) which gather essen
 
 ### TODO - Prepare View States
 
-We will prepare some generics states that we will use later. Write the following `States.kt` in package `view`:
+Write the following `States.kt` file in package `view`:
 
 ```kotlin
 open class State
@@ -78,7 +78,6 @@ object LoadingState : State()
 
 data class ErrorState(val error: Throwable) : State()
 ```
-
 
 <br/>
 
