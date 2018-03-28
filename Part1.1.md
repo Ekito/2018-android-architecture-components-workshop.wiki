@@ -37,9 +37,9 @@ class DetailViewModel : RxViewModel() {
 * Now, update the `getDetail()` function to use the `states` property to write `WeatherDetailState`,`LoadingState` and `ErrorState` instead of calling MVP View.
 
 ```kotlin
-states.value = LoadingState()
+states.value = LoadingState
 states.value = WeatherDetailState(...)
-states.value = ErrorState()
+states.value = ErrorState(...)
 ```
 
 **_note:_** LiveData property can be updated with `value` or `postValue`. This last is used when app is in background.
@@ -92,7 +92,7 @@ viewModel.states.observe(this, Observer { state ->
 
 * Now we can call the `getWeather()` function, with `detailId` property
 
-**note:** *not all states are necessarely bound, it depends on our usage. The view decide to bind what it needs from the given ViewModel _contract_ (the inner State or Event of ViewModel)*
+**note:** *not all states are necessarily bound, it depends on our usage. The view decide to bind what it needs from the given ViewModel _contract_ (the inner State or Event of ViewModel)*
 
 
 
@@ -123,7 +123,7 @@ verify(view, times(2)).onChanged(arg.capture())
 val values = arg.allValues
 // Test obtained values in order
 Assert.assertEquals(2, values.size)
-Assert.assertEquals(LoadingState(), values[0])
+Assert.assertEquals(LoadingState, values[0])
 Assert.assertEquals(DetailViewModel.WeatherDetailState(weather), values[1])
 ```
 **note:** *InstantTaskExecutorRule makes your LiveData run instantly*
