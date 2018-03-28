@@ -28,6 +28,8 @@ interface WeatherDAO {
 }
 ```
 
+_**note:**_ we are using RxJava results as output of our DAO
+
 ### TODO - Create the WeatherDatabase
 
 To setup our Room database and expose our DAO, let's create the following `WeatherDatabase` **abstract class**:  
