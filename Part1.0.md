@@ -74,16 +74,12 @@ We will prepare some generics states that we will use later. Write the following
 ```kotlin
 open class State
 
-open class LoadingState : State() {
-    override fun equals(other: Any?): Boolean = other is LoadingState
-    override fun hashCode(): Int = javaClass.hashCode()
-}
+object LoadingState : State()
 
 data class ErrorState(val error: Throwable) : State()
 ```
 
 
-<br/>
 <br/>
 
 ### Next step: [1.1 - First ViewModel & LiveData with Weather Detail View](./Part1.1)
