@@ -28,7 +28,7 @@ interface WeatherDAO {
 }
 ```
 
-_**note:**_ we are using RxJava results as output of our DAO
+_**note:**_ we are directly using RxJava as output types of our DAO
 
 ### TODO - Create the WeatherDatabase
 
