@@ -17,11 +17,15 @@ Lets update the `DetailPresenter` class, in package `view/detail` to a ViewModel
 
 ### TODO - DetailViewModel
 
+Le's rework our Presenter as a ViewModel:
 * Rename `DetailPresenter` class to `DetailViewModel`
-* Remove `DetailContract` file and overrides on `DetailViewModel`
+* Remove `DetailContract` and its overrides
 * Remove `view` property
 * `DetailViewModel` must now inherits from `RxViewModel()`
-* With standard ViewModel Architecture API, we can't inject directly our constructor. Then our constructor is reduced as its minimum, and dependencies are expressed as `lateinit var` properties to be later filled:
+
+With standard ViewModel Architecture API, we can't inject directly our constructor. Then our constructor is reduced as its minimum.
+
+* Make dependencies as `lateinit var` properties:
 
 ```kotlin
 class DetailViewModel : RxViewModel() {
