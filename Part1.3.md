@@ -14,6 +14,8 @@ The weather view displays all the weather data for current day and for next days
 
 We will write our last ViewModel as shared by all components from Weather View. We will make states and events that can be bound by WeatherActivity, WeatherHeaderFragment and WeatherListFragment.
 
+## WeatherViewModel and States
+
 ### TODO - Clean up
 
 * Remove `WeatherListPresenter`
@@ -103,6 +105,7 @@ The header part will be bound to the ViewModel as follow:
 * Listen from `viewModel` states, and bind the `WeatherViewModel.WeatherListState` **only** to `showWeather` function
 * Be sure to have the empty function `loadNewLocation(location : String)` in `WeatherViewModel`
 
+## WeatherViewModel and Events
 
 ### TODO - WeatherViewModel with Load Events
 
