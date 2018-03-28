@@ -24,15 +24,9 @@ In package `view`, we will prepare the generics events to reuse later. Write the
 ```kotlin
 open class Event
 
-class LoadingEvent : Event() {
-    override fun equals(other: Any?) = other is LoadingEvent
-    override fun hashCode() = javaClass.hashCode()
-}
+object LoadingEvent : Event()
 
-class SuccessEvent : Event() {
-    override fun equals(other: Any?) = other is SuccessEvent
-    override fun hashCode() = javaClass.hashCode()
-}
+object SuccessEvent : Event()
 
 data class FailedEvent(val error: Throwable) : Event()
 ```
