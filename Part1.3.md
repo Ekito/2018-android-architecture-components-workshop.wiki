@@ -55,9 +55,9 @@ From
 
 ```kotlin
 // Presenter for ResultHeader View
-    factory {
-        WeatherHeaderPresenter(get(), get(), get()) as WeatherHeaderContract.Presenter
-    }
+factory {
+    WeatherHeaderPresenter(get(), get(), get()) as WeatherHeaderContract.Presenter
+}
 // Presenter for ResultList View
 factory {
     WeatherListPresenter(get(), get(), get()) as WeatherListContract.Presenter
