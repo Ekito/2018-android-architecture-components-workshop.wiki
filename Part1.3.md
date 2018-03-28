@@ -170,6 +170,8 @@ fun showLoadingLocation(location: String) {
 
 * Fix `showLocationSearchFailed()` to use viewModel
 
+**_Note_**: *the `WeatherListState` is already catched to be displayed*
+
 
 ### TODO - WeatherViewModelMockTest
 
