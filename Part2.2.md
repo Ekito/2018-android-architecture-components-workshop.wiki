@@ -92,7 +92,7 @@ Fix the `testFindLatest()` test:
 
 **All Android tests and unit tests should pass**
 
-_**note:**_ variable affectation is `<column> = :<variable>`
+_**note:**_ SQL variable affectation is `<column> = :<variable>`
 
 
 <br>
