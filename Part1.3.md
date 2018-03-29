@@ -179,8 +179,8 @@ fun showLoadingLocation(location: String) {
 
 Let's update our tests. From the `WeatherHeaderPresenterMockTest` class:
 
+* Delete `WeatherListPresenterMockTest`
 * Rename `WeatherHeaderPresenterMockTest` class to `WeatherViewModelMockTest`
-* Delete `WeatherListPresenterMockTest `
 * Rename `presenter` property to `viewModel`
 * Change type of `view` property to `Observer<State>`, and rename it `statesView`
 * Add a new view, `eventsView` of type `Observer<Event>` 
