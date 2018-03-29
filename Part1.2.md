@@ -12,9 +12,11 @@
 
 The splash view is displayed only once at app start, to preload the weather to display. 
 
-Here we target the `SplashPresenter` class from package `view/splash`. We want to reload it every time we open this view. The, we can't use LiveData as it will retain the last state of our view. 
+We want to reload data with our splash screen it every time we open this view. Thus, we can't use LiveData as it will retain the last state of our view. 
 
 That's why we need a more *transient* way of pushing LiveData. An **event** is a particular LiveData type:  `SingleLiveEvent` represents a type of stream, that don't retain last state.
+
+Let's go with the `SplashPresenter` class from package `view/splash`.
 
 ### TODO - Prepare Events
 
