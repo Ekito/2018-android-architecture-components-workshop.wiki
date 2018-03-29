@@ -81,7 +81,7 @@ viewModel.apply {
 }
 ```    
 
-* Listen for incoming states and use the Kotlin `When` pattern matching to bind `ErrorState` and `WeatherDetailState`:
+* Now let's observe our `viewModel` for incoming states. We use the Kotlin `When` pattern matching to bind `ErrorState` and `WeatherDetailState`:
 
 ```kotlin
 viewModel.states.observe(this, Observer { state ->
@@ -94,7 +94,7 @@ viewModel.states.observe(this, Observer { state ->
 	})
 ``` 
 
-* Now we can call the `getWeather()` function, with `detailId` property
+* Finally, call the `getWeather()` function from `viewModel`, with `detailId` property
 
 **note:** *not all states are necessarily bound, it depends on our usage. The view decide to bind what it needs from the given ViewModel _contract_ (the inner State or Event of ViewModel)*
 
