@@ -52,6 +52,8 @@ the project contains the following Git tags:
 
 Start your project from `master` branch. And make a new branch for your work.
 
+Each exercise has its own git commit.
+
 ## Part 1: From MVP to MVVM with Architecture Components
 
 Migrate our MVP architectured app to MVVM with Android Architecture Components
