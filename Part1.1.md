@@ -118,7 +118,8 @@ Let's update the `before()` function to setup your dependency:
 
 * Also make the `view` observe the ViewModel with `observeForever` function: `viewModel.states.observeForever(view)`  
 * Uncomment the `InstantTaskExecutorRule` rule (this will help use the Architecture Components with unit tests)
-* Test that we have been notified on our `view` with an `ArgumentCaptor`:
+
+Now update the tests to check that `view` has been notified with an `ArgumentCaptor`:
 
 ```kotlin
 // setup ArgumentCaptor
