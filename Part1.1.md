@@ -65,7 +65,7 @@ We need to declare our ViewModel in `DetailActivity.kt` in order to use the `get
 
 * Remove overrides from `DetailContract` 
 * Remove onStart, onStop functions and `presenter` property
-* In `onCreate()` function, declare the `DetailViewModel` ViewModel:
+* In `onCreate()` function, declare the `DetailViewModel` ViewModel with `ViewModelProviders`:
 
 ```kotlin
 val viewModel = ViewModelProviders.of(this).get(DetailViewModel::class.java)
