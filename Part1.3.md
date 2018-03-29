@@ -14,6 +14,8 @@ The weather view displays all the weather data for current day and for next days
 
 We will write a shared ViewModel for all components from Weather View (WeatherActivity, WeatherHeaderFragment and WeatherListFragment). For this, we will use states and events.
 
+<br/>
+
 ## WeatherViewModel and weather data states
 
 ### TODO - Clean up
@@ -22,6 +24,8 @@ Make some clean up:
 
 * Remove `WeatherListPresenter`
 * Remove `WeatherListContract` & `WeatherHeaderContract` and overrides in `WeatherHeaderPresenter` and `WeatherListPresenter`
+
+<br/>
 
 ### TODO - WeatherViewModel with States
 
@@ -51,6 +55,8 @@ data class WeatherListState(
 * Update `getWeather()` function to use `states` with `LoadingState`, `WeatherListState` & `ErrorState`
 * Empty the `loadNewLocation()` function (we don't need it for now)
 
+<br/>
+
 ### TODO - Update Koin configuration
 
 In `app_module.kt`, jst replace the presenters configuration to viewModel declaration:
@@ -74,6 +80,8 @@ to
 viewModel { WeatherViewModel(get(), get(), get()) }
 ```
 
+<br/>
+
 ### TODO - WeatherActivity
 
 The `WeatherActivity` is now responsible to launch the call on `getWeather()`, and handle global error. The `WeatherViewModel` will retain weather data for all other parts of the view. 
@@ -82,6 +90,7 @@ The `WeatherActivity` is now responsible to launch the call on `getWeather()`, a
 * Listen for states with from the `viewModel`, and bind the `ErrorState` **only** to `showError` function
 * Call the `getWeather()` fucntion from ViewModel
 
+<br/>
 
 ### TODO - WeatherListFragment
 
@@ -101,6 +110,8 @@ You will need to map incoming list content (just use `lasts` property from `Weat
 ```kotlin
 is WeatherViewModel.WeatherListState -> showWeatherItemList(state.lasts.map { ... })
 ```
+
+<br/>
 
 ### TODO - WeatherHeaderFragment
 
@@ -142,6 +153,7 @@ data class LoadLocationFailedEvent(val location: String, val error: Throwable) :
 
 **_Note_**:*You can will reuse the `getWeather()` function*
 
+<br/>
 
 ### TODO - WeatherHeaderFragment with loding events
 
@@ -172,6 +184,7 @@ fun showLoadingLocation(location: String) {
 
 **_Note_**: *the `WeatherListState` is already catched to be displayed*
 
+<br/>
 
 ### TODO - WeatherViewModelMockTest
 
@@ -187,5 +200,9 @@ Let's update our tests. From the `WeatherHeaderPresenterMockTest` class:
 * Update the tests using `ArgumentCaptor` to check the returned events 
 
 <br>
+
+**Checks that all your tests are passing**
+
+<br/>
 
 ### Next [Part 2: Add database persistence with Room](./Part2.1)
