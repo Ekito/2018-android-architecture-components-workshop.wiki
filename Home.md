@@ -46,9 +46,7 @@ Checkout the first step and synchronize your project to download all needed depe
 
 the project contains the following Git tags:
 
-* START
 * PART_1
-* END_PART_1
 * PART_2
 * END_PART_2
 
