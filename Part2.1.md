@@ -14,6 +14,8 @@ Making the weather app work with embedded database using the Android Architectur
 
 We will write a Room entity to store our weather data.
 
+<br>
+
 ### TODO - Create the WeatherEntity
 
 Let's write the entity:
@@ -23,6 +25,8 @@ Let's write the entity:
 * Add the `date` field (`java.util.Date`), to timestamp the entity
 * Tag your class with `@Entity` and use **"weather"** as `tableName` value 
 * Tag the `id` field as the **primary key**.
+
+<br>
 
 ### TODO - Map with WeatherEntity data
 
