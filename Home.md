@@ -32,6 +32,10 @@ Yes, we have some tests :)
 * Unit tests in `test` folder, contains Presenter/ViewModel mock tests
 * Android instrumented in `androidTest` folder, will be used for Room part
 
+<br>
+
+## The Workshop
+
 ### Workshop exercises
 
 Follow carefully each exercise and read each step. **_TODO sections_** will contain what you will have to do in each part. 
