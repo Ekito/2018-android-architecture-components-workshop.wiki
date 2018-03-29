@@ -133,7 +133,6 @@ Assert.assertEquals(2, values.size)
 Assert.assertEquals(LoadingState, values[0])
 Assert.assertEquals(DetailViewModel.WeatherDetailState(weather), values[1])
 ```
-**note:** *InstantTaskExecutorRule makes your LiveData run instantly*
 
 <br/>
 
