@@ -9,6 +9,11 @@
 
 <br/>
 
+![](./img/detail_vm.png)
+
+<br>
+
+
 ## 1.1 - First ViewModel & LiveData with Weather Detail View
 
 We will begin to work with the *detail* view. This view simply displays weather hat has been chosen from weather view.

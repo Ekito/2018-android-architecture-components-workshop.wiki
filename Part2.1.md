@@ -10,6 +10,10 @@ Make the weather app fully persistent using the Android Architecture Room API
 
 <br>
 
+![](./img/database.png)
+
+<br>
+
 ## 2.1 - The weather entity
 
 We will write a Room entity to store our weather data.
