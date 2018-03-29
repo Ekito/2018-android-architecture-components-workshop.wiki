@@ -36,18 +36,17 @@ data class FailedEvent(val error: Throwable) : Event()
 
 ### TODO - SplashViewModel
 
-From package `splash`:
+In package `splash`:
 
 * Rename `SplashPresenter` class to `SplashViewModel`
-* Remove `SplashContract` file and overrides and remove `view` property
+* Remove `SplashContract` file, overrides and remove `view` property
 * Inherits from `RxViewModel()`
-* We keep our **dependencies in constructor**, as we will use Koin to inject it for us.
+* Keep **dependencies in constructor**, as we will use Koin to inject it for us.
 
 ```kotlin
 class SplashViewModel(
     private val weatherRepository: WeatherRepository,
-    private val schedulerProvider: SchedulerProvider,
-    private val locationRepository: LocationRepository
+    private val schedulerProvider: SchedulerProvider
 ) : RxViewModel() {
 ```
 
