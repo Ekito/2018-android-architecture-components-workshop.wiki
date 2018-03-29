@@ -44,9 +44,15 @@ Checkout the first step and synchronize your project to download all needed depe
 
 ### Git steps & tags
 
-git history to follow steps ...
+the project contains the following Git tags:
 
-<br>
+* START
+* PART_1
+* END_PART_1
+* PART_2
+* END_PART_2
+
+Start your project from `master` branch. And make a new branch for your work.
 
 ## Part 1: From MVP to MVVM with Architecture Components
 
