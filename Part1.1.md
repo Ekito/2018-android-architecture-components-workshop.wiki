@@ -71,11 +71,11 @@ We need to declare our ViewModel in `DetailActivity.kt` in order to use the `get
 val viewModel = ViewModelProviders.of(this).get(DetailViewModel::class.java)
 ```
 
-* Get dependencies for `DetailViewModel`:
+* Below the `viewModel` local variable, get dependencies for `DetailViewModel` with Koin:
 
 ```kotlin
 viewModel.apply {
-	 // Use the Koin get() function to retrieve dependencies from an Activity 
+    // Use the Koin org.koin.android.ext.android.get() function to retrieve dependencies from an Activity 
     weatherRepository = get()
     schedulerProvider = get()
 }
