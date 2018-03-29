@@ -18,6 +18,8 @@ That's why we need a more *transient* way of pushing LiveData. An **event** is a
 
 Let's go with the `SplashPresenter` class from package `view/splash`.
 
+<br>
+
 ### TODO - Prepare Events
 
 In package `view`, we prepare some global events for later reuse. Write the following `Events.kt` file:
@@ -33,13 +35,14 @@ object SuccessEvent : Event()
 data class FailedEvent(val error: Throwable) : Event()
 ```
 
+<br>
 
 ### TODO - SplashViewModel
 
 In package `splash`:
 
 * Rename `SplashPresenter` class to `SplashViewModel`
-* Remove `SplashContract` file, overrides and remove `view` property
+* Remove `SplashContract` file and overrides
 * Inherits from `RxViewModel()`
 * Keep **dependencies in constructor**, as we will use Koin to inject it for us.
 
@@ -50,10 +53,11 @@ class SplashViewModel(
 ) : RxViewModel() {
 ```
 
-* We need to expose our ViewModel events. Let's write with the `events` **SingleLiveEvent** property: `val events = SingleLiveEvent<Event>()`
+* Replace the `view` property with `events` **SingleLiveEvent** property: `val events = SingleLiveEvent<Event>()`
 
-* Update the `getLastWeather()` function, to use the `events` SingleLiveEvent prooperty with `LoadingEvent`, `SuccessEvent` and `FailedEvent` events (it's the same LiveData API under the hood, reuse `value` or `postValue()`).
+* Update the `getLastWeather()` function to use the `events` SingleLiveEvent prooperty with `LoadingEvent`, `SuccessEvent` and `FailedEvent` events (it's the same LiveData API under the hood, reuse `value` or `postValue()`).
 
+<br>
 
 ### TODO - Update Koin configuration
 
