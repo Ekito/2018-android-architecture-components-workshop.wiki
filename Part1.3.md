@@ -12,7 +12,7 @@
 
 The weather view displays all the weather data for current day and for next days. 
 
-We will write a **shared ViewModel** for all components from Weather View (WeatherActivity, WeatherHeaderFragment and WeatherListFragment). For this, we will use states and events.
+We will write a **shared ViewModel** for all components of the Weather View (WeatherActivity, WeatherHeaderFragment and WeatherListFragment). For this, we will use states and events.
 
 <br/>
 
