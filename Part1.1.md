@@ -94,7 +94,7 @@ viewModel.states.observe(this, Observer { state ->
 	})
 ``` 
 
-* Finally, call the `getWeather()` function from `viewModel`, with `detailId` property
+* Finally, call the `getDetail()` function from `viewModel`, with `detailId` property
 
 **note:** *not all states are necessarily bound, it depends on our usage. The view decide to bind what it needs from the given ViewModel _contract_ (the inner State or Event of ViewModel)*
 
