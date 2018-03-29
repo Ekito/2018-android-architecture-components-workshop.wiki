@@ -80,7 +80,7 @@ viewModel { SplashViewModel(get(), get(), get()) }
 
 ### TODO - SplashActivity
 
-We need to use our ViewModel in `SplashActivity.kt` to call `getLastWeather()` and listen for incoming events.
+Let's use our ViewModel in the `SplashActivity` to call `getLastWeather()` and listen for incoming events.
 
 * Remove onStart and onStop functions, remove overrides from Contract
 * Let's use a ViewModel that is injected by constructor. Let's do it with Koin and declare our viewModel property:
