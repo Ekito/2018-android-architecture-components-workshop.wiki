@@ -87,7 +87,7 @@ Fix the `testFindAllBy()` test:
 Fix the `testFindLatest()` test:
 
 * Uncomment `testFindLatest()`
-* Write the `WeatherDAO.findLatestWeather` function: `fun findLatestWeather(): Single<List<WeatherEntity>>`(@Query - get weather from weathers grouped by date and ordered by date)
+* Write the `WeatherDAO.findLatestWeather` function: `fun findLatestWeather(): Single<List<WeatherEntity>>`(@Query - get weather from weathers grouped by date and ordered by latest date)
 
 
 **All Android tests and unit tests should pass**
