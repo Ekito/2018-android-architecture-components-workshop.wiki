@@ -134,6 +134,8 @@ private val viewModel by sharedViewModel<WeatherViewModel>()
 
 We want to notify our UI with events that we are trying to load a new location.
 
+<br>
+
 ### TODO - WeatherViewModel with loading events
 
 Let's declare our events:
