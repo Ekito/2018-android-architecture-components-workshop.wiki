@@ -81,11 +81,14 @@ We need to complete our DAO with final functions. In `androidTest`folder:
 
 Fix the `testFindLatest` test:
 
-* Fix the `WeatherDAO` for `findAllBy` function: `fun findAllBy(location: String, date: Date): Single<List<WeatherEntity>>` (@Query - get all weather entity for location and date)
-* Fix the `WeatherDAO` for `findLatestWeather` function: `fun findLatestWeather(): Single<List<WeatherEntity>>`(@Query - get weather from weathers grouped by date and ordered by date)
+* Write the `WeatherDAO.findAllBy` function: `fun findAllBy(location: String, date: Date): Single<List<WeatherEntity>>` (@Query - get all weather entity for given location and date)
+
+-> Test?
+
+* Write the `WeatherDAO.findLatestWeather` function: `fun findLatestWeather(): Single<List<WeatherEntity>>`(@Query - get weather from weathers grouped by date and ordered by date)
 * All tests from `WeatherDAOTest.kt` should pass
 
-_**note:**_ `WeatherDAO` is now complete to be used with our *WeatherRepository*. 
+_**note:**_ variable affectation is `<column> = :<variable>`
 
 
 <br>
