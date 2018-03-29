@@ -134,6 +134,8 @@ Assert.assertEquals(LoadingState, values[0])
 Assert.assertEquals(DetailViewModel.WeatherDetailState(weather), values[1])
 ```
 
+**Checks that all your tests are passing**
+
 <br/>
 
 ### Next step: [1.2 - ViewModel & Events with the Splash View](./Part1.2)
