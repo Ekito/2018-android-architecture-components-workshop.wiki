@@ -12,6 +12,8 @@
 
 Let's write a DAO component to retrieve our `WeatherEntity` data.
 
+<br>
+
 ### TODO - Create the WeatherDAO
 
 Let's create the new `WeatherDAO` **interface** in our room package, with the following code:
@@ -28,7 +30,9 @@ interface WeatherDAO {
 }
 ```
 
-_**note:**_ we are directly using RxJava as output types of our DAO
+_**note:**_ we are directly using RxJava types
+
+<br>
 
 ### TODO - Create the WeatherDatabase
 
@@ -40,11 +44,12 @@ abstract class WeatherDatabase : RoomDatabase() {
 }
 ```
 
-* Add `weatherDAO()` **abstract function** which just returns a WeatherDAO. This will expose our DAO
-* Tag the `WeatherDatabase` class with `@TypeConverters` and class `Converters`? This will add our Data converter
+* Add `weatherDAO()` **abstract function** which just returns a `WeatherDAO`. This will expose our DAO
+* Tag the `WeatherDatabase` class with `@TypeConverters` and class `Converters`, to add our data converter
 
-_**note:**_ The `WeatherDatabase` is an asbtract class and expose DAO with abstract functions. Room will compile things for you, on compile time.
+_**note:**_ The `WeatherDatabase` is an abstract class and expose DAO as abstract functions. Room will compile things for you, at compile time.
 
+<br>
 
 ### TODO - Update Koin dependency injection
 
@@ -63,6 +68,8 @@ Add following instances to `weatherAppModule` configuration:
 
 _**note:**_ This configuration update will bring a singleton instance for `WeatherDatabase` and another singleton for `WeatherDAO`
 
+<br>
+
 ### TODO - Complete WeatherDAO functions
 
 We need to complete our DAO with final functions:
@@ -70,7 +77,6 @@ We need to complete our DAO with final functions:
 * Uncomment `room_test_modules.kt` file 
 * Uncomment `WeatherDAOTest.kt` file
 * Test `testSave` should pass (comment `testFindLatest` to run it without compilation problem)
-
 
 Make test `testFindLatest` pass:
 
