@@ -11,9 +11,9 @@
 
 ## 1.1 - First ViewModel & LiveData with Weather Detail View
 
-We will begin to work with the *detail* view. This view will simply display weather for given day, that have been choosed from weather view.
+We will begin to work with the *detail* view. This view simply displays weather for given day that has been chosen from weather view.
 
-Lets update the `DetailPresenter` class, in package `view/detail` to a ViewModel version.
+Let's update the `DetailPresenter` class, in package `view/detail` to a ViewModel version.
 
 ### TODO - DetailViewModel
 
