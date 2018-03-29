@@ -23,17 +23,16 @@ We will write a **shared ViewModel** for all components of the Weather View (Wea
 Make some clean up:
 
 * Remove `WeatherListPresenter`,`WeatherListContract` & `WeatherHeaderContract` 
-* Removes overrides in `WeatherHeaderPresenter` and `WeatherListPresenter`
+* Remove overrides in `WeatherHeaderPresenter`
 
 <br/>
 
 ### TODO - WeatherViewModel with States
 
-Let's start our WeatherViewModel:
+Let's start our WeatherViewModel from `WeatherHeaderPresenter` class:
 
 * Rename `WeatherHeaderPresenter` to `WeatherViewModel`
 * Rename `getWeatherOfTheDay()` to `getWeather()`
-* Remove `view` property
 * Add the following `WeatherListState` data class at the end of the ViewModel:
 
 ```kotlin
@@ -51,9 +50,10 @@ data class WeatherListState(
     }
 ```  
 
-* Expose states with LiveData as a `states` property 
-* Update `getWeather()` function to use `states` with `LoadingState`, `WeatherListState` & `ErrorState`
+* Replace `view` property with `states` **LiveData**  property 
 * Empty the `loadNewLocation()` function (we don't need it for now)
+* Update `getWeather()` function to use `states` with `LoadingState`, `WeatherListState` & `ErrorState`
+
 
 <br/>
 
@@ -61,33 +61,33 @@ data class WeatherListState(
 
 In `app_module.kt`, jst replace the presenters configuration to viewModel declaration:
 
-From
+Replace from
 
 ```kotlin
 // Presenter for ResultHeader View
 factory {
-    WeatherHeaderPresenter(get(), get(), get()) as WeatherHeaderContract.Presenter
+    WeatherHeaderPresenter(get(), get()) as WeatherHeaderContract.Presenter
 }
 // Presenter for ResultList View
 factory {
-    WeatherListPresenter(get(), get(), get()) as WeatherListContract.Presenter
+    WeatherListPresenter(get(), get()) as WeatherListContract.Presenter
 }
 ```
 
 to
 
 ```kotlin
-viewModel { WeatherViewModel(get(), get(), get()) }
+viewModel { WeatherViewModel(get(), get()) }
 ```
 
 <br/>
 
 ### TODO - WeatherActivity
 
-The `WeatherActivity` is now responsible to launch the call on `getWeather()`, and handle global error. The `WeatherViewModel` will retain weather data for all other parts of the view. 
+The `WeatherActivity` is now responsible to launch the first call of `getWeather()` and handle global errors. The `WeatherViewModel` will retain weather data for all other parts of the view. 
 
-* Declare the `WeatherViewModel` with: `private val viewModel by viewModel<WeatherViewModel>()` 
-* Listen for states with from the `viewModel`, and bind the `ErrorState` **only** to `showError` function
+* Declare the `viewModel` property with: `private val viewModel by viewModel<WeatherViewModel>()` 
+* Listen for states with from the `viewModel`, and bind the `ErrorState` **only** to `showError()` function
 * Call the `getWeather()` fucntion from ViewModel
 
 <br/>
@@ -96,20 +96,16 @@ The `WeatherActivity` is now responsible to launch the call on `getWeather()`, a
 
 The `WeatherListFragment` just need to bind incoming weather data:
 
-* Remove onResume, onPause, showError
-* Declare the **SHARED** ViewModel `WeatherViewModel` with: 
+* Remove onResume, onPause, showError and overrides
+* Replace `presenter` property with the **SHARED** ViewModel of `WeatherViewModel` with: 
 
 ```kotlin
 private val viewModel by sharedViewModel<WeatherViewModel>()
 ``` 
 
-* Listen from `viewModel` states in `onViewCreated` function, and bind the `WeatherViewModel.WeatherListState` **only** to `showWeatherItemList` function. 
+* In `onViewCreated` function, Listen from `viewModel` states and bind the `WeatherViewModel.WeatherListState` **only** to `showWeatherItemList` function. 
 
-You will need to map incoming list content (just use `lasts` property from `WeatherListState`) to `WeatherItem`:
-
-```kotlin
-is WeatherViewModel.WeatherListState -> showWeatherItemList(state.lasts.map { ... })
-```
+**_note:_** You will need to map incoming list content and just use `lasts` property from `WeatherListState` to `WeatherItem`: `showWeatherItemList(state.lasts.map { ... })`
 
 <br/>
 
@@ -117,16 +113,15 @@ is WeatherViewModel.WeatherListState -> showWeatherItemList(state.lasts.map { ..
 
 The header part is also bound to the ViewModel as follow:
 
-* Remove overrides from `WeatherHeaderContract` and `presenter` property
-* Remove onResume, onPause, showError
-* Declare the **SHARED** `WeatherViewModel` with: 
+* Remove onResume, onPause, showError functions and overrides from `WeatherHeaderContract`
+* Replace `presenter` property with a **SHARED** `WeatherViewModel` ViewModel with: 
 
 ```kotlin
 private val viewModel by sharedViewModel<WeatherViewModel>()
 ``` 
 
-* Listen from `viewModel` states, and bind the `WeatherViewModel.WeatherListState` **only** to `showWeather` function
-* Be sure to have the empty function `loadNewLocation(location : String)` in `WeatherViewModel`
+* Create the `onViewCreated` fucntion and listen to `viewModel` states. Bind the `WeatherViewModel.WeatherListState` **only** to `showWeather()`, with `location` and `first`
+* Replace any `presenter` use to `viewModel`
 
 <br>
 
