@@ -82,14 +82,14 @@ viewModel { SplashViewModel(get(), get(), get()) }
 
 Let's use our ViewModel in the `SplashActivity` to call `getLastWeather()` and listen for incoming events.
 
-* Remove onStart and onStop functions, remove overrides from Contract
-* Let's use a ViewModel that is injected by constructor. Let's do it with Koin and declare our viewModel property:
+* Remove onStart, onStop functions and overrides from Contract
+* Replace the `presenter` property by our ViewModel. Let's do it with Koin:
 
 ```kotlin
 private val viewModel by viewModel<SplashViewModel>()
 ```
 
-**_Note_**: *the Koin `by viewModel<>()` declaration is the equivalent to `ViewModelProviders.of(this).get(...)` in lazy version, with constructor dependency injection*
+**_Note_**: *`by viewModel<>()` is the equivalent to `ViewModelProviders.of(this).get(...)` but is lazy  and provide constructor dependency injection*
 
 * In `onCreate` function, listen for incoming events on `viewModel.events`. Bind the 3 used events from the ViewModel as follow:
 
