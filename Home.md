@@ -46,9 +46,9 @@ Checkout the first step and synchronize your project to download all needed depe
 
 the project contains the following Git tags:
 
-* PART_1 (also master branch) - Start for part 1
+* START (also master branch) - Start for part 1
 * PART_2 - End of part 1 and Start for part 2
-* END_PART_2 - End of part 2
+* END - End of part 2
 
 Start your project from `master` branch. And make a new branch for your work.
 Each exercise has its own git commit.
