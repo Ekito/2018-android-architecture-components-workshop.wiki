@@ -45,6 +45,7 @@ states.value = ErrorState(...)
 
 **_note:_** ViewModel API is used here without any Koin dependency injection support
 
+<br>
 
 ### TODO - Update Koin configuration
 
@@ -56,6 +57,8 @@ factory {
     DetailPresenter(get(), get()) as DetailContract.Presenter
 }
 ```
+
+<br>
 
 ### TODO - DetailActivity
 
