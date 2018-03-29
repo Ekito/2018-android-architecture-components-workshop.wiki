@@ -22,8 +22,8 @@ We will write a **shared ViewModel** for all components of the Weather View (Wea
 
 Make some clean up:
 
-* Remove `WeatherListPresenter`
-* Remove `WeatherListContract` & `WeatherHeaderContract` and overrides in `WeatherHeaderPresenter` and `WeatherListPresenter`
+* Remove `WeatherListPresenter`,`WeatherListContract` & `WeatherHeaderContract` 
+* Removes overrides in `WeatherHeaderPresenter` and `WeatherListPresenter`
 
 <br/>
 
