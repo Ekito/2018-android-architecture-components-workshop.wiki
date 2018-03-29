@@ -72,13 +72,14 @@ _**note:**_ This configuration update will bring a singleton instance for `Weath
 
 ### TODO - Complete WeatherDAO functions
 
-We need to complete our DAO with final functions:
+We need to complete our DAO with final functions. In `androidTest`folder:
 
-* Uncomment `room_test_modules.kt` file 
+* Uncomment `room_test_modules.kt` file (contains in memory Room database configuration)
 * Uncomment `WeatherDAOTest.kt` file
-* Test `testSave` should pass (comment `testFindLatest` to run it without compilation problem)
+* Keep `testFindLatest()` test commented 
+* `testSave()` test should pass
 
-Make test `testFindLatest` pass:
+Fix the `testFindLatest` test:
 
 * Fix the `WeatherDAO` for `findAllBy` function: `fun findAllBy(location: String, date: Date): Single<List<WeatherEntity>>` (@Query - get all weather entity for location and date)
 * Fix the `WeatherDAO` for `findLatestWeather` function: `fun findLatestWeather(): Single<List<WeatherEntity>>`(@Query - get weather from weathers grouped by date and ordered by date)
