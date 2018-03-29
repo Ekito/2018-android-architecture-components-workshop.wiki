@@ -113,7 +113,9 @@ lateinit var view: Observer<State>
 ```
 
 * Rename your `presenter` property to `viewModel` and change its type to `DetailViewModel`
-* Init your test, update the `before()` function to setup your dependency
+
+Let's update the `before()` function to setup your dependency:
+
 * Also make the `view` observe the ViewModel with `observeForever` function: `viewModel.states.observeForever(view)`  
 * Uncomment the `InstantTaskExecutorRule` rule (this will help use the Architecture Components with unit tests)
 * Test that we have been notified on our `view` with an `ArgumentCaptor`:
