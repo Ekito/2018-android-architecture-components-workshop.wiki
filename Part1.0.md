@@ -18,7 +18,7 @@ This first section describes existing content that can help you later in the nex
 
 ### Our domain data
 
-The `DailyForecastModel` is our main domain object, to describe the weather data that we will use:
+The `DailyForecastModel` is our main domain object, to describe the weather data:
 
 ```kotlin
 data class DailyForecastModel(
@@ -33,7 +33,7 @@ data class DailyForecastModel(
 )
 ```
 
-The `WeatherRepository` is dedicated to retrieve weather for given location (use RxJava results):  
+The `WeatherRepository` is dedicated to request weather data for given location (use RxJava):  
 
 ```kotlin
 interface WeatherRepository {
@@ -49,15 +49,15 @@ interface WeatherRepository {
 In Package `util`
 
 * MVP
-	* `BasePresenter` & `BaseView` are the base contracts for MVP components
-	* `RxPresenter` is an abstract Presenter to help you launch Rx disposable with `launch { }`  function, and handle it in disposables to be cleared on unsubscribe
+	* `BasePresenter` & `BaseView` are the base MVP contracts
+	* `RxPresenter` is an abstract Presenter. Help launch Rx disposable request with `launch { }` function. Clear all disposables on `unsubscribe()`
 * Rx
-	* `SchedulerProvider` is an asbtraction of Rx schedulers. `ApplicationSchedulerProvider` is an Android implementation 
-	* `With` is an extension to help you write a Rx request directly with `SchedulerProvider`
+	* `SchedulerProvider` is an abstraction of Rx schedulers. `ApplicationSchedulerProvider` is the Android implementation 
+	* `With` is an extension to help you write an Rx request with a `SchedulerProvider`
 * MVVM
-	* `RxViewModel` is an abstract `ViewModel` which help you handle Rx disposable, with `launch { }` function
-	* SingleLiveEvent is a special LiveData component, that won't retain last published state
-* Arguments.kt help you declare intent argument as lazy val property
+	* `RxViewModel` is an abstract `ViewModel`, similar to RxPresenter. Help you handle Rx disposables with `launch { }` function
+	* SingleLiveEvent is a special LiveData component for events (don't retain state)
+* Arguments.kt help you declare intent arguments via lazy val property
 
 ### Koin for dependency injection
 
