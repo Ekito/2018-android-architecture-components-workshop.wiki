@@ -71,7 +71,7 @@ We need to declare our ViewModel in `DetailActivity.kt` in order to use the `get
 val viewModel = ViewModelProviders.of(this).get(DetailViewModel::class.java)
 ```
 
-* Plug the `DetailViewModel` dependencies:
+* Get dependencies for `DetailViewModel`:
 
 ```kotlin
 viewModel.apply {
