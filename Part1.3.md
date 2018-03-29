@@ -127,13 +127,13 @@ private val viewModel by sharedViewModel<WeatherViewModel>()
 
 ## WeatherViewModel and loading events
 
-We want to notify our UI with events that we are trying to load a new location.
+We want to notify our UI with events that we are trying to load new weather data.
 
 <br>
 
 ### TODO - WeatherViewModel with loading events
 
-Let's declare our events:
+Let's declare our events as follow:
 
 * Update the `WeatherViewModel` to expose a `SingleLiveEvent<Event>` with a `events` property
 * Add the following events at the end of the `WeatherViewModel` class:
@@ -143,28 +143,20 @@ data class LoadingLocationEvent(val location: String) : Event()
 data class LoadLocationFailedEvent(val location: String, val error: Throwable) : Event()
 ```
 
-* Write the `loadNewLocation()` function to load weather data for given location and push `WeatherListState`. Events will be used: 
-        * `WeatherListState` at end of request to push new state
+* Rewrite the `loadNewLocation()` to do the same as `getWeather`, but with events indicators. Load weather data for given location (push result as `WeatherListState`) and notify events:
 	* `LoadingLocationEvent` at beginning of request
 	* `LoadLocationFailedEvent` if request failed
 
-**_Note_**:*You can will reuse the `getWeather()` function*
+**_Note_**:*You can copy or reuse the `getWeather()` function* 👍
 
 <br/>
 
 ### TODO - WeatherHeaderFragment with loding events
 
-Let's update our `WeatherHeaderFragment` with events:
-
-* Listen to events with the `viewModel`, and bind the `WeatherViewModel.LoadingLocationEvent` and `WeatherViewModel.LoadLocationFailedEvent` events:
-
-```kotlin
-is WeatherViewModel.LoadingLocationEvent -> showLoadingLocation(...)
-is WeatherViewModel.LoadLocationFailedEvent -> showLocationSearchFailed(...)
-```
+Let's finalize our `WeatherHeaderFragment` with events:
 
 * Remove `showLocationSearchSucceed()`
-* Extract Snackbar usage from `promptLocationDialog()` to:
+* Move Snackbar usage from `promptLocationDialog()` into `showLoadingLocation()` function:
 
 ```kotlin
 fun showLoadingLocation(location: String) {
@@ -176,10 +168,14 @@ fun showLoadingLocation(location: String) {
         .show()
 }
 ```
+* Listen to events with the `viewModel`, and bind the `WeatherViewModel.LoadingLocationEvent` and `WeatherViewModel.LoadLocationFailedEvent` events:
 
-* Fix `showLocationSearchFailed()` to use viewModel
+```kotlin
+is WeatherViewModel.LoadLocationFailedEvent -> showLocationSearchFailed(...)
+is WeatherViewModel.LoadingLocationEvent -> showLoadingLocation(...)
+```
 
-**_Note_**: *the `WeatherListState` is already catched to be displayed*
+**_Note_**: *the `WeatherListState` is already caught by WeatherActivity*
 
 <br/>
 
