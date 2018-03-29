@@ -44,7 +44,7 @@ Follow carefully each exercise and read each step. **_TODO sections_** will cont
 
 The project contains all the Gradle dependencies need for all exercises.
 
-Checkout the first step and synchronize your project to download all needed dependencies.
+Checkout the `master`branch and synchronize your project to download all needed dependencies.
 
 ### Git steps & tags
 
