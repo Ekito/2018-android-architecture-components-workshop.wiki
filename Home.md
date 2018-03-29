@@ -34,7 +34,7 @@ Yes, we have some tests :)
 
 ### Workshop exercises
 
-Follow carefully each exercise and read each step. **TODO sections** will contain what you will have to do in each part. 
+Follow carefully each exercise and read each step. **_TODO sections_** will contain what you will have to do in each part. 
 
 ### Prepare your environment
 
