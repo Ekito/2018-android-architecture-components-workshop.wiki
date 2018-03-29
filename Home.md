@@ -51,8 +51,9 @@ the project contains the following Git tags:
 * END_PART_2 - End of part 2
 
 Start your project from `master` branch. And make a new branch for your work.
-
 Each exercise has its own git commit.
+
+<br>
 
 ## Part 1: From MVP to MVVM with Architecture Components
 
