@@ -168,12 +168,7 @@ fun showLoadingLocation(location: String) {
         .show()
 }
 ```
-* Listen to events with the `viewModel`, and bind the `WeatherViewModel.LoadingLocationEvent` and `WeatherViewModel.LoadLocationFailedEvent` events:
-
-```kotlin
-is WeatherViewModel.LoadLocationFailedEvent -> showLocationSearchFailed(...)
-is WeatherViewModel.LoadingLocationEvent -> showLoadingLocation(...)
-```
+* Listen to events with the `viewModel`, and bind the `WeatherViewModel.LoadingLocationEvent` and `WeatherViewModel.LoadLocationFailedEvent` events
 
 **_Note_**: *the `WeatherListState` is already caught by WeatherActivity*
 
