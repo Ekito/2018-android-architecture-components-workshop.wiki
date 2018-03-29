@@ -32,7 +32,7 @@ class DetailViewModel : RxViewModel() {
 ```    
 
 * Write a **data class** to represent our view state: `data class WeatherDetailState(val weather: DailyForecastModel) : State()` and declare it in the `DetailViewModel` class.
-* Replace `view` propertylet's with a **LiveData** property called `states`: `val states = MutableLiveData<State>()`
+* Replace `view` property with a **LiveData** property called **states**: `val states = MutableLiveData<State>()`
 * Update the `getDetail()` function to use the `states` property to write `WeatherDetailState`,`LoadingState` and `ErrorState` instead of calling MVP View.
 
 ```kotlin
@@ -43,12 +43,11 @@ states.value = ErrorState(...)
 
 **_note:_** LiveData property can be updated with `value` or `postValue`. This last is used when app is in background.
 
-**_note:_** ViewModel API is used here without any Koin dependency injection support
-
 <br>
 
 ### TODO - Update Koin configuration
 
+Android Architecture ViewModel API is used here without any dependency injection support for this exercise. 
 In `app_module.kt`, delete the presenter declaration:
 
 ```kotlin
@@ -62,7 +61,7 @@ factory {
 
 ### TODO - DetailActivity
 
-Now, we need to declare our ViewModel in `DetailActivity.kt` in order to use the `getDetail()` function.
+We need to declare our ViewModel in `DetailActivity.kt` in order to use the `getDetail()` function and listen to ViewModel states.
 
 * Remove overrides from `DetailContract` 
 * Remove onStart and onStop
