@@ -19,32 +19,34 @@ This project contains the following packages:
 
 ### Views
 
-The app is composed of 3 view:
+The app is composed of 3 views:
 
 * `splash` - the first screen of the app, that load last weather or default weather
-* `weather` - main screen of the app, displaying weather of the day and next days for the given location
-* `detail` - display one weather data day, choosen from weather view
+* `weather` - main screen of the app, displaying the weather of the day and next days for the given location
+* `detail` - display one weather data day, chosen from weather view
 
 ### Tests
 
-Yes we have some tests :)
+Yes, we have some tests :)
 
 * Unit tests in `test` folder, contains Presenter/ViewModel mock tests
 * Android instrumented in `androidTest` folder, will be used for Room part
 
-### Workshop exercices
+### Workshop exercises
 
-Follow carefully each exercice and read each step. **TODO sections** will contains what you will have to do in each part. 
-
-### Git steps & tags
-
-git history to follow steps ...
+Follow carefully each exercise and read each step. **TODO sections** will contain what you will have to do in each part. 
 
 ### Prepare your environment
 
 The project contains all the Gradle dependencies need for all exercises.
 
 Checkout the first step and synchronize your project to download all needed dependencies.
+
+<br>
+
+### Git steps & tags
+
+git history to follow steps ...
 
 <br>
 
