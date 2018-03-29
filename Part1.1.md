@@ -99,7 +99,7 @@ viewModel.states.observe(this, Observer { state ->
 
 **note:** *not all states are necessarily bound, it depends on our usage. The view decide to bind what it needs from the given ViewModel _contract_ (the inner State or Event of ViewModel)*
 
-
+<br>
 
 ### TODO - DetailViewModelMockTest
 
