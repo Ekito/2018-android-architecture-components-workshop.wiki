@@ -10,6 +10,8 @@
 
 We are no ready! We can put all the Room components together to update our `WeatherRepository`
 
+<br>
+
 ### TODO - update the `WeatherRepositoryImpl` class
 
 Let's rewrite the `WeatherRepositoryImpl` class with following version. Just replace the class with the code below, which uses `WeatherDAO` instead of local memory cache:
@@ -66,6 +68,8 @@ class WeatherRepositoryImpl(
 }
 ```
 
+<br>
+
 ### TODO - Update Koin configuration:
 
 Update the definition for the new `WeatherRepositoryImpl` constructor (add an additional `get()` to fill dependency for constructor):
@@ -74,6 +78,8 @@ Update the definition for the new `WeatherRepositoryImpl` constructor (add an ad
     // Weather Data Repository
     bean { WeatherRepositoryImpl(get(), get()) as WeatherRepository }
 ```
+
+<br>
 
 ### TODO - Run last tests
 
