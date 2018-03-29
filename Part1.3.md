@@ -168,7 +168,8 @@ fun showLoadingLocation(location: String) {
         .show()
 }
 ```
-* Listen to events with the `viewModel`, and bind the `WeatherViewModel.LoadingLocationEvent` and `WeatherViewModel.LoadLocationFailedEvent` events
+* Listen to events with the `viewModel` (`WeatherViewModel.LoadingLocationEvent` and `WeatherViewModel.LoadLocationFailedEvent` events).
+* Bind events to `showLocationSearchFailed()` and `showLoadingLocation()`
 
 **_Note_**: *the `WeatherListState` is already caught by WeatherActivity*
 
