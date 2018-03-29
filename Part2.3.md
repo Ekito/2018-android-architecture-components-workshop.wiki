@@ -14,29 +14,31 @@ We are no ready! We can put all the Room components together to update our `Weat
 
 ### TODO - update the `WeatherRepositoryImpl` class
 
-Let's rewrite the `WeatherRepositoryImpl` class with following version. Just replace the class with the code below, which uses `WeatherDAO` instead of local memory cache:
+Let's rewrite the `WeatherRepositoryImpl` class. Just replace the class with the code below, which uses `WeatherDAO` instead of local memory cache.
+
+* Remove `lastLocationFromCache()` and `weatherCache` property 
+* `WeatherRepositoryImpl` constructor is now:
 
 ```kotlin
 class WeatherRepositoryImpl(
     private val weatherDatasource: WeatherWebDatasource,
     private val weatherDAO: WeatherDAO
 ) : WeatherRepository {
-	 
+```
+
+* `getWeatherDetail` use directly the DAO:
+
+```kotlin
 	 // Get weather from its id
-    override fun getWeatherDetail(id: String): Single<DailyForecastModel> {
-        return weatherDAO.findWeatherById(id).map { DailyForecastModel.from(it) }
-    }
-	
-	 // Find latest wather
-    private fun getWeatherFromLatest(latest: WeatherEntity): Single<List<DailyForecastModel>> {
-        return weatherDAO.findAllBy(latest.location, latest.date)
-            .map {
-                it.map { DailyForecastModel.from(it) }
-            }
-    }
-	 
-	 // Get weather from latest or default one if location is null
-	 // else get new weather
+    override fun getWeatherDetail(id: String): Single<DailyForecastModel> =
+        weatherDAO.findWeatherById(id).map { DailyForecastModel.from(it) }
+```
+
+* `getWeather()` is now based on 2 functions (`getNewWeather()` and `getWeatherFromLatest()`) which request last weather or a new one:
+
+```kotlin
+    // Get weather from latest or default one if the location is null
+    // else get new weather
     override fun getWeather(
         location: String?
     ): Single<List<DailyForecastModel>> {
@@ -48,8 +50,12 @@ class WeatherRepositoryImpl(
             getNewWeather(location)
         }
     }
-	
-	 // Get new weather and save it
+```
+
+* the `getNewWeather()` which request a new weather for location:
+
+```kotlin
+    // Get new weather and save it
     private fun getNewWeather(location: String): Single<List<DailyForecastModel>> {
         val now = Date()
         return weatherDatasource.geocode(location)
@@ -60,12 +66,18 @@ class WeatherRepositoryImpl(
                 weatherDAO.saveAll(list.map { item -> WeatherEntity.from(item, now) })
             }
     }
+```
 
-    companion object {
-        const val DEFAULT_LOCATION = "Paris"
-        const val DEFAULT_LANG = "EN"
+* `getWeatherFromLatest()` which request latest weather data:
+
+```kotlin
+// Find latest wather
+    private fun getWeatherFromLatest(latest: WeatherEntity): Single<List<DailyForecastModel>> {
+        return weatherDAO.findAllBy(latest.location, latest.date)
+            .map {
+                it.map { DailyForecastModel.from(it) }
+            }
     }
-}
 ```
 
 <br>
