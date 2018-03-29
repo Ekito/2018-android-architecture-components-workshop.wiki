@@ -42,7 +42,9 @@ git history to follow steps ...
 
 ### Prepare your environment
 
-Checkout the first step and synchronize your project to download all needed dependencies ...
+The project contains all the Gradle dependencies need for all exercises.
+
+Checkout the first step and synchronize your project to download all needed dependencies.
 
 <br>
 
