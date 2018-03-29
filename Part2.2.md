@@ -76,17 +76,19 @@ We need to complete our DAO with final functions. In `androidTest`folder:
 
 * Uncomment `room_test_modules.kt` file (contains in memory Room database configuration)
 * Uncomment `WeatherDAOTest.kt` file
-* Keep `testFindLatest()` test commented 
+* Keep `testFindAllBy()` and `testFindLatest()` tests commented 
 * `testSave()` test should pass
 
-Fix the `testFindLatest` test:
+Fix the `testFindAllBy()` test:
 
 * Write the `WeatherDAO.findAllBy` function: `fun findAllBy(location: String, date: Date): Single<List<WeatherEntity>>` (@Query - get all weather entity for given location and date)
 
--> Test?
+Fix the `testFindLatest()` test:
 
 * Write the `WeatherDAO.findLatestWeather` function: `fun findLatestWeather(): Single<List<WeatherEntity>>`(@Query - get weather from weathers grouped by date and ordered by date)
-* All tests from `WeatherDAOTest.kt` should pass
+
+
+**All Android tests and unit tests should pass**
 
 _**note:**_ variable affectation is `<column> = :<variable>`
 
