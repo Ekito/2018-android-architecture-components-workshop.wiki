@@ -54,8 +54,7 @@ the project contains the following Git tags:
 * PART_2 - End of part 1 and Start for part 2
 * END - End of part 2
 
-Start your project from `master` branch. And make a new branch for your work.
-Each exercise has its own git commit.
+Make a new branch from `master` for your work. Each exercise has its own Git commit solution.
 
 <br>
 
