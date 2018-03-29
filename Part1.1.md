@@ -71,7 +71,7 @@ We need to declare our ViewModel in `DetailActivity.kt` in order to use the `get
 val viewModel = ViewModelProviders.of(this).get(DetailViewModel::class.java)
 ```
 
-* Below the `viewModel` local variable, get dependencies for `DetailViewModel` with Koin:
+* Then get dependencies for `DetailViewModel` with Koin:
 
 ```kotlin
 viewModel.apply {
@@ -81,7 +81,7 @@ viewModel.apply {
 }
 ```    
 
-* Now let's observe our `viewModel` for incoming states. We use the Kotlin `When` pattern matching to bind `ErrorState` and `WeatherDetailState`:
+* And now let's observe our `viewModel` for incoming states. We use the Kotlin `When` pattern matching to bind `ErrorState` and `WeatherDetailState`:
 
 ```kotlin
 viewModel.states.observe(this, Observer { state ->
