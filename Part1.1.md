@@ -21,7 +21,6 @@ Let's rework our Presenter as a ViewModel:
 
 * Rename `DetailPresenter` class to `DetailViewModel`
 * Remove `DetailContract` and its overrides
-* Remove `view` property
 * `DetailViewModel` must now inherits from `RxViewModel()`
 * Make constructor arguments as `lateinit var` properties:
 
@@ -33,7 +32,7 @@ class DetailViewModel : RxViewModel() {
 ```    
 
 * Write a **data class** to represent our view state: `data class WeatherDetailState(val weather: DailyForecastModel) : State()` and declare it in the `DetailViewModel` class.
-* let's expose our states via a **LiveData** property called `states`: `val states = MutableLiveData<State>()`
+* Replace `view` propertylet's with a **LiveData** property called `states`: `val states = MutableLiveData<State>()`
 * Update the `getDetail()` function to use the `states` property to write `WeatherDetailState`,`LoadingState` and `ErrorState` instead of calling MVP View.
 
 ```kotlin
