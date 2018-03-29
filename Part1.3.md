@@ -151,11 +151,11 @@ data class LoadLocationFailedEvent(val location: String, val error: Throwable) :
 
 <br/>
 
-### TODO - WeatherHeaderFragment with loding events
+### TODO - WeatherHeaderFragment with loading events
 
 Let's finalize our `WeatherHeaderFragment` with events:
 
-* Remove `showLocationSearchSucceed()`
+* Remove `showLocationSearchSucceed()` (we won't restart the view anymore)
 * Move Snackbar usage from `promptLocationDialog()` into `showLoadingLocation()` function:
 
 ```kotlin
