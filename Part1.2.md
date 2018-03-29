@@ -115,6 +115,10 @@ Update the corresponding tests in `SplashViewModelMockTest.kt`:
 * Update `before()` function to observe your viewModel
 * Update the tests using `ArgumentCaptor` to check the returned events 
 
+<br>
+
+**Checks that all your tests are passing**
+
 <br/>
 
 ### Next step: [1.3 - Shared ViewModel between Activity/Fragments, with the Weather View](./Part1.3)
