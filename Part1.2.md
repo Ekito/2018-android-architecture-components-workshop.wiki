@@ -76,6 +76,7 @@ to
 ```kotlin
 viewModel { SplashViewModel(get(), get(), get()) }
 ```
+<br>
 
 ### TODO - SplashActivity
 
@@ -101,6 +102,7 @@ is FailedEvent -> showError(...)
 * And don't forget to call the `viewModel.getLastWeather()` function
 * Fix any use of `presenter` to `viewModel`
 
+<br>
 
 ### TODO - SplashViewModelMockTest
 
