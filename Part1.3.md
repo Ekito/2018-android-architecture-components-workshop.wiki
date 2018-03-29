@@ -186,7 +186,7 @@ Let's update our tests. From the `WeatherHeaderPresenterMockTest` class:
 * Add a new view, `eventsView` of type `Observer<Event>` 
 * Uncomment `InstantTaskExecutorRule`
 * Update `before()` function to observe with `statesView` and `eventsView`
-* Update the tests using `ArgumentCaptor` to check the returned events (Check the `MockedData` object which contains mocked data)
+* Update the tests using `ArgumentCaptor` to check the returned events (check the `MockedData` object which contains mocked data)
 
 <br>
 
