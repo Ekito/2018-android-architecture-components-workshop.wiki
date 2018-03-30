@@ -58,7 +58,7 @@ Make a new branch from `master` for your work. Each exercise has its own Git com
 
 <br>
 
-## Let's go ⚒
+![](./img/next.png)
 
 <br>
 
