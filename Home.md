@@ -58,6 +58,10 @@ Make a new branch from `master` for your work. Each exercise has its own Git com
 
 <br>
 
+![](./img/next.png)
+
+<br>
+
 ## Part 1: From MVP to MVVM with Architecture Components
 
 Migrate our MVP architectured app to MVVM with Android Architecture Components
