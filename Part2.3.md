@@ -107,4 +107,4 @@ Make sure all tests are passing (Unit & Android)
 
 <br>
 
-## You're done 👍 :)
+## Congrats, You're done 👍 🍾
