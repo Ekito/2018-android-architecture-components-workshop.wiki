@@ -9,7 +9,7 @@
 
 <br/>
 
-![](./img/splash_vm.png)
+![](./img/splash_mvvm.png)
 
 <br/>
 

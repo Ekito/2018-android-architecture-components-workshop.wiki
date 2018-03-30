@@ -6,6 +6,10 @@
 
 <br>
 
+![](./img/database.png)
+
+<br>
+
 ## 2.3 - Update the weather repository and run
 
 We are no ready! We can put all the Room components together to update our `WeatherRepository`

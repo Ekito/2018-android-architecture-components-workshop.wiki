@@ -6,6 +6,9 @@
 * [2.3 - Update the weather repository and run](./Part2.3)
 
 <br>
+
+![](./img/database_repository.png)
+
 <br>
 
 ## 2.2 - Writing your Weather DAO and setup Room database

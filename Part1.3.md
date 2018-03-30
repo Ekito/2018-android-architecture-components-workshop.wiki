@@ -9,7 +9,7 @@
 
 <br/>
 
-![](./img/weather_vm.png)
+![](./img/weather_mvvm.png)
 
 <br/>
 

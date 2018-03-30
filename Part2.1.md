@@ -8,9 +8,8 @@ Make the weather app fully persistent using the Android Architecture Room API
 * [2.2 - Writing the Weather DAO and setup Room database](./Part2.2)
 * [2.3 - Update the weather repository and run](./Part2.3)
 
-<br>
 
-![](./img/database.png)
+![](./img/part2.png)
 
 <br>
 

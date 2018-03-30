@@ -10,6 +10,7 @@ Migrate our MVP architectured app to MVVM with Android Architecture Components
 * [1.3 - Shared ViewModel between Activity/Fragments, with the Weather View](./Part1.3)
 
 <br/>
+![](./img/part1.png)
 <br/>
 
 ## 1.0 - Preparing
