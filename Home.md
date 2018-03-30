@@ -2,9 +2,9 @@
 
 ## The Weather App
 
-This repository contains the following projects:
+![](./img/weather_app.png)
 
-* `weatherapp` - A cool Android Weather App
+<br>
 
 ### Package structure
 
@@ -55,10 +55,6 @@ the project contains the following Git tags:
 * END - End of part 2
 
 Make a new branch from `master` for your work. Each exercise has its own Git commit solution.
-
-<br>
-
-![](./img/weather_app.png)
 
 <br>
 
