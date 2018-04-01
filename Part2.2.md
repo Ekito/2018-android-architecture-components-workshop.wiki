@@ -11,7 +11,7 @@
 
 <br>
 
-## 2.2 - Writing your Weather DAO and setup Room database
+## 2.2 - Writing the Weather DAO and setting up the Room database
 
 Let's write a DAO component to retrieve our `WeatherEntity` data.
 
@@ -19,7 +19,7 @@ Let's write a DAO component to retrieve our `WeatherEntity` data.
 
 ### TODO - Create the WeatherDAO
 
-Let's create the new `WeatherDAO` **interface** in our room package, with the following code:
+Let's create the new `WeatherDAO` **interface** in our `room` package, with the following code:
 
 ```kotlin
 @Dao
@@ -33,7 +33,7 @@ interface WeatherDAO {
 }
 ```
 
-_**note:**_ we are directly using RxJava types
+_**Note:**_ We are directly using RxJava types.
 
 <br>
 
@@ -50,13 +50,13 @@ abstract class WeatherDatabase : RoomDatabase() {
 * Add `weatherDAO()` **abstract function** which just returns a `WeatherDAO`. This will expose our DAO
 * Tag the `WeatherDatabase` class with `@TypeConverters` and class `Converters`, to add our data converter
 
-_**note:**_ The `WeatherDatabase` is an abstract class and expose DAO as abstract functions. Room will compile things for you, at compile time.
+_**Note:**_ The `WeatherDatabase` is an abstract class and expose DAO as abstract functions. Room will create the implementation of these classes for you, at compile time.
 
 <br>
 
 ### TODO - Update Koin dependency injection
 
-Add following instances to `weatherAppModule` configuration:
+Add the following instances to `weatherAppModule` configuration:
 
 ```kotlin
     // Room Database
@@ -69,15 +69,15 @@ Add following instances to `weatherAppModule` configuration:
     bean { get<WeatherDatabase>().weatherDAO() }
 ```
 
-_**note:**_ This configuration update will bring a singleton instance for `WeatherDatabase` and another singleton for `WeatherDAO`
+_**Note:**_ This configuration update will bring a singleton instance for `WeatherDatabase` and another singleton for `WeatherDAO`
 
 <br>
 
 ### TODO - Complete WeatherDAO functions
 
-We need to complete our DAO with final functions. In `androidTest`folder:
+We need to complete our DAO with final functions. In `androidTest` folder:
 
-* Uncomment `room_test_modules.kt` file (contains in memory Room database configuration)
+* Uncomment `room_test_modules.kt` file (contains in-memory Room database configuration)
 * Uncomment `WeatherDAOTest.kt` file
 * Keep `testFindAllBy()` and `testFindLatest()` tests commented 
 * `testSave()` test should pass
@@ -95,7 +95,7 @@ Fix the `testFindLatest()` test:
 
 **All Android tests and unit tests should pass**
 
-_**note:**_ SQL variable affectation is `<column> = :<variable>`
+_**Note:**_ SQL variable affectation is `<column> = :<variable>`
 
 
 <br>
