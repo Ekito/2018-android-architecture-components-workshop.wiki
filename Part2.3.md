@@ -1,7 +1,7 @@
 ### Steps
 
-* [2.1 - The weather entity](./Part2.1)
-* [2.2 - Writing the Weather DAO and setup Room database](./Part2.2)
+* [2.1 - Create the weather entity](./Part2.1)
+* [2.2 - Write the Weather DAO and set up the Room database](./Part2.2)
 * [2.3 - Update the weather repository and run](./Part2.3)
 
 <br>
