@@ -12,7 +12,7 @@
 
 ## 2.3 - Update the weather repository and run
 
-We are no ready! We can put all the Room components together to update our `WeatherRepository`
+We are now ready! We can put all the Room components together to update our `WeatherRepository`
 
 <br>
 
@@ -38,7 +38,7 @@ class WeatherRepositoryImpl(
         weatherDAO.findWeatherById(id).map { DailyForecastModel.from(it) }
 ```
 
-* `getWeather()` is now based on 2 functions (`getNewWeather()` and `getWeatherFromLatest()`) which request last weather or a new one:
+* `getWeather()` is now based on 2 functions (`getNewWeather()` and `getWeatherFromLatest()`) and requests last weather or a new one:
 
 ```kotlin
     // Get weather from latest or default one if the location is null
@@ -56,7 +56,7 @@ class WeatherRepositoryImpl(
     }
 ```
 
-* the `getNewWeather()` which request a new weather for location:
+* the `getNewWeather()` which requests a new weather for location:
 
 ```kotlin
     // Get new weather and save it
@@ -72,10 +72,10 @@ class WeatherRepositoryImpl(
     }
 ```
 
-* `getWeatherFromLatest()` which request latest weather data:
+* `getWeatherFromLatest()` which requests latest weather data:
 
 ```kotlin
-// Find latest wather
+    // Find latest weather
     private fun getWeatherFromLatest(latest: WeatherEntity): Single<List<DailyForecastModel>> {
         return weatherDAO.findAllBy(latest.location, latest.date)
             .map {
