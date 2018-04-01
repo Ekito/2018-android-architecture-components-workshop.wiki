@@ -48,7 +48,7 @@ Checkout the `master` branch and synchronize your project to download all needed
 
 ### Git steps & tags
 
-the project contains the following Git tags:
+The project contains the following Git tags:
 
 * START (also master branch) - Start for part 1
 * PART_2 - End of part 1 and Start for part 2
