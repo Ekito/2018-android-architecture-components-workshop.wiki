@@ -4,8 +4,8 @@ Make the weather app fully persistent using the Android Architecture Room API
 
 ### Steps
 
-* [2.1 - The weather entity](./Part2.1)
-* [2.2 - Writing the Weather DAO and setup Room database](./Part2.2)
+* [2.1 - Create the weather entity](./Part2.1)
+* [2.2 - Write the Weather DAO and set up the Room database](./Part2.2)
 * [2.3 - Update the weather repository and run](./Part2.3)
 
 
@@ -13,7 +13,7 @@ Make the weather app fully persistent using the Android Architecture Room API
 
 <br>
 
-## 2.1 - The weather entity
+## 2.1 - Create the weather entity
 
 We will write a Room entity to store our weather data.
 
@@ -90,4 +90,4 @@ _**note:**_ The `WeatherEntity ` is now complete allow mapping from and to `Dail
 
 <br>
 
-### Next [2.2 - Writing the Weather DAO and setup Room database](./Part2.2)
+### Next [2.2 - Write the Weather DAO and set up the Room database](./Part2.2)
