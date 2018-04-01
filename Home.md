@@ -10,7 +10,7 @@
 
 This project contains the following packages:
 
-* `model`-  The weather model
+* `model`-  the weather model
 * `view` - the views of the app
 * `repository` - weather data repository components
 * `data` - contains the datasource of the app (remote web services, database ...)
@@ -21,7 +21,7 @@ This project contains the following packages:
 
 The app is composed of 3 views:
 
-* `splash` - the first screen of the app, that load last weather or default weather
+* `splash` - the first screen of the app, that loads the last weather or the default weather
 * `weather` - main screen of the app, displaying the weather of the day and next days for the given location
 * `detail` - display one weather data day, chosen from weather view
 
@@ -42,9 +42,9 @@ Follow carefully each exercise and read each step. **_TODO sections_** will cont
 
 ### Prepare your environment
 
-The project contains all the Gradle dependencies need for all exercises.
+The project contains all the Gradle dependencies needed for all exercises.
 
-Checkout the `master`branch and synchronize your project to download all needed dependencies.
+Checkout the `master` branch and synchronize your project to download all needed dependencies.
 
 ### Git steps & tags
 
@@ -80,7 +80,7 @@ Make the weather app fully persistent using the Android Architecture Room API
 
 ### Steps
 
-* [2.1 - The weather entity](./Part2.1)
-* [2.2 - Writing the Weather DAO and setup Room database](./Part2.2)
+* [2.1 - Create the weather entity](./Part2.1)
+* [2.2 - Write the Weather DAO and set up the Room database](./Part2.2)
 * [2.3 - Update the weather repository and run](./Part2.3)
 
