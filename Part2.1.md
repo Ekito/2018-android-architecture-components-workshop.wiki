@@ -39,21 +39,23 @@ We will need to map data:
 
 ```kotlin
 data class WeatherEntity(...){
-    fun from(model: DailyForecastModel, date: Date) = WeatherEntity(
-            model.location,
-            model.day,
-            model.shortText,
-            model.fullText,
-            model.iconUrl,
-            model.icon,
-            model.temperature.low,
-            model.temperature.high,
-            model.wind.kph,
-            model.wind.dir,
-            model.humidity.humidity,
-            model.id,
-            date
+	companion object {
+			fun from(model: DailyForecastModel, date: Date) = WeatherEntity(
+		            model.location,
+		            model.day,
+		            model.shortText,
+		            model.fullText,
+		            model.iconUrl,
+		            model.icon,
+		            model.temperature.low,
+		            model.temperature.high,
+		            model.wind.kph,
+		            model.wind.dir,
+		            model.humidity.humidity,
+		            model.id,
+		            date
         )
+	}
 }
 ```
 
