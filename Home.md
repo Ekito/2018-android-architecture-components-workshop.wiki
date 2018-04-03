@@ -32,6 +32,16 @@ Yes, we have some tests :)
 * Unit tests in `test` folder, contains Presenter/ViewModel mock tests
 * Android instrumented in `androidTest` folder, will be used for Room part
 
+### Offline data
+
+the weather app can work online or offline (see `MainApplication`). By default, the app is configured as offline. But you can type the following cities in offline mode:
+
+- Paris
+- Toulouse
+- London
+- Madrid
+- Berlin
+
 <br>
 
 ## The Workshop
