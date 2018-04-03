@@ -18,6 +18,8 @@ Migrate our MVP architectured app to MVVM with Android Architecture Components
 
 This first section describes existing content that can help you later in the next steps. Don"t hesitate to browse the source code 👍
 
+_TL;DR_ Prepare generic states with `States.kt` file in package `view`. 
+
 ### Our domain data
 
 The `DailyForecastModel` is our main domain object, to describe the weather data:
@@ -69,15 +71,25 @@ You can also check the [Koin cheat sheet](./koin_cheat_sheet) which gather essen
 
 <br/>
 
-### TODO - Prepare View States
+### TODO 🎯- Prepare View States
 
 Write the following `States.kt` file in package `view`:
 
 ```kotlin
+/**
+ * Abstract State
+ */
 open class State
 
+/**
+ * Generic Loading State
+ */
 object LoadingState : State()
 
+/**
+ * Generic Error state
+ * @param error - caught error
+ */
 data class ErrorState(val error: Throwable) : State()
 ```
 
