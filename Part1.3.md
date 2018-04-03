@@ -199,7 +199,7 @@ Check that the app is OK on your device (everything should work and you shoudln'
 For unit test:
 
 * Comment `WeatherHeaderPresenterMockTest` and `WeatherListPresenterMockTest` tests 
-* Uncomment the `WeatherViewModelMockTest` OR [write your own WeatherViewModelMockTest test](./)
+* Uncomment the `WeatherViewModelMockTest` OR [write your own WeatherViewModelMockTest test](./PartTests#13---weatherviewmodelmocktest)
 
 <br/>
 
