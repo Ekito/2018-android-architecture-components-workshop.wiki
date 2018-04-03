@@ -114,7 +114,15 @@ viewModel.states.observe(this, Observer { state ->
 
 <br>
 
-### TODO - DetailViewModelMockTest
+### Test & Run it 👍
+
+Check that the app is OK on your device (you can select a weather detail). 
+
+For unit test: 
+
+* Comment `DetailPresenterMockTest` test 
+* Uncomment the `DetailViewModelMockTest` OR [write your own DetailViewModelMockTest test](./)
+
 <br/>
 
 ### Next step: [1.2 - ViewModel & Events with the Splash View](./Part1.2)
