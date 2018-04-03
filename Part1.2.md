@@ -72,14 +72,14 @@ From
 
 ```kotlin
 factory {
-    SplashPresenter(get(), get(), get()) as SplashContract.Presenter
+    SplashPresenter(get(), get()) as SplashContract.Presenter
 }
 ```
 
 to
 
 ```kotlin
-viewModel { SplashViewModel(get(), get(), get()) }
+viewModel { SplashViewModel(get(), get()) }
 ```
 <br>
 
