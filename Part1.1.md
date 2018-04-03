@@ -54,7 +54,7 @@ states.value = WeatherDetailState(...)
 states.value = ErrorState(...)
 ```
 
-**_note:_** LiveData property can be updated with `value` or `postValue`. This last is used when app is in background.
+**_Note ⚠️ :_** LiveData property can be updated with `value` or `postValue`. This last is used when app is in background.
 
 <br>
 
