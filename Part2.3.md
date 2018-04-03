@@ -108,3 +108,5 @@ Make sure all tests are passing (Unit & Android)
 <br>
 
 ## Congrats, You're done 👍 🍾
+
+The weather app now stores your last location. Quit the app and restart it. You should have your last location stead of the default "Paris" location.
