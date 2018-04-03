@@ -17,7 +17,7 @@
 
 This view simply displays weather detail chosen from weather view. Let's update the `DetailPresenter` class from package `view/detail` to a ViewModel version.
 
-### TL;DR 🚀 
+### TL;DR 🚀
 
 Convert the `DetailPresenter` into `DetailViewModel`. Update the `getDetail()` function to push states with `LiveData` (`WeatherDetailState`,`LoadingState` and `ErrorState`).  Update the `DetailActivity` to use the ViewModel instead of Presenter.
 
