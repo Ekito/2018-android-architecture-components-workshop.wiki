@@ -21,6 +21,8 @@ Let's update the `DetailPresenter` class, in package `view/detail` to a ViewMode
 
 **_TL;DR_** 🚀: Convert the `DetailPresenter` into `DetailViewModel`. Update the `getDetail()` function to push states with `LiveData`.  Update the `DetailActivity` to use the ViewModel instead of Presenter.
 
+<br>
+
 ### TODO 🎯 - DetailViewModel
 
 Let's rework our Presenter as a ViewModel:
