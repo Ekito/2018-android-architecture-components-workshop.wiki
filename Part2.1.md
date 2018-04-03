@@ -17,21 +17,36 @@ Make the weather app fully persistent using the Android Architecture Room API
 
 We will write a Room entity to store our weather data.
 
-<br>
-
-### TODO - Create the WeatherEntity
+### TODO 🎯 - Create the WeatherEntity
 
 Let's write the entity:
 
 * Create the `WeatherEntity` **data class** in `data/datasource/room` package 
-* Copy all fields from `DailyForecastModel` and fields from complex types as *simple* fields
-* Add the `date` field (`java.util.Date`), to timestamp the entity
+
+```kotlin
+data class WeatherEntity(    
+	val id: String,
+    val location: String,
+    val day: String,
+    val shortText: String,
+    val fullText: String,
+    val iconUrl: String,
+    val icon: String,
+    val temp_low: String,
+    val temp_high: String,
+    val wind_kph: Int,
+    val wind_dir: String,
+    val humidity: Int,
+    val date: Date
+)
+```
+
 * Tag your class with `@Entity` and use **"weather"** as `tableName` value 
 * Tag the `id` field as the **primary key**.
 
 <br>
 
-### TODO - Map with WeatherEntity data
+### TODO 🎯 - Map with WeatherEntity data
 
 We will need to map data:
 
@@ -88,7 +103,7 @@ class Converters {
 }
 ```
 
-_**note:**_ The `WeatherEntity ` is now complete allow mapping from and to `DailyForecatModel`. Our `Converters` will be used later in our database setup to convert data.
+**Note ⚠️:** *The `WeatherEntity ` is now complete allow mapping from and to `DailyForecatModel`. Our `Converters` will be used later in our database setup to convert data.*
 
 <br>
 

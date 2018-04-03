@@ -16,7 +16,7 @@ We are now ready! We can put all the Room components together to update our `Wea
 
 <br>
 
-### TODO - update the `WeatherRepositoryImpl` class
+### TODO 🎯 - update the `WeatherRepositoryImpl` class
 
 Let's rewrite the `WeatherRepositoryImpl` class. Just replace the class with the code below, which uses `WeatherDAO` instead of local memory cache.
 
@@ -86,7 +86,7 @@ class WeatherRepositoryImpl(
 
 <br>
 
-### TODO - Update Koin configuration:
+### TODO 🎯 - Update Koin configuration:
 
 Update the definition for the new `WeatherRepositoryImpl` constructor (add an additional `get()` to fill dependency for constructor):
 
@@ -97,7 +97,7 @@ Update the definition for the new `WeatherRepositoryImpl` constructor (add an ad
 
 <br>
 
-### TODO - Run last tests
+### TODO 🎯 - Run last tests
 
 * Uncomment `WeatherRepositoryTest` from Android test
 * Comment `WeatherRepositoryTest` from unit tests 

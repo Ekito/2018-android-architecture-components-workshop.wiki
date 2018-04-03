@@ -17,7 +17,7 @@ Let's write a DAO component to retrieve our `WeatherEntity` data.
 
 <br>
 
-### TODO - Create the WeatherDAO
+### TODO 🎯 - Create the WeatherDAO
 
 Let's create the new `WeatherDAO` **interface** in our `room` package, with the following code:
 
@@ -33,11 +33,11 @@ interface WeatherDAO {
 }
 ```
 
-_**Note:**_ We are directly using RxJava types.
+**Note ⚠️:** *We are directly using RxJava types.*
 
 <br>
 
-### TODO - Create the WeatherDatabase
+### TODO 🎯 - Create the WeatherDatabase
 
 To setup our Room database and expose our DAO, let's create the following `WeatherDatabase` **abstract class**:  
 
@@ -50,7 +50,7 @@ abstract class WeatherDatabase : RoomDatabase() {
 * Add `weatherDAO()` **abstract function** which just returns a `WeatherDAO`. This will expose our DAO
 * Tag the `WeatherDatabase` class with `@TypeConverters` and class `Converters`, to add our data converter
 
-_**Note:**_ The `WeatherDatabase` is an abstract class and expose DAO as abstract functions. Room will create the implementation of these classes for you, at compile time.
+**Note ⚠️:** *The `WeatherDatabase` is an abstract class and expose DAO as abstract functions. Room will create the implementation of these classes for you, at compile time.*
 
 <br>
 
@@ -69,11 +69,11 @@ Add the following instances to `weatherAppModule` configuration:
     bean { get<WeatherDatabase>().weatherDAO() }
 ```
 
-_**Note:**_ This configuration update will bring a singleton instance for `WeatherDatabase` and another singleton for `WeatherDAO`
+**Note ⚠️:** *This configuration update will bring a singleton instances for `WeatherDatabase` and `WeatherDAO`*
 
 <br>
 
-### TODO - Complete WeatherDAO functions
+### TODO 🎯 - Complete WeatherDAO functions
 
 We need to complete our DAO with final functions. In `androidTest` folder:
 
@@ -81,6 +81,8 @@ We need to complete our DAO with final functions. In `androidTest` folder:
 * Uncomment `WeatherDAOTest.kt` file
 * Keep `testFindAllBy()` and `testFindLatest()` tests commented 
 * `testSave()` test should pass
+
+**Note ⚠️:** *For the functions below, we want to request all list result at once and not data one by one. We will use `Single<List<WeatherEntity>>` and not `Flowable<WeatherEntity>`.*
 
 Fix the `testFindAllBy()` test:
 
@@ -92,10 +94,11 @@ Fix the `testFindLatest()` test:
 * Uncomment `testFindLatest()`
 * Write the `WeatherDAO.findLatestWeather` function: `fun findLatestWeather(): Single<List<WeatherEntity>>`(@Query - get weather from weathers grouped by date and ordered by latest date)
 
+**Note ⚠️:** *SQL variable affectation is `<column> = :<variable>`*
 
-**All Android tests and unit tests should pass**
+<br>
 
-_**Note:**_ SQL variable affectation is `<column> = :<variable>`
+### All Android tests and unit tests should pass 👍
 
 
 <br>

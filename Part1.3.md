@@ -21,7 +21,8 @@ We will write a **shared ViewModel** for all the Weather View components (Weathe
 
 ### TL;DR 🚀
 
-Convert the `WeatherHeaderPresenter` into `WeatherViewModel`. Update the `getLastWeather()` to push .  Update the `WeatherActivity` to use the ViewModel instead of Presenter.
+Convert the `WeatherHeaderPresenter` into `WeatherViewModel`. Update the `getLastWeather()`, rename it `getWeather()` and push view states (`LoadingState`,`ErrorState` and `WeatherListState`). Update the `loadNewLocation(...)` function to use events and states (`LoadingLocationEvent`,`LoadLocationFailedEvent` and `WeatherListState`)
+Update `WeatherActivity`,`WeatherListFragment` and `WeatherHeaderFragment` to use a **shared ViewModel**.
 
 ## WeatherViewModel and weather data states
 
@@ -49,9 +50,13 @@ data class WeatherListState(
         val lasts: List<DailyForecastModel>
     ) : State() {
         companion object {
-            fun from(location: String, list: List<DailyForecastModel>): WeatherListState {
+            fun from(list: List<DailyForecastModel>): WeatherListState {
                 return if (list.isEmpty()) error("weather list should not be empty")
-                else WeatherListState(location, list.first(), list.takeLast(list.size - 1))
+                else {
+                    val first = list.first()
+                    val location = first.location
+                    WeatherListState(location, first, list.takeLast(list.size - 1))
+                }
             }
         }
     }
@@ -66,7 +71,7 @@ data class WeatherListState(
 
 ### TODO 🎯 - Update Koin configuration
 
-In `app_module.kt`, jst replace the presenters configuration to viewModel declaration:
+In `app_module.kt`, just replace the presenters configuration to viewModel declaration:
 
 Replace from
 
@@ -84,6 +89,7 @@ factory {
 to
 
 ```kotlin
+// WeatherViewModel declaration for Weather View components
 viewModel { WeatherViewModel(get(), get()) }
 ```
 
@@ -95,7 +101,7 @@ The `WeatherActivity` is now responsible to launch the first call of `getWeather
 
 * Declare the `viewModel` property with: `private val viewModel by viewModel<WeatherViewModel>()` 
 * Listen for states with from the `viewModel`, and bind the `ErrorState` **only** to `showError()` function
-* Call the `getWeather()` fucntion from ViewModel
+* Call the `getWeather()` function from ViewModel
 
 <br/>
 
@@ -103,7 +109,7 @@ The `WeatherActivity` is now responsible to launch the first call of `getWeather
 
 The `WeatherListFragment` just need to bind incoming weather data:
 
-* Remove onResume, onPause, showError and overrides
+* Remove `onResume()`, `onPause()`, `showError()` and overrides
 * Replace `presenter` property with the **SHARED** ViewModel of `WeatherViewModel` with: 
 
 ```kotlin
@@ -112,7 +118,7 @@ private val viewModel by sharedViewModel<WeatherViewModel>()
 
 * In `onViewCreated` function, Listen from `viewModel` states and bind the `WeatherViewModel.WeatherListState` **only** to `showWeatherItemList` function. 
 
-**Note ⚠️:_** You will need to map incoming list content and just use `lasts` property from `WeatherListState` to `WeatherItem`: `showWeatherItemList(state.lasts.map { ... })`
+**Note ⚠️:** *You will need to map incoming list content and just use `lasts` property from `WeatherListState` to `WeatherItem`: `showWeatherItemList(state.lasts.map { ... })`*
 
 <br/>
 
@@ -120,14 +126,14 @@ private val viewModel by sharedViewModel<WeatherViewModel>()
 
 The header part is also bound to the ViewModel as follow:
 
-* Remove onResume, onPause, showError functions and overrides from `WeatherHeaderContract`
+* Remove `onResume()`, `onPause()`, `showError()` functions and overrides from `WeatherHeaderContract`
 * Replace `presenter` property with a **SHARED** `WeatherViewModel` ViewModel with: 
 
 ```kotlin
 private val viewModel by sharedViewModel<WeatherViewModel>()
 ``` 
 
-* Create the `onViewCreated` fucntion and listen to `viewModel` states. Bind the `WeatherViewModel.WeatherListState` **only** to `showWeather()`, with `location` and `first`
+* Create the `onViewCreated` function and listen to `viewModel` states. Bind the `WeatherViewModel.WeatherListState` **only** to `showWeather()`, with `location` and `first`
 * Replace any `presenter` use to `viewModel`
 
 <br>
@@ -154,7 +160,7 @@ data class LoadLocationFailedEvent(val location: String, val error: Throwable) :
 	* `LoadingLocationEvent` at beginning of request
 	* `LoadLocationFailedEvent` if request failed
 
-**Note ⚠️:**:*You can copy or reuse the `getWeather()` function* 👍
+**Note ⚠️:** *You can copy or reuse the `getWeather()` function* 👍
 
 <br/>
 
@@ -178,21 +184,18 @@ fun showLoadingLocation(location: String) {
 * Listen to events with the `viewModel` (`WeatherViewModel.LoadingLocationEvent` and `WeatherViewModel.LoadLocationFailedEvent` events).
 * Bind events to `showLocationSearchFailed()` and `showLoadingLocation()`
 
-**Note ⚠️:**: *the `WeatherListState` is already caught by WeatherActivity*
+**Note ⚠️:** *the `WeatherListState` is already caught by WeatherActivity*
 
 <br/>
 
 ### Test & Run it 👍
 
-Check that the app is OK on your device (everything should work). 
+Check that the app is OK on your device (everything should work and you shoudln't see view reload with intent when new location is loaded). 
 
 For unit test:
 
 * Comment `WeatherHeaderPresenterMockTest` and `WeatherListPresenterMockTest` tests 
 * Uncomment the `WeatherViewModelMockTest` OR [write your own WeatherViewModelMockTest test](./)
-
-<br/>
-
 
 <br/>
 
