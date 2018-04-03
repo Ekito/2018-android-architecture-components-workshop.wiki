@@ -100,7 +100,7 @@ Update the definition for the new `WeatherRepositoryImpl` constructor (add an ad
 ### TODO 🎯 - Run last tests
 
 * Uncomment `WeatherRepositoryTest` from Android test
-* Comment `WeatherRepositoryTest` from unit tests 
+* Comment `datasource/WeatherRepositoryTest` from unit tests 
 * Run all tests from Android test `WeatherRepositoryTest`
 
 Make sure all tests are passing (Unit & Android)
