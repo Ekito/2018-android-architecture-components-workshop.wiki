@@ -30,16 +30,28 @@ Convert the `SplashPresenter` into `SplashViewModel`. Update the `getLastWeather
 
 ### TODO 🎯 - Prepare Events
 
-In package `view`, we prepare some global events for later reuse. Write the following `Events.kt` file:
+In package `view`, we prepare some generics events for later use. Write the following `Events.kt` file:
 
 
 ```kotlin
+/**
+ * Abstract Event from ViewModel
+ */
 open class Event
 
+/**
+ * Generic Loading Event
+ */
 object LoadingEvent : Event()
 
+/**
+ * Generic Success Event
+ */
 object SuccessEvent : Event()
 
+/**
+ * Generic Failed Event
+ */
 data class FailedEvent(val error: Throwable) : Event()
 ```
 
@@ -74,6 +86,7 @@ In `app_module.kt`, replace the presenter configuration to the viewModel one:
 From
 
 ```kotlin
+// Remove SplashPresenter declaration
 factory {
     SplashPresenter(get(), get()) as SplashContract.Presenter
 }
@@ -82,6 +95,7 @@ factory {
 to
 
 ```kotlin
+// declare SplashViewModel for Splash View
 viewModel { SplashViewModel(get(), get()) }
 ```
 <br>
@@ -90,20 +104,21 @@ viewModel { SplashViewModel(get(), get()) }
 
 Let's use our ViewModel in the `SplashActivity` to call `getLastWeather()` and listen for incoming events.
 
-* Remove onStart, onStop functions and overrides from Contract
+* Remove `onStart()`, `onStop()` functions and overrides from Contract
 * Replace the `presenter` property by our ViewModel. Let's do it with Koin:
 
 ```kotlin
+// Declare SplashViewModel with Koin and allow constructor dependency injection
 private val viewModel by viewModel<SplashViewModel>()
 ```
 
-**_Note_**: *`by viewModel<>()` is the equivalent to `ViewModelProviders.of(this).get(...)` but is lazy  and provide constructor dependency injection*
+**Note ⚠️:** *`by viewModel<>()` is the equivalent to `ViewModelProviders.of(this).get(...)` but is lazy  and provide constructor dependency injection*
 
-* In `onCreate` function, listen for incoming events on `viewModel.events`. Bind the 3 used events from the ViewModel as follow:
+* In `onCreate()` function, listen for incoming events on `viewModel.events`. Bind the 3 used events from the ViewModel as follow:
 
 ```kotlin
-is LoadingEvent -> showIsLoading()
-is SuccessEvent -> showIsLoaded()
+LoadingEvent -> showIsLoading()
+SuccessEvent -> showIsLoaded()
 is FailedEvent -> showError(...)
 ```    
 
@@ -111,6 +126,17 @@ is FailedEvent -> showError(...)
 * Fix any use of `presenter` to `viewModel`
 
 <br>
+
+### Test & Run it 👍
+
+Check that the app is OK on your device (you can start the app and load default weather). 
+
+For unit test: 
+
+* Comment `SplashPresenterMockTest` test 
+* Uncomment the `SplashViewModelMockTest` OR [write your own SplashViewModelMockTest test](./)
+
+<br/>
 
 
 
