@@ -18,8 +18,6 @@ Migrate our MVP architectured app to MVVM with Android Architecture Components
 
 This first section describes existing content that can help you later in the next steps. Don"t hesitate to browse the source code 👍
 
-_TL;DR_ Prepare generic states with `States.kt` file in package `view`. 
-
 ### Our domain data
 
 The `DailyForecastModel` is our main domain object, to describe the weather data:
