@@ -17,7 +17,9 @@
 
 This view simply displays weather detail chosen from weather view. Let's update the `DetailPresenter` class from package `view/detail` to a ViewModel version.
 
-**_TL;DR_** 🚀: Convert the `DetailPresenter` into `DetailViewModel`. Update the `getDetail()` function to push states with `LiveData` (`WeatherDetailState`,`LoadingState` and `ErrorState`).  Update the `DetailActivity` to use the ViewModel instead of Presenter.
+### TL;DR 🚀 
+
+Convert the `DetailPresenter` into `DetailViewModel`. Update the `getDetail()` function to push states with `LiveData` (`WeatherDetailState`,`LoadingState` and `ErrorState`).  Update the `DetailActivity` to use the ViewModel instead of Presenter.
 
 <br>
 
@@ -28,13 +30,16 @@ Let's rework our Presenter as a ViewModel:
 * Rename `DetailPresenter` class to `DetailViewModel`
 * Remove `DetailContract` and its overrides
 * `DetailViewModel` must now inherits from `RxViewModel()`
-* Make constructor arguments as `lateinit var` properties:
+* We won't use any constructor injection for now, as the default ViewModel factory doesn't allow us to do so (In next exercices, we will use Koin). Then make constructor arguments as `lateinit var` properties:
 
 ```kotlin
 class DetailViewModel : RxViewModel() {
 
-    lateinit var weatherRepository: WeatherRepository
-    lateinit var schedulerProvider: SchedulerProvider
+	/*
+	 * Dependencies out of constructor. Will be filled later by DetailActivity
+	 */
+	lateinit var weatherRepository: WeatherRepository
+	lateinit var schedulerProvider: SchedulerProvider
 ```    
 
 * Write a **data class** to represent our view state: `data class WeatherDetailState(val weather: DailyForecastModel) : State()` and declare it in the `DetailViewModel` class.
@@ -54,7 +59,7 @@ states.value = WeatherDetailState(...)
 states.value = ErrorState(...)
 ```
 
-**_Note ⚠️ :_** LiveData property can be updated with `value` or `postValue`. This last is used when app is in background.
+**_Note ⚠️ :_** *LiveData property can be updated with `value` or `postValue`. This last is used when app is in background.*
 
 <br>
 
@@ -87,7 +92,7 @@ val viewModel = ViewModelProviders.of(this).get(DetailViewModel::class.java)
 * Then get dependencies for `DetailViewModel` with Koin:
 
 ```kotlin
-// Get dependencies
+// Apply dependencies "manually"
 viewModel.apply {
     // Use the Koin org.koin.android.ext.android.get() function to retrieve dependencies from an Activity
     weatherRepository = get()
@@ -110,7 +115,7 @@ viewModel.states.observe(this, Observer { state ->
 
 * Finally, call the `getDetail()` function from `viewModel`, with `detailId` property
 
-**note:** *not all states are necessarily bound, it depends on our usage. The view decide to bind what it needs from the given ViewModel _contract_ (the inner State or Event of ViewModel)*
+**Note ⚠️:** *not all states are necessarily bound, it depends on our usage. The view decide to bind what it needs from the given ViewModel _contract_ (the inner State or Event of ViewModel)*
 
 <br>
 
