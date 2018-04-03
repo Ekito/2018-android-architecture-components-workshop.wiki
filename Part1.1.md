@@ -19,7 +19,9 @@ We will begin to work with the *detail* view. This view simply displays weather 
 
 Let's update the `DetailPresenter` class, in package `view/detail` to a ViewModel version.
 
-### TODO - DetailViewModel
+**_TL;DR_** 🚀: Convert the `DetailPresenter` into `DetailViewModel`. Update the `getDetail()` function to push states with `LiveData`.  Update the `DetailActivity` to use the ViewModel instead of Presenter.
+
+### TODO 🎯 - DetailViewModel
 
 Let's rework our Presenter as a ViewModel:
 
@@ -49,7 +51,7 @@ states.value = ErrorState(...)
 
 <br>
 
-### TODO - Update Koin configuration
+### TODO 🎯 - Update Koin configuration
 
 Android Architecture ViewModel API is used here without any dependency injection support for this exercise. 
 In `app_module.kt`, delete the presenter declaration:
@@ -63,7 +65,7 @@ factory {
 
 <br>
 
-### TODO - DetailActivity
+### TODO 🎯 - DetailActivity
 
 We need to declare our ViewModel in `DetailActivity.kt` in order to use the `getDetail()` function and listen to ViewModel states.
 
@@ -105,41 +107,6 @@ viewModel.states.observe(this, Observer { state ->
 <br>
 
 ### TODO - DetailViewModelMockTest
-
-Let's update the corresponding unit tests.
-
-* Rename the `DetailPresenterMockTest` to `DetailViewModelMockTest` class
-* Your mocked view is now an Android Observer (`android.arch.lifecycle.Observer`) of State:
-
-```kotlin
-@Mock
-lateinit var view: Observer<State>
-```
-
-* Rename your `presenter` property to `viewModel` and change its type to `DetailViewModel`
-
-Let's update the `before()` function to setup your dependency:
-
-* Also make the `view` observe the ViewModel with `observeForever` function: `viewModel.states.observeForever(view)`  
-* Uncomment the `InstantTaskExecutorRule` rule to allow LiveData execution in test
-
-Now update the tests to check that `view` has been notified with an `ArgumentCaptor`:
-
-```kotlin
-// setup ArgumentCaptor
-val arg = ArgumentCaptor.forClass(State::class.java)
-// Here we expect 2 calls on view.onChanged
-verify(view, times(2)).onChanged(arg.capture())
-	
-val values = arg.allValues
-// Test obtained values in order
-Assert.assertEquals(2, values.size)
-Assert.assertEquals(LoadingState, values[0])
-Assert.assertEquals(DetailViewModel.WeatherDetailState(weather), values[1])
-```
-
-**Checks that all your tests are passing**
-
 <br/>
 
 ### Next step: [1.2 - ViewModel & Events with the Splash View](./Part1.2)
