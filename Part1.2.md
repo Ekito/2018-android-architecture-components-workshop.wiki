@@ -134,7 +134,7 @@ Check that the app is OK on your device (you can start the app and load default 
 For unit test: 
 
 * Comment `SplashPresenterMockTest` test 
-* Uncomment the `SplashViewModelMockTest` OR [write your own SplashViewModelMockTest test](./)
+* Uncomment the `SplashViewModelMockTest` OR [write your own SplashViewModelMockTest test](./PartTests#12---splashviewmodelmocktest)
 
 <br/>
 
