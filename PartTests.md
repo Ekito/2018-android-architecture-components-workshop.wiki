@@ -1,13 +1,8 @@
 ### Steps
 
-* [1.0 - Preparing](./Part1.0)
 * [1.1 - First ViewModel & LiveData with Weather Detail View](./Part1.1)
 * [1.2 - ViewModel & Events with the Splash View](./Part1.2)
 * [1.3 - Shared ViewModel between Activity/Fragments, with the Weather View](./Part1.3)
-* [2.1 - Create the weather entity](./Part2.1)
-* [2.2 - Write the Weather DAO and set up the Room database](./Part2.2)
-* [2.3 - Update the weather repository and run](./Part2.3)
-
 
 <br>
 
