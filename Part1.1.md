@@ -15,7 +15,7 @@
 
 ## 1.1 - First ViewModel & LiveData with Weather Detail View
 
-This view simply displays weather hat has been chosen from weather view. Let's update the `DetailPresenter` class, in package `view/detail` to a ViewModel version.
+This view simply displays weather detail chosen from weather view. Let's update the `DetailPresenter` class from package `view/detail` to a ViewModel version.
 
 **_TL;DR_** 🚀: Convert the `DetailPresenter` into `DetailViewModel`. Update the `getDetail()` function to push states with `LiveData` (`WeatherDetailState`,`LoadingState` and `ErrorState`).  Update the `DetailActivity` to use the ViewModel instead of Presenter.
 
@@ -38,7 +38,14 @@ class DetailViewModel : RxViewModel() {
 ```    
 
 * Write a **data class** to represent our view state: `data class WeatherDetailState(val weather: DailyForecastModel) : State()` and declare it in the `DetailViewModel` class.
-* Replace `view` property with a **LiveData** property called **states**: `val states = MutableLiveData<State>()`
+* Replace `view` property with a **LiveData** property called **states** (backend on private `MutableLiveData`): 
+
+```kotlin
+private val mStates = MutableLiveData<State>()
+val states: LiveData<State>
+    get() = mStates
+```
+
 * Update the `getDetail()` function to use the `states` property to write `WeatherDetailState`,`LoadingState` and `ErrorState` instead of calling MVP View.
 
 ```kotlin
@@ -80,8 +87,9 @@ val viewModel = ViewModelProviders.of(this).get(DetailViewModel::class.java)
 * Then get dependencies for `DetailViewModel` with Koin:
 
 ```kotlin
+// Get dependencies
 viewModel.apply {
-    // Use the Koin org.koin.android.ext.android.get() function to retrieve dependencies from an Activity 
+    // Use the Koin org.koin.android.ext.android.get() function to retrieve dependencies from an Activity
     weatherRepository = get()
     schedulerProvider = get()
 }
@@ -91,13 +99,13 @@ viewModel.apply {
 
 ```kotlin
 viewModel.states.observe(this, Observer { state ->
-	    state?.let {
-	        when (state) {
-	            is ErrorState -> showError(state.error)
-	            is DetailViewModel.WeatherDetailState -> showDetail(state.weather)
-	        }
+	state?.let {
+	    when (state) {
+	        is ErrorState -> showError(state.error)
+	        is DetailViewModel.WeatherDetailState -> showDetail(state.weather)
 	    }
-	})
+	}
+})
 ``` 
 
 * Finally, call the `getDetail()` function from `viewModel`, with `detailId` property
