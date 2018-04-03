@@ -126,7 +126,7 @@ Check that the app is OK on your device (you can select a weather detail).
 For unit test: 
 
 * Comment `DetailPresenterMockTest` test 
-* Uncomment the `DetailViewModelMockTest` OR [write your own DetailViewModelMockTest test](./)
+* Uncomment the `DetailViewModelMockTest` OR [write your own DetailViewModelMockTest test](./PartTests#11---detailviewmodelmocktest)
 
 <br/>
 
