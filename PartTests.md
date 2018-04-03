@@ -10,8 +10,9 @@
 * [2.3 - Update the weather repository and run](./Part2.3)
 
 
+<br>
 
-### Test 1.0 - DetailViewModelMockTest
+### 1.1 - DetailViewModelMockTest
 
 Let's update the corresponding unit tests.
 
@@ -45,7 +46,21 @@ Assert.assertEquals(LoadingState, values[0])
 Assert.assertEquals(DetailViewModel.WeatherDetailState(weather), values[1])
 ```
 
-**Checks that all your tests are passing**
+<br>
+
+### 1.2 - SplashViewModelMockTest
+
+Update the corresponding tests in `SplashViewModelMockTest.kt`:
+
+* Rename `SplashPresenterMockTest` class to `SplashViewModelMockTest`
+* Uncomment `InstantTaskExecutorRule`
+* Rename `presenter` property to `viewModel`
+* Change type of `view` property to `Observer<Event>`
+* Update `before()` function to observe your viewModel
+* Update the tests using `ArgumentCaptor` to check the returned events 
+
+<br>
+
 
 
 
