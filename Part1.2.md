@@ -112,8 +112,6 @@ Let's use our ViewModel in the `SplashActivity` to call `getLastWeather()` and l
 private val viewModel by viewModel<SplashViewModel>()
 ```
 
-**Note ⚠️:** *`by viewModel<>()` is the equivalent to `ViewModelProviders.of(this).get(...)` but is lazy  and provide constructor dependency injection*
-
 * In `onCreate()` function, listen for incoming events on `viewModel.events`. Bind the 3 used events from the ViewModel as follow:
 
 ```kotlin
@@ -124,6 +122,8 @@ is FailedEvent -> showError(...)
 
 * And don't forget to call the `viewModel.getLastWeather()` function
 * Fix any use of `presenter` to `viewModel`
+
+**Note ⚠️:** *`by viewModel()` is the equivalent to `ViewModelProviders.of(this).get(...)` but is lazy  and provide constructor dependency injection*
 
 <br>
 
