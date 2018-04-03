@@ -17,13 +17,15 @@
 
 The weather view displays all the weather data for current day and for next days. 
 
-We will write a **shared ViewModel** for all components of the Weather View (WeatherActivity, WeatherHeaderFragment and WeatherListFragment). For this, we will use states and events.
+We will write a **shared ViewModel** for all the Weather View components (WeatherActivity, WeatherHeaderFragment and WeatherListFragment). For this, we will use states (to display the weather data) and events (to notify about location loading).
 
-<br/>
+### TL;DR 🚀
+
+Convert the `WeatherHeaderPresenter` into `WeatherViewModel`. Update the `getLastWeather()` to push .  Update the `WeatherActivity` to use the ViewModel instead of Presenter.
 
 ## WeatherViewModel and weather data states
 
-### TODO - Clean up
+### TODO 🎯 - Clean up
 
 Make some clean up:
 
@@ -32,7 +34,7 @@ Make some clean up:
 
 <br/>
 
-### TODO - WeatherViewModel with States
+### TODO 🎯 - WeatherViewModel with States
 
 Let's start our WeatherViewModel from `WeatherHeaderPresenter` class:
 
@@ -62,7 +64,7 @@ data class WeatherListState(
 
 <br/>
 
-### TODO - Update Koin configuration
+### TODO 🎯 - Update Koin configuration
 
 In `app_module.kt`, jst replace the presenters configuration to viewModel declaration:
 
@@ -87,7 +89,7 @@ viewModel { WeatherViewModel(get(), get()) }
 
 <br/>
 
-### TODO - WeatherActivity
+### TODO 🎯 - WeatherActivity
 
 The `WeatherActivity` is now responsible to launch the first call of `getWeather()` and handle global errors. The `WeatherViewModel` will retain weather data for all other parts of the view. 
 
@@ -97,7 +99,7 @@ The `WeatherActivity` is now responsible to launch the first call of `getWeather
 
 <br/>
 
-### TODO - WeatherListFragment
+### TODO 🎯 - WeatherListFragment
 
 The `WeatherListFragment` just need to bind incoming weather data:
 
@@ -110,11 +112,11 @@ private val viewModel by sharedViewModel<WeatherViewModel>()
 
 * In `onViewCreated` function, Listen from `viewModel` states and bind the `WeatherViewModel.WeatherListState` **only** to `showWeatherItemList` function. 
 
-**_note:_** You will need to map incoming list content and just use `lasts` property from `WeatherListState` to `WeatherItem`: `showWeatherItemList(state.lasts.map { ... })`
+**Note ⚠️:_** You will need to map incoming list content and just use `lasts` property from `WeatherListState` to `WeatherItem`: `showWeatherItemList(state.lasts.map { ... })`
 
 <br/>
 
-### TODO - WeatherHeaderFragment
+### TODO 🎯 - WeatherHeaderFragment
 
 The header part is also bound to the ViewModel as follow:
 
@@ -136,7 +138,7 @@ We want to notify our UI with events that we are trying to load new weather data
 
 <br>
 
-### TODO - WeatherViewModel with loading events
+### TODO 🎯 - WeatherViewModel with loading events
 
 Let's declare our events as follow:
 
@@ -152,11 +154,11 @@ data class LoadLocationFailedEvent(val location: String, val error: Throwable) :
 	* `LoadingLocationEvent` at beginning of request
 	* `LoadLocationFailedEvent` if request failed
 
-**_Note_**:*You can copy or reuse the `getWeather()` function* 👍
+**Note ⚠️:**:*You can copy or reuse the `getWeather()` function* 👍
 
 <br/>
 
-### TODO - WeatherHeaderFragment with loading events
+### TODO 🎯 - WeatherHeaderFragment with loading events
 
 Let's finalize our `WeatherHeaderFragment` with events:
 
@@ -176,26 +178,21 @@ fun showLoadingLocation(location: String) {
 * Listen to events with the `viewModel` (`WeatherViewModel.LoadingLocationEvent` and `WeatherViewModel.LoadLocationFailedEvent` events).
 * Bind events to `showLocationSearchFailed()` and `showLoadingLocation()`
 
-**_Note_**: *the `WeatherListState` is already caught by WeatherActivity*
+**Note ⚠️:**: *the `WeatherListState` is already caught by WeatherActivity*
 
 <br/>
 
-### TODO - WeatherViewModelMockTest
+### Test & Run it 👍
 
-Let's update our tests. From the `WeatherHeaderPresenterMockTest` class:
+Check that the app is OK on your device (everything should work). 
 
-* Delete `WeatherListPresenterMockTest`
-* Rename `WeatherHeaderPresenterMockTest` class to `WeatherViewModelMockTest`
-* Rename `presenter` property to `viewModel`
-* Change type of `view` property to `Observer<State>`, and rename it `statesView`
-* Add a new view, `eventsView` of type `Observer<Event>` 
-* Uncomment `InstantTaskExecutorRule`
-* Update `before()` function to observe with `statesView` and `eventsView`
-* Update the tests using `ArgumentCaptor` to check the returned states and events (look at the `MockedData` object which contains mocked data)
+For unit test:
 
-<br>
+* Comment `WeatherHeaderPresenterMockTest` and `WeatherListPresenterMockTest` tests 
+* Uncomment the `WeatherViewModelMockTest` OR [write your own WeatherViewModelMockTest test](./)
 
-**Checks that all your tests are passing**
+<br/>
+
 
 <br/>
 

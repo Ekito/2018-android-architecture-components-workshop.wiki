@@ -1,10 +1,9 @@
 ### Steps
 
-* [2.1 - Create the weather entity](./Part2.1)
-* [2.2 - Write the Weather DAO and set up the Room database](./Part2.2)
-* [2.3 - Update the weather repository and run](./Part2.3)
-
-
+* [1.0 - Preparing](./Part1.0)
+* [1.1 - First ViewModel & LiveData with Weather Detail View](./Part1.1)
+* [1.2 - ViewModel & Events with the Splash View](./Part1.2)
+* [1.3 - Shared ViewModel between Activity/Fragments, with the Weather View](./Part1.3)
 * [2.1 - Create the weather entity](./Part2.1)
 * [2.2 - Write the Weather DAO and set up the Room database](./Part2.2)
 * [2.3 - Update the weather repository and run](./Part2.3)
@@ -61,6 +60,19 @@ Update the corresponding tests in `SplashViewModelMockTest.kt`:
 
 <br>
 
+### 1.3 - WeatherViewModelMockTest
 
+Let's update our tests. From the `WeatherHeaderPresenterMockTest` class:
+
+* Delete `WeatherListPresenterMockTest`
+* Rename `WeatherHeaderPresenterMockTest` class to `WeatherViewModelMockTest`
+* Rename `presenter` property to `viewModel`
+* Change type of `view` property to `Observer<State>`, and rename it `statesView`
+* Add a new view, `eventsView` of type `Observer<Event>` 
+* Uncomment `InstantTaskExecutorRule`
+* Update `before()` function to observe with `statesView` and `eventsView`
+* Update the tests using `ArgumentCaptor` to check the returned states and events (look at the `MockedData` object which contains mocked data)
+
+<br>
 
 
