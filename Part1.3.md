@@ -36,7 +36,7 @@ Let's start our WeatherViewModel from `WeatherHeaderPresenter` class:
 
 * Remove `WeatherListPresenter`,`WeatherListContract` & `WeatherHeaderContract` 
 * Rename `WeatherHeaderPresenter` to `WeatherViewModel`
-* Remove overrides in `WeatherHeaderPresenter`
+* Remove overrides from old contract interface
 * Rename `getWeatherOfTheDay()` to `getWeather()`
 * Add the following `WeatherListState` data class at the end of the ViewModel:
 
