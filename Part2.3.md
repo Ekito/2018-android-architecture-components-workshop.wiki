@@ -101,6 +101,7 @@ In `app_module.kt`, update the definition for the new `WeatherRepositoryImpl` co
 * Uncomment `WeatherRepositoryTest` from Android test
 * Comment `datasource/WeatherRepositoryTest` from unit tests 
 * Run all tests from Android test `WeatherRepositoryTest`
+* Run the weather app on your device!
 
 Make sure all tests are passing (Unit & Android)
 
