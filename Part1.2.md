@@ -87,7 +87,7 @@ val events: LiveData<Event>
 
 ### TODO 🎯 - Update Koin configuration
 
-In `app_module.kt`, replace the presenter configuration to the viewModel one:
+In `app_module.kt`, replace the presenter configuration to the ViewModel one:
 
 From
 
