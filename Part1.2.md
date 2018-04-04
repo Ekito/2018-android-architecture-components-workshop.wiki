@@ -73,7 +73,11 @@ class SplashViewModel(
 ) : RxViewModel() {
 ```
 
-* Replace the `view` property with `events` **SingleLiveEvent** property: `val events = SingleLiveEvent<Event>()`
+* Replace the `view` property with `events` **SingleLiveEvent** property: 
+
+```kotlin
+val events = SingleLiveEvent<Event>()
+```
 
 * Update the `getLastWeather()` function to use the `events` SingleLiveEvent prooperty with `LoadingEvent`, `SuccessEvent` and `FailedEvent` events (it's the same LiveData API under the hood, reuse `value` or `postValue()`).
 
