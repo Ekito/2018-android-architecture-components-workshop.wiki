@@ -87,7 +87,7 @@ factory {
 We need to declare our ViewModel in `DetailActivity.kt` in order to use the `getDetail()` function and listen to ViewModel states.
 
 * Remove overrides from `DetailContract` 
-* Remove onStart, onStop functions and `presenter` property
+* Remove `onStart()`, `onStop()` functions and `presenter` property
 * In `onCreate()` function, declare the `DetailViewModel` ViewModel with `ViewModelProviders`:
 
 ```kotlin
