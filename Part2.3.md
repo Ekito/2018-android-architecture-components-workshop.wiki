@@ -20,7 +20,6 @@ We are now ready! We can put all the Room components together to update our `Wea
 
 Let's rewrite the `WeatherRepositoryImpl` class. Just replace the class with the code below, which uses `WeatherDAO` instead of local memory cache.
 
-* Remove `lastLocationFromCache()` and `weatherCache` property 
 * `WeatherRepositoryImpl` constructor is now:
 
 ```kotlin
@@ -29,7 +28,7 @@ class WeatherRepositoryImpl(
     private val weatherDAO: WeatherDAO
 ) : WeatherRepository {
 ```
-
+* Remove `lastLocationFromCache()` and `weatherCache` property 
 * `getWeatherDetail` use directly the DAO:
 
 ```kotlin
