@@ -76,7 +76,9 @@ class SplashViewModel(
 * Replace the `view` property with `events` **SingleLiveEvent** property: 
 
 ```kotlin
-val events = SingleLiveEvent<Event>()
+private val mEvents = SingleLiveEvent<Event>()
+val events: LiveData<Event>
+     get() = mEvents
 ```
 
 * Update the `getLastWeather()` function to use the `events` SingleLiveEvent prooperty with `LoadingEvent`, `SuccessEvent` and `FailedEvent` events (it's the same LiveData API under the hood, reuse `value` or `postValue()`).
