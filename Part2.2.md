@@ -56,7 +56,7 @@ abstract class WeatherDatabase : RoomDatabase() {
 
 ### TODO - Update Koin dependency injection
 
-Add the following instances to `weatherAppModule` configuration:
+In `app_module.kt`, add the following instances to `weatherAppModule` configuration:
 
 ```kotlin
     // Room Database
