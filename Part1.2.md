@@ -20,7 +20,7 @@ Let's go with the `SplashPresenter` class from package `view/splash`.
 
 ### Why we need events
 
-We want to reload data with our splash screen it every time we open this view. Thus, we can't use LiveData as it will retain the last state of our view. That's why we need a more *transient* way of pushing LiveData. An **event** is a particular LiveData type:  `SingleLiveEvent` represents a type of stream, that doesn't retain the last state.
+We want to reload data during our splash screen, every time we start it. Thus, we can't use LiveData as it will retain the last state of our view. That's why we need a more *transient* way of pushing data with LiveData. **An event** is a represented by a particular LiveData type:  `SingleLiveEvent`. It's a type of stream that doesn't retain the last state.
 
 ### TL;DR 🚀
 
