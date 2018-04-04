@@ -59,9 +59,9 @@ val states: LiveData<State>
 * Update the `getDetail()` function to use the `states` property to write `WeatherDetailState`,`LoadingState` and `ErrorState` instead of calling MVP View.
 
 ```kotlin
-states.value = LoadingState
-states.value = WeatherDetailState(...)
-states.value = ErrorState(...)
+mStates.value = LoadingState
+mStates.value = WeatherDetailState(...)
+mStates.value = ErrorState(...)
 ```
 
 **_Note ⚠️ :_** *LiveData property can be updated with `value` or `postValue`. This last is used when app is in background.*
