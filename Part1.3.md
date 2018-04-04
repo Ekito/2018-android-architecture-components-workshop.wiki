@@ -96,7 +96,12 @@ viewModel { WeatherViewModel(get(), get()) }
 
 The `WeatherActivity` is now responsible to launch the first call of `getWeather()` and handle global errors. The `WeatherViewModel` will retain weather data for all other parts of the view. 
 
-* Declare the `viewModel` property with: `private val viewModel by viewModel<WeatherViewModel>()` 
+* Declare the `viewModel` property with: 
+
+```kotlin
+private val viewModel by viewModel<WeatherViewModel>()
+``` 
+
 * Listen for states with from the `viewModel`, and bind the `ErrorState` **only** to `showError()` function
 * Call the `getWeather()` function from ViewModel
 
