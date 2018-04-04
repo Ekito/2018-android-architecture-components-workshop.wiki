@@ -87,7 +87,7 @@ class WeatherRepositoryImpl(
 
 ### TODO 🎯 - Update Koin configuration:
 
-In `app_module.kt`, update the definition for the new `WeatherRepositoryImpl` constructor (add an additional `get()` to fill dependency for constructor):
+In `app_module.kt`, update the definition for the new `WeatherRepositoryImpl` constructor (add an additional `get()` to fill dependency for constructor, else you'll get a compilation error):
 
 ```kotlin
     // Weather Data Repository
