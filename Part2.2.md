@@ -33,7 +33,7 @@ interface WeatherDAO {
 }
 ```
 
-**Note ⚠️:** *We are directly using RxJava types.*
+**Note ⚠️:** *We are using RxJava types for our DAO to be directly compatible with existing `WeatherRepository` RxJava streams.*
 
 <br>
 
