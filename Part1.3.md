@@ -15,7 +15,7 @@
 
 ## 1.3 - Shared ViewModel between Activity/Fragments, with the Weather View
 
-The weather view displays all the weather data for current day and for next days. 
+The weather view displays all the weather data for the current day and for next days. 
 
 We will write a **shared ViewModel** for all the Weather View components (WeatherActivity, WeatherHeaderFragment and WeatherListFragment). For this, we will use states (to display the weather data) and events (to notify about location loading).
 
@@ -68,7 +68,7 @@ data class WeatherListState(
 
 ### TODO 🎯 - Update Koin configuration
 
-In `app_module.kt`, just replace the presenters configuration to viewModel declaration:
+In `app_module.kt`, just replace the presenters' configuration to viewModel declaration:
 
 Replace from
 
