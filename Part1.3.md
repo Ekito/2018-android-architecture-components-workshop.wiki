@@ -103,6 +103,7 @@ private val viewModel by viewModel<WeatherViewModel>()
 ``` 
 
 * Listen for states with from the `viewModel`, and bind the `ErrorState` **only** to `showError()` function
+* the `showError()` function can be now private
 * Call the `getWeather()` function from ViewModel
 
 <br/>
