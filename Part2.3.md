@@ -109,4 +109,4 @@ Make sure all tests are passing (Unit & Android)
 
 ## Congrats, You're done 👍 🍾
 
-The weather app now stores your last location. Kill the app and restart it. You should have your last location stead of the default "Paris" location.
+The weather app now stores your last location. Kill the app and restart it. You should have your last location instead of the default "Paris" location.
