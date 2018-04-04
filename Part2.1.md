@@ -56,6 +56,7 @@ We will need to map data:
 data class WeatherEntity(...){
 	companion object {
 			fun from(model: DailyForecastModel, date: Date) = WeatherEntity(
+                            model.id,
 		            model.location,
 		            model.day,
 		            model.shortText,
@@ -67,7 +68,6 @@ data class WeatherEntity(...){
 		            model.wind.kph,
 		            model.wind.dir,
 		            model.humidity.humidity,
-		            model.id,
 		            date
         )
 	}
