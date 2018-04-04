@@ -98,7 +98,7 @@ Fix the `testFindLatest()` test:
 
 <br>
 
-**Note ⚠️:** * The `KoinTest` interface allows you to use `by inject()` lazy injectors in any Test file. This helps us retrieve easily `WeatherDatabase` and `WeatherDAO` instances from current runtime. We can also override current Koin definitions. i.e: give an in-memory `WeatherDatabase` version for the current test*
+**Note ⚠️:** *The `KoinTest` interface allows you to use `by inject()` lazy injectors in any Test file. This helps us retrieve easily `WeatherDatabase` and `WeatherDAO` instances from current runtime. We can also override current Koin definitions. i.e: give an in-memory `WeatherDatabase` version for the current test*
 
 <br>
 
