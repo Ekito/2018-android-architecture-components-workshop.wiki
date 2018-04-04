@@ -195,7 +195,7 @@ fun showLoadingLocation(location: String) {
 
 ### Test & Run it 👍
 
-Check that the app is OK on your device (everything should work and you shouldn't see view reload with intent when new location is loaded). 
+Check that the app is OK on your device (everything should work and location reload is done without reloading the activity with an intent). 
 
 For unit test:
 
