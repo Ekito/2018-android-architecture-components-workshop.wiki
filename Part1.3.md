@@ -123,6 +123,8 @@ private val viewModel by sharedViewModel<WeatherViewModel>()
 
 **Note ⚠️:** *You will need to map incoming list content and just use `lasts` property from `WeatherListState` to `WeatherItem`: `showWeatherItemList(state.lasts.map { ... })`*
 
+**Note ⚠️:** *by sharedViewModel() is the equivalent to ViewModelProviders.of(this.activity).get(...), is also lazy and provide constructor dependency injection*
+
 <br/>
 
 ### TODO 🎯 - WeatherHeaderFragment
