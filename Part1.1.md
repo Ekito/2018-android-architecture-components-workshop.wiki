@@ -42,7 +42,12 @@ class DetailViewModel : RxViewModel() {
 	lateinit var schedulerProvider: SchedulerProvider
 ```    
 
-* Write a **data class** to represent our view state: `data class WeatherDetailState(val weather: DailyForecastModel) : State()` and declare it in the `DetailViewModel` class.
+* Write a **data class** to represent our view state, at the end of `DetailViewModel` class: 
+
+```kotlin
+data class WeatherDetailState(val weather: DailyForecastModel) : State()`
+```
+
 * Replace `view` property with a **LiveData** property called **states** (backend on private `MutableLiveData`): 
 
 ```kotlin
