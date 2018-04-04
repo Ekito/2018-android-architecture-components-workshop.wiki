@@ -30,20 +30,13 @@ We will write a **shared ViewModel** for all the Weather View components (Weathe
 
 ## WeatherViewModel and weather data states
 
-### TODO 🎯 - Clean up
-
-Make some clean up:
-
-* Remove `WeatherListPresenter`,`WeatherListContract` & `WeatherHeaderContract` 
-* Remove overrides in `WeatherHeaderPresenter`
-
-<br/>
-
 ### TODO 🎯 - WeatherViewModel with States
 
 Let's start our WeatherViewModel from `WeatherHeaderPresenter` class:
 
+* Remove `WeatherListPresenter`,`WeatherListContract` & `WeatherHeaderContract` 
 * Rename `WeatherHeaderPresenter` to `WeatherViewModel`
+* Remove overrides in `WeatherHeaderPresenter`
 * Rename `getWeatherOfTheDay()` to `getWeather()`
 * Add the following `WeatherListState` data class at the end of the ViewModel:
 
