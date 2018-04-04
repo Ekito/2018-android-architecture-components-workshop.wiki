@@ -75,7 +75,7 @@ Write the following `States.kt` file in package `view`:
 
 ```kotlin
 /**
- * Abstract State
+ * Abstract State pushed by ViewModel
  */
 open class State
 
