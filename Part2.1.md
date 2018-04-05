@@ -25,7 +25,7 @@ Let's write the entity:
 
 ```kotlin
 data class WeatherEntity(    
-	val id: String,
+    val id: String,
     val location: String,
     val day: String,
     val shortText: String,
