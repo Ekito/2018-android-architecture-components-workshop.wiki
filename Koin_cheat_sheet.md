@@ -15,20 +15,14 @@ Koin is:
 Just setup your app with the needed Gradle dependencies:
 
 ```gradle
-// Add Jcenter to your repositories if needed
 repositories {
 	jcenter()    
 }
 
-// Core features
-compile "org.koin:koin-core:$koin_version"
-
 // Android features
 compile "org.koin:koin-android:$koin_version"
-
 // Android Architecture Components ViewModel features
 compile "org.koin:koin-android-architecture:$koin_version"
-
 // For JUnit testing
 testCompile "org.koin:koin-test:$koin_version"
 ```
