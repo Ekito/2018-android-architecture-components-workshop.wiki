@@ -12,19 +12,17 @@ Koin is:
 
 ## Gradle
 
-Just setup your app with the needed Gradle dependencies:
+Just setup your app with the needed Gradle dependencies (need `jcenter` repository):
 
 ```gradle
-repositories {
-	jcenter()    
-}
-
 // Android features
 compile "org.koin:koin-android:$koin_version"
 // Android Architecture Components ViewModel features
 compile "org.koin:koin-android-architecture:$koin_version"
 // For JUnit testing
 testCompile "org.koin:koin-test:$koin_version"
+// For Android Tests
+androidTestCompile "org.koin:koin-test:$koin_version"
 ```
 
 Actual Koin version: `0.9.1`
