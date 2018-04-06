@@ -65,6 +65,7 @@ Given a Kotlin class `class MyComponent()`, let's declare a singleton instance w
 
 ```kotlin
 val myModule = applicationContext {
+
 	// A singleton definition for MyComponent
 	bean { MyComponent() }
 } 
@@ -78,6 +79,7 @@ Given a Kotlin class `class MyPresenter()`, let's declare a factory instance wit
 
 ```kotlin
 val myModule = applicationContext {
+
 	// A factory definition for MyComponent
 	factory { MyPresenter() }
 } 
@@ -100,8 +102,10 @@ We use the `get()` function in `ComponentB`'s constructor to resolve needed depe
 
 ```kotlin
 val myModule = applicationContext {
+	
 	// Declare a singleton for ComponentA
 	bean { ComponentA() }
+
 	// Declare a singleton for ComponentB, with retrieved ComponentA instance
 	bean { ComponentB(get()) } // No need to write get<ComponentA>(), Kotlin is smart enough
 } 
@@ -122,7 +126,9 @@ To make a defintion that match `MyInterface`, we can use the `as` expression eit
 
 ```kotlin
 val myModule = applicationContext {
+
 	bean { ComponentA() as MyInterface } // will match MyInterface type only
+	
 	// or
 	bean { ComponentA() } bind MyInterface::class // will match ComponentA and MyInterface types
 }
@@ -163,13 +169,13 @@ val myModule = applicationContext {
 } 
 ```
 
-* lazy inject with property declaration with `by inject()`
+* **lazy injected property** declaration with `by inject()`
 
 ```kotlin
 val myComponent by inject<MyComponent>()
 ```
 
-* eager inject with `get()` 
+* **eager inject** with `get()` 
 
 ```kotlin
 class MyActivity : AppCompatActivity() {
@@ -184,8 +190,65 @@ class MyActivity : AppCompatActivity() {
 
 Those two functions can also be used in `Fragment` and `Service`.
 
+## Koin for Android Architecture
+
 ### Declare a ViewModel
 
+For Android Architecture Components, Koin propose a couple of features to help you create ViewModel instances from Koin and inject it by constructor. Just get the Gradle dependency, start Koin and you're ready 👍
+
+The `koin-android-architecture` module introduce the new `viewModel` keyword to declare a `ViewModel` component.
+
+Given `MyViewModel` a ViewModel class: `class MyViewModel() : ViewModel()`
+
+```kotlin
+val myModule = applicationContext {
+
+	// A viewModel definition for MyViewModel
+	viewModel { MyViewModel() }
+} 
+```
+
+### Inject a ViewModel
+
+Given `MyViewModel` ViewModel class with a its `MyRepository` dependency:
+
+```kotlin
+class MyRepository()
+class MyViewModel(myRepository : MyRepository) : ViewModel()
+```
+
+The corresponding Koin module:
+
+```kotlin
+val myModule = applicationContext {
+	// MyRepository singleton definition
+	bean { MyRepository() } 
+
+	// MyViewModel viewModel definition
+	viewModel { MyViewModel(get()) }
+} 
+```
+
+As for standard injection, you have two ways of retrieving your `MyViewModel` instance:
+
+* **lazy injected property** declaration with `by viewModel()`
+
+```kotlin
+val myViewModel by viewModel<MyViewModel>()
+```
+
+* **eager inject** with `getViewModel()` 
+
+```kotlin
+class MyActivity : AppCompatActivity() {
+
+    override fun onCreate() {
+    	 super.onCreate()
+
+    	 val myViewModel = getViewModel<MyViewModel>()
+    }
+}
+```
 
 
 ### Share a ViewModel
