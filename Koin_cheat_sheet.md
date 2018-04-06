@@ -64,8 +64,8 @@ Given a Kotlin class `class MyComponent()`, let's declare a singleton instance w
 ```kotlin
 val myModule = applicationContext {
 
-	// A singleton definition for MyComponent
-	bean { MyComponent() }
+    // A singleton definition for MyComponent
+    bean { MyComponent() }
 } 
 ```
 
@@ -78,8 +78,8 @@ Given a Kotlin class `class MyPresenter()`, let's declare a factory instance wit
 ```kotlin
 val myModule = applicationContext {
 
-	// A factory definition for MyComponent
-	factory { MyPresenter() }
+    // A factory definition for MyComponent
+    factory { MyPresenter() }
 } 
 ```
 
@@ -101,11 +101,11 @@ We use the `get()` function in `ComponentB`'s constructor to resolve needed depe
 ```kotlin
 val myModule = applicationContext {
 	
-	// Declare a singleton for ComponentA
-	bean { ComponentA() }
+    // Declare a singleton for ComponentA
+    bean { ComponentA() }
 
-	// Declare a singleton for ComponentB, with retrieved ComponentA instance
-	bean { ComponentB(get()) } // No need to write get<ComponentA>(), Kotlin is smart enough
+    // Declare a singleton for ComponentB, with retrieved ComponentA instance
+    bean { ComponentB(get()) } // No need to write get<ComponentA>(), Kotlin is smart enough
 } 
 ```
 
@@ -124,11 +124,11 @@ To make a defintion that match `MyInterface`, we can use the `as` expression eit
 
 ```kotlin
 val myModule = applicationContext {
-	// will match MyInterface type only
-	bean { ComponentA() as MyInterface } 
+    // will match MyInterface type only
+    bean { ComponentA() as MyInterface } 
 	
-	// will match ComponentA and MyInterface types
-	bean { ComponentA() } bind MyInterface::class 
+    // will match ComponentA and MyInterface types
+    bean { ComponentA() } bind MyInterface::class 
 }
 ```
 
@@ -157,13 +157,11 @@ class MyApplicatoin : Application() {
 
 Koin propose you to retrieve your components inside your `Activity` and `Fragment` with `by inject()` or `get()` functions.
 
-Given a declared module:
+Given a declared module, with for `class MyComponent`:
 
 ```kotlin
-class MyComponent
-
 val myModule = applicationContext {
-	bean { MyComponent() }
+    bean { MyComponent() }
 } 
 ```
 
@@ -205,8 +203,8 @@ Given `MyViewModel` a ViewModel class: `class MyViewModel() : ViewModel()`
 ```kotlin
 val myModule = applicationContext {
 
-	// A viewModel definition for MyViewModel
-	viewModel { MyViewModel() }
+    // A viewModel definition for MyViewModel
+    viewModel { MyViewModel() }
 } 
 ```
 
@@ -223,11 +221,11 @@ The corresponding Koin module:
 
 ```kotlin
 val myModule = applicationContext {
-	// MyRepository singleton definition
-	bean { MyRepository() } 
+    // MyRepository singleton definition
+    bean { MyRepository() } 
 
-	// MyViewModel viewModel definition
-	viewModel { MyViewModel(get()) }
+    // MyViewModel viewModel definition
+    viewModel { MyViewModel(get()) }
 } 
 ```
 
