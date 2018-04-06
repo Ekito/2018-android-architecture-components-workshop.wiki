@@ -149,13 +149,46 @@ class MyApplicatoin : Application() {
 }
 ```
 
-### Retrieve Koin instances with Inject/Get
+### Retrieve Koin instances
+
+The Android runtime doesn't allow you to create `Activity` instance directly. And `Fragment` instances are very closed to `FragmentManager` handling. That's why Koin propose you to retrieve your components inside your `Activity` and `Fragment` with `by inject()` lor `get()` functions.
+
+Given a declared module:
+
+```kotlin
+class MyComponent
+
+val myModule = applicationContext {
+	bean { MyComponent() }
+} 
+```
+
+* lazy inject with property declaration with `by inject()`
+
+```kotlin
+val myComponent by inject<MyComponent>()
+```
+
+* eager inject with `get()` 
+
+```kotlin
+class MyActivity : AppCompatActivity() {
+
+    override fun onCreate() {
+    	 super.onCreate()
+
+    	 val myComponent = get<MyComponent>()
+    }
+}
+```
+
+Those two functions can also be used in `Fragment` and `Service`.
+
+### Declare a ViewModel
 
 
 
-### declare a ViewModel
-
-### share a ViewModel
+### Share a ViewModel
 
 ## Testing with Koin
 
