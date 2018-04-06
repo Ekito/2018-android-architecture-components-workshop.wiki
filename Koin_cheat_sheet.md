@@ -133,6 +133,21 @@ val myModule = applicationContext {
 ```
 
 
+### Linking modules
+
+All definitions are lazy. This means that instances will be resolved at runtime. To assemble modules, just list them when your start Koin. Given modules with respecting definitions:
+
+```kotlin
+val moduleA = applicationContext {
+    bean { ComponentA() }
+} 
+val moduleB = applicationContext {
+    bean { ComponentB(get()) }
+} 
+```
+
+To run `moduleB`, you need `moduleA`. Just list them all at start: `startKoin(this, listOf(moduleA,moduleB))`
+
 ## Koin for Android
 
 Koin works out of the box with Android world. Just get the needed Gradle dependency and start Koin with your modules 👍
