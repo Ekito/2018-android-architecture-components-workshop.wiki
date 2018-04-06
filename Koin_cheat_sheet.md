@@ -6,7 +6,7 @@ Koin is a pragmatic and concise Kotlin dependency injection framework.
 
 Koin is: 
 
-- DSL First: describe your app with a Kotlin DSL (compiled directly from with your code, refactor friendly) 
+- DSL First: describe your app with a Kotlin DSL (compiled directly with your code, refactor friendly) 
 - Concise: easy API to learn (few DSL keywords and few key API) 
 - Pragmatic: match developers need in a simple way
 
