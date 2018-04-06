@@ -124,11 +124,11 @@ To make a defintion that match `MyInterface`, we can use the `as` expression eit
 
 ```kotlin
 val myModule = applicationContext {
-
-	bean { ComponentA() as MyInterface } // will match MyInterface type only
+	// will match MyInterface type only
+	bean { ComponentA() as MyInterface } 
 	
-	// or
-	bean { ComponentA() } bind MyInterface::class // will match ComponentA and MyInterface types
+	// will match ComponentA and MyInterface types
+	bean { ComponentA() } bind MyInterface::class 
 }
 ```
 
@@ -166,6 +166,10 @@ val myModule = applicationContext {
 	bean { MyComponent() }
 } 
 ```
+
+<br>
+
+We have two options:
 
 * **lazy injected property** declaration with `by inject()`
 
@@ -227,6 +231,7 @@ val myModule = applicationContext {
 } 
 ```
 
+<br>
 As for standard injection, you have two ways of retrieving your `MyViewModel` instance:
 
 * **lazy injected property** declaration with `by viewModel()`
