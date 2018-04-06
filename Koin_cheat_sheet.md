@@ -15,25 +15,25 @@ Koin is:
 Just setup your app with the needed Gradle dependencies (need `jcenter` repository):
 
 ```gradle
-// Android features
+// for Android features
 compile "org.koin:koin-android:$koin_version"
-// Android Architecture Components ViewModel features
+// for Android features and Architecture Components features
 compile "org.koin:koin-android-architecture:$koin_version"
 // For JUnit testing
 testCompile "org.koin:koin-test:$koin_version"
-// For Android Tests
+// For Android Testing
 androidTestCompile "org.koin:koin-test:$koin_version"
 ```
 
-Actual Koin version: `0.9.1`
+Actual Koin version: `0.9.1`. Check also the [Koin website](https://insert-koin.io) for the latest version.
 
 ## Koin DSL
 
-The first thing to do with Koin is declare the components you want assemble and inject with the Koin DSL. An application which uses Koin describes its components trough Koin modules. A Koin module gather your definitions.
+The first thing to do with Koin is declare the components you want assemble and inject with the Koin DSL. An application which uses Koin describes its components via Koin modules. A Koin module gather your definitions.
 
 ### Keywords
 
-A quick recap of the Koin DSL keywords:
+A quick recap of the Koin DSL main keywords:
 
 * `applicationContext` - create a Koin Module
 * `bean` - provide a bean definition
@@ -51,11 +51,15 @@ val myModule = applicationContext {
 } 
 ```
 
-This function describe a place, where you will declare your components definitions.
+This function describe a Koin module, the place where you will declare your all components.
+
+### Lazy by nature
+
+All definitions are written within lambdas functions with `bean` or `factory` keywords. A module will only declare your definitions. Koin will create an instance of your component only when you will ask for it.
 
 ### Declare a singleton
 
-A singleton definition, describes a component with a unique instance in Koin.
+A singleton definition describes a component for a unique instance in Koin.
 
 Given a Kotlin class `class MyComponent()`, let's declare a singleton instance with the `bean` function:
 
@@ -68,7 +72,7 @@ val myModule = applicationContext {
 
 ### Declare a factory
 
-A factory definition, describes a component which gives you a new instance each time your ask for it.
+A factory definition describes a component which gives you a new instance each time your ask for it.
 
 Given a Kotlin class `class MyPresenter()`, let's declare a factory instance with the `factory` function:
 
@@ -79,11 +83,11 @@ val myModule = applicationContext {
 } 
 ```
 
-Each time you will ask for `MyPresenter` component, you will receive a new instance.
+Each time you will ask for `MyPresenter` component, a new instance will be created.
  
 ### Resolve dependencies with constructor injection
 
-Definitions are described within `bean` and `factory` functions. And then, Koin definitions mostly use class constructor. To link dependencies between definitions, we also use class constructor for constructor dependency injection.
+Definitions are described by `bean` and `factory` functions. And then, Koin definitions mostly use class constructor. To link dependencies between definitions, we use class constructor for **constructor dependency injection**.
 
 Given two classes, where `ComponentB` needs an instance of `ComponentA`:
 
@@ -103,27 +107,51 @@ val myModule = applicationContext {
 } 
 ```
 
-The `get()` function will resolve the needed instance when needed.
+The `get()` function will resolve the needed instance when needed. That also means that you can use freely use `componentA` inside `ComponentB` class, as it will be injected by Koin.
 
 ### Multiple type binding
 
+By default, a definition expose its type only and Koin won't match any parent type. Given a class and its interface:
 
+```kotlin
+interface MyInterface
+class ComponentA() : MyInterface
+```
 
-### Lazy by nature
+To make a defintion that match `MyInterface`, we can use the `as` expression either use the `bind` keyword:
 
-All definitions are written within lambdas functions. This implies that all is lazy, 
-
-## Koin Container & runtime
-
+```kotlin
+val myModule = applicationContext {
+	bean { ComponentA() as MyInterface } // will match MyInterface type only
+	// or
+	bean { ComponentA() } bind MyInterface::class // will match ComponentA and MyInterface types
+}
+```
 
 
 ## Koin for Android
 
-### Start
+Koin works out of the box with Android world. Just get the needed Gradle dependency and start Koin with your modules 👍
+
+### Just start it
+
+Koin is launched from your Android app with a single line:
+
+```kotlin
+class MyApplicatoin : Application() {
+
+    override fun onCreate() {
+    	 super.onCreate()
+
+    	 //Start Koin
+    	 startKoin(this, /* list of modules */)
+    }
+}
+```
 
 ### Retrieve Koin instances with Inject/Get
 
-## Koin for Anddroid Architecture Components
+
 
 ### declare a ViewModel
 
@@ -131,7 +159,7 @@ All definitions are written within lambdas functions. This implies that all is l
 
 ## Testing with Koin
 
-### JUnit tests with Koin
+### JUnit tests
 
-### Android tests with Koin
+### Android instrumented tests
 
