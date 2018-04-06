@@ -257,10 +257,38 @@ The `MyRepository` will be injected when retrieving `MyViewModel` instance.
 
 In `Fragment` classes, if you want to reuse ViewModel instance from parent `Activity`, just use the `by sharedViewModel()` and `getSharedViewModel()` functions.
 
-
 ## Testing with Koin
+
+Koin propose the `koin-test` module to help bring Koin features on your test files.
 
 ### JUnit tests
 
+For a JUnit test file, tag it with `KoinTest` interface. Then it will unlock you `by inject()` and `get()` functions:
+
+```kotlin
+class WeatherRepositoryTest : KoinTest {
+
+    val repository by inject<WeatherRepository>()
+
+    @Before
+    fun before() {
+        startKoin(testWeatherApp)
+    }
+```
+
 ### Android instrumented tests
 
+Same as JUnit file, just tag it with with `KoinTest` interface to gain access to Koin fatures and runtimes.
+
+```kotlin
+@RunWith(AndroidJUnit4::class)
+class WeatherDAOTest : KoinTest {
+
+    /*
+     * Inject needed components from Koin
+     */
+    val weatherDatabase: WeatherDatabase by inject()
+    val weatherWebDatasource: WeatherWebDatasource by inject()
+    val weatherDAO: WeatherDAO by inject()
+    
+```
