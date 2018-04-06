@@ -53,9 +53,7 @@ val myModule = applicationContext {
 
 This function describe a Koin module, the place where you will declare your all components.
 
-### Lazy by nature
-
-All definitions are written within lambdas functions with `bean` or `factory` keywords. A module will only declare your definitions. Koin will create an instance of your component only when you will ask for it.
+**Koin is lazy by nature**. A module only declare your definitions. Koin will create an instance of your component only when you will ask for it.
 
 ### Declare a singleton
 
@@ -89,7 +87,7 @@ Each time you will ask for `MyPresenter` component, a new instance will be creat
  
 ### Resolve dependencies with constructor injection
 
-Definitions are described by `bean` and `factory` functions. And then, Koin definitions mostly use class constructor. To link dependencies between definitions, we use class constructor for **constructor dependency injection**.
+Definitions are described by `bean` and `factory` functions. To link dependencies between definitions, we use class constructor for **constructor dependency injection**.
 
 Given two classes, where `ComponentB` needs an instance of `ComponentA`:
 
@@ -157,7 +155,7 @@ class MyApplicatoin : Application() {
 
 ### Retrieve Koin instances
 
-The Android runtime doesn't allow you to create `Activity` instance directly. And `Fragment` instances are very closed to `FragmentManager` handling. That's why Koin propose you to retrieve your components inside your `Activity` and `Fragment` with `by inject()` lor `get()` functions.
+Koin propose you to retrieve your components inside your `Activity` and `Fragment` with `by inject()` or `get()` functions.
 
 Given a declared module:
 
@@ -250,8 +248,12 @@ class MyActivity : AppCompatActivity() {
 }
 ```
 
+The `MyRepository` will be injected when retrieving `MyViewModel` instance.
 
-### Share a ViewModel
+### Shared ViewModel
+
+In `Fragment` classes, if you want to reuse ViewModel instance from parent `Activity`, just use the `by sharedViewModel()` and `getSharedViewModel()` functions.
+
 
 ## Testing with Koin
 
