@@ -78,8 +78,8 @@ Given a Kotlin class `class MyPresenter()`, let's declare a factory instance wit
 ```kotlin
 val myModule = applicationContext {
 
-    // A factory definition for MyComponent
-    factory { MyComponent() }
+    // A factory definition for MyPresenter
+    factory { MyPresenter() }
 } 
 ```
 
