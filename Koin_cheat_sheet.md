@@ -104,7 +104,7 @@ class WeatherRepositoryTest : KoinTest {
     }
 ```
 
-Same as JUnit file, just tag it with with `KoinTest` interface to gain access to Koin fatures and runtimes.
+For Android test, just tag it with with `KoinTest` interface to gain access to Koin features and runtimes.
 
 ```kotlin
 @RunWith(AndroidJUnit4::class)
