@@ -68,11 +68,11 @@ Koin propose you to retrieve your components inside your `Activity` and `Fragmen
 ```kotlin
 class MyActivity : AppCompatActivity() {
 
-	// Lazy injected
-	val presenter by inject<Presenter>()
+    // Lazy injected
+    val presenter by inject<Presenter>()
 
-	// Lazy injected ViewModel
-	val myViewModel by viewModel<MyViewModel>()
+    // Lazy injected ViewModel
+    val myViewModel by viewModel<MyViewModel>()
 
     override fun onCreate() {
     	 super.onCreate()
