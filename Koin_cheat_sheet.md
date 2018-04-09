@@ -34,7 +34,7 @@ class MyPresenter(val repository : Repository) : Presenter
 class MyViewModel(val repository : Repository) : ViewModel()
 ```
 
-Koin module:
+Let's define a Koin module:
 
 ```kotlin
 val myModule = applicationContext {
