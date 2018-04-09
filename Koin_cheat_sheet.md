@@ -43,9 +43,11 @@ val myModule = applicationContext {
     bean { DataRepository() }
 
     // Define a factory of Presenter (create a new instance each time)
+    // Resolve repository constructor dependency with get() 
     factory { MyPresenter(get()) as Presenter}
 
-    // Define 
+    // Define a ViewModel of MyViewModel
+    // Resolve repository constructor dependency with get() 
     viewModel { MyViewModel(get()) }
 } 
 ```
@@ -69,25 +71,16 @@ class MyActivity : AppCompatActivity() {
 	// Lazy injected
 	val presenter by inject<Presenter>()
 
-    override fun onCreate() {
-    	 super.onCreate()
-
-    	 // Eager inject
-    	 val presenter = get<Presenter>()
-    }
-}
-```
-
-```kotlin
-class MyActivity : AppCompatActivity() {
-
-	// Lazy injected
+	// Lazy injected ViewModel
 	val myViewModel by viewModel<MyViewModel>()
 
     override fun onCreate() {
     	 super.onCreate()
 
-    	 // eager inject
+    	 // Eager inject
+    	 val presenter = get<Presenter>()
+
+    	  // eager inject ViewModel
     	 val myViewModel = getViewModel<MyViewModel>()
     }
 }
@@ -103,11 +96,11 @@ For a JUnit test file, tag it with `KoinTest` interface. Then it will unlock you
 ```kotlin
 class WeatherRepositoryTest : KoinTest {
 
-    val repository by inject<WeatherRepository>()
+    val repository by inject<DataRepository>()
 
     @Before
     fun before() {
-        startKoin(testWeatherApp)
+        startKoin(myModule)
     }
 ```
 
