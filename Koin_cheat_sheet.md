@@ -39,15 +39,15 @@ Koin module:
 ```kotlin
 val myModule = applicationContext {
 
-    // Define a singleton of DataRepository
+    // Define a singleton for type  DataRepository
     bean { DataRepository() }
 
-    // Define a factory of Presenter (create a new instance each time)
-    // Resolve repository constructor dependency with get() 
+    // Define a factory for type Presenter (create a new instance each time)
+    // Resolve constructor dependency with get()
     factory { MyPresenter(get()) as Presenter}
 
-    // Define a ViewModel of MyViewModel
-    // Resolve repository constructor dependency with get() 
+    // Define a ViewModel for type MyViewModel
+    // Resolve constructor dependency with get() 
     viewModel { MyViewModel(get()) }
 } 
 ```
@@ -58,7 +58,7 @@ val myModule = applicationContext {
 Koin is launched from your Android app with a single line:
 
 ```kotlin
-startKoin(this, /* list of modules */)
+startKoin(this, listOf(myModule))
 ```
 
 ### Inject and retrieve instances
@@ -86,7 +86,6 @@ class MyActivity : AppCompatActivity() {
 }
 ```
 
-
 ## Testing with Koin
 
 Koin propose the `koin-test` module to help bring Koin features on your test files.
@@ -110,11 +109,6 @@ Same as JUnit file, just tag it with with `KoinTest` interface to gain access to
 @RunWith(AndroidJUnit4::class)
 class WeatherDAOTest : KoinTest {
 
-    /*
-     * Inject needed components from Koin
-     */
-    val weatherDatabase: WeatherDatabase by inject()
-    val weatherWebDatasource: WeatherWebDatasource by inject()
-    val weatherDAO: WeatherDAO by inject()
-    
+    val weatherDatabase by inject<WeatherDatabase>()
+    val WeatherDAO by inject<weatherDAO>()
 ``
