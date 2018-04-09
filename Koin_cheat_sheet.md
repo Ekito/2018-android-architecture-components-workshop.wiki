@@ -23,7 +23,7 @@ A quick recap of the Koin DSL main keywords:
 * `get` - resolve a component dependency
 * `bind` - additional Kotlin type binding for given bean definition
 
-### Defining your components with modules
+## Defining your components with modules
 
 Given classes:
 
@@ -53,7 +53,7 @@ val myModule = applicationContext {
 ```
 
 
-### Just start it
+## Just start it
 
 Koin is launched from your Android app with a single line:
 
@@ -61,7 +61,7 @@ Koin is launched from your Android app with a single line:
 startKoin(this, listOf(myModule))
 ```
 
-### Inject and retrieve instances
+## Inject and retrieve instances
 
 Koin propose you to retrieve your components inside your `Activity` and `Fragment` with `by inject()` or `get()` functions.
 
@@ -88,7 +88,7 @@ class MyActivity : AppCompatActivity() {
 
 ## Testing with Koin
 
-Koin propose the `koin-test` module to help bring Koin features on your test files.
+Koin propose the `koin-test` Gradle module to help bring Koin features on your test files.
 
 For a JUnit test file, tag it with `KoinTest` interface. Then it will unlock you `by inject()` and `get()` functions:
 
@@ -99,7 +99,8 @@ class WeatherRepositoryTest : KoinTest {
 
     @Before
     fun before() {
-        startKoin(myModule)
+        // Start myModule Koin module
+        startKoin(listOf(myModule))
     }
 ```
 
