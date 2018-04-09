@@ -21,7 +21,6 @@ A quick recap of the Koin DSL main keywords:
 * `factory` - provide a *factory* bean definition
 * `viewModel` - provide an Android *ViewModel* bean definition
 * `get` - resolve a component dependency
-* `bind` - additional Kotlin type binding for given bean definition
 
 ## Defining your components with modules
 
