@@ -63,7 +63,7 @@ startKoin(this, listOf(myModule))
 
 ## Inject and retrieve instances
 
-Koin propose you to retrieve your components inside your `Activity` and `Fragment` with `by inject()` or `get()` functions.
+Koin propose you to retrieve your components inside your `Activity` and `Fragment` with `by inject()` or `get()` functions. The `by viewModel()` and `getViewModel()` are dedicated to ViewModel definitions.
 
 ```kotlin
 class MyActivity : AppCompatActivity() {
