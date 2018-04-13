@@ -60,9 +60,9 @@ Checkout the `master` branch and synchronize your project to download all needed
 
 The project contains the following Git tags:
 
-* START_PART1 (also master branch) - Start for part 1
-* START_PART2 - End of part 1 and Start for part 2
-* END - End of part 2
+* START_PART1 (also master branch)
+* START_PART2
+* END - End of workshop
 * For each step, one tag: STEP_1.0 ... STEP_2.3
 
 Make a new branch from `master` for your work. Each exercise has its own Git commit solution.
