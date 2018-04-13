@@ -22,7 +22,7 @@ We will write a **shared ViewModel** for all the Weather View components (Weathe
 ### TL;DR 🚀
 
 - Convert the `WeatherHeaderPresenter` into `WeatherViewModel`. 
-- Update the `getLastWeather()`, rename it `getWeather()` and push view states (`LoadingState`,`ErrorState` and `WeatherListState`)
+- Update the `getWeatherOfTheDay()`, rename it `getWeather()` and push view states (`LoadingState`,`ErrorState` and `WeatherListState`)
 - Update the `loadNewLocation(...)` function to use events and states (`LoadingLocationEvent`,`LoadLocationFailedEvent` and `WeatherListState`)
 - Update `WeatherActivity`,`WeatherListFragment` and `WeatherHeaderFragment` to use a **shared ViewModel**.
 
