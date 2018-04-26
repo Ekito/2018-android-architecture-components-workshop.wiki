@@ -51,17 +51,17 @@ data class WeatherDetailState(val weather: DailyForecastModel) : State()
 * Replace `view` property with a **LiveData** property called **states** (backend on private `MutableLiveData`): 
 
 ```kotlin
-private val mStates = MutableLiveData<State>()
+private val _states = MutableLiveData<State>()
 val states: LiveData<State>
-    get() = mStates
+    get() = _states
 ```
 
 * Update the `getDetail()` function to use the `states` property to write `WeatherDetailState`,`LoadingState` and `ErrorState` instead of calling MVP View.
 
 ```kotlin
-mStates.value = LoadingState
-mStates.value = WeatherDetailState(...)
-mStates.value = ErrorState(...)
+_states.value = LoadingState
+_states.value = WeatherDetailState(...)
+_states.value = ErrorState(...)
 ```
 
 **_Note ⚠️ :_** *LiveData property can be updated with `value` or `postValue`. This last is used when app is in background.*
