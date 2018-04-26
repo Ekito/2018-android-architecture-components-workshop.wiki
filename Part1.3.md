@@ -165,7 +165,7 @@ data class LoadLocationFailedEvent(val location: String, val error: Throwable) :
 	* `LoadingLocationEvent` at beginning of request
 	* `LoadLocationFailedEvent` if request failed
 
-**Note ⚠️:** *You can copy or reuse the `getWeather()` function* 👍with <b>the location parameter</b>
+**Note ⚠️:** *You can copy or reuse the `getWeather()` function with <b>the location parameter</b>* 👍
 
 <br/>
 
