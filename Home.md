@@ -56,14 +56,15 @@ The project contains all the Gradle dependencies needed for all exercises.
 
 Checkout the `master` branch and synchronize your project to download all needed dependencies.
 
-### Git steps & tags
+### Git steps
 
-The project contains the following Git tags:
+The project contains the following Git branches:
 
-* START_PART1 (also master branch)
-* START_PART2
-* END - End of workshop
-* For each step, one tag: STEP_1.0 ... STEP_2.3
+* `master` (start for steps 1.x)
+* `part_2`
+* `end`
+
+One tag per step: `STEP_1.0` ... `STEP_2.3`
 
 Make a new branch from `master` for your work. Each exercise has its own Git commit solution.
 
