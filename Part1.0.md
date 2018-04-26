@@ -90,6 +90,9 @@ object LoadingState : State()
  */
 data class ErrorState(val error: Throwable) : State()
 ```
+<br/>
+
+<b>For next steps, if you have a problem using State class, check that you use the `fr.ekito.myweatherapp.view` import</b>
 
 <br/>
 
