@@ -43,6 +43,7 @@ data class WeatherEntity(
 
 * Tag your class with `@Entity` and use **"weather"** as `tableName` value 
 * Tag the `id` field as the **primary key**.
+* Use the `java.util.Date` for the `date` property
 
 <br>
 
