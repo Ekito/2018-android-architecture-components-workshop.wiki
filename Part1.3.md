@@ -45,7 +45,7 @@ data class WeatherListState(
         val location: String,
         val first: DailyForecastModel,
         val lasts: List<DailyForecastModel>
-    ) : State() {
+    ) : ViewModelState() {
         companion object {
             fun from(list: List<DailyForecastModel>): WeatherListState {
                 return if (list.isEmpty()) error("weather list should not be empty")
@@ -157,8 +157,8 @@ Let's declare our events as follow:
 * Add the following events at the end of the `WeatherViewModel` class:
 
 ```kotlin
-data class LoadingLocationEvent(val location: String) : Event()
-data class LoadLocationFailedEvent(val location: String, val error: Throwable) : Event()
+data class LoadingLocationEvent(val location: String) : ViewModelEvent()
+data class LoadLocationFailedEvent(val location: String, val error: Throwable) : ViewModelEvent()
 ```
 
 * Rewrite the `loadNewLocation()` to do the same as `getWeather`, but with events indicators. Load weather data for given location (push result as `WeatherListState`) and notify events:
