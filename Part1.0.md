@@ -77,18 +77,18 @@ Write the following `States.kt` file in package `view`:
 /**
  * Abstract State pushed by ViewModel
  */
-open class State
+open class ViewModelState
 
 /**
  * Generic Loading State
  */
-object LoadingState : State()
+object LoadingState : ViewModelState()
 
 /**
  * Generic Error state
  * @param error - caught error
  */
-data class ErrorState(val error: Throwable) : State()
+data class ErrorState(val error: Throwable) : ViewModelState()
 ```
 <br/>
 
