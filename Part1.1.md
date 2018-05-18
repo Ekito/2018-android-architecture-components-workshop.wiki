@@ -45,14 +45,14 @@ class DetailViewModel : RxViewModel() {
 * Write a **data class** to represent our view state, at the end of `DetailViewModel` class: 
 
 ```kotlin
-data class WeatherDetailState(val weather: DailyForecastModel) : State()
+data class WeatherDetailState(val weather: DailyForecastModel) : ViewModelState()
 ```
 
 * Replace `view` property with a **LiveData** property called **states** (backend on private `MutableLiveData`): 
 
 ```kotlin
-private val _states = MutableLiveData<State>()
-val states: LiveData<State>
+private val _states = MutableLiveData<ViewModelState>()
+val states: LiveData<ViewModelState>
     get() = _states
 ```
 
