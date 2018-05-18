@@ -37,22 +37,22 @@ In package `view`, we prepare some generics events for later use. Write the foll
 /**
  * Abstract Event from ViewModel
  */
-open class Event
+open class ViewModelEvent
 
 /**
  * Generic Loading Event
  */
-object LoadingEvent : Event()
+object LoadingEvent : ViewModelEvent()
 
 /**
  * Generic Success Event
  */
-object SuccessEvent : Event()
+object SuccessEvent : ViewModelEvent()
 
 /**
  * Generic Failed Event
  */
-data class FailedEvent(val error: Throwable) : Event()
+data class FailedEvent(val error: Throwable) : ViewModelEvent()
 ```
 
 <br>
@@ -76,8 +76,8 @@ class SplashViewModel(
 * Replace the `view` property with `events` **SingleLiveEvent** property: 
 
 ```kotlin
-private val _events = SingleLiveEvent<Event>()
-val events: LiveData<Event>
+private val _events = SingleLiveEvent<ViewModelEvent>()
+val events: LiveData<ViewModelEvent>
      get() = _events
 ```
 
