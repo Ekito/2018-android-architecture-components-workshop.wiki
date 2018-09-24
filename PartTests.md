@@ -41,7 +41,7 @@ val values = arg.allValues
 // Test obtained values in order
 Assert.assertEquals(2, values.size)
 Assert.assertEquals(LoadingState, values[0])
-Assert.assertEquals(DetailViewModel.WeatherDetailState(weather), values[1])
+Assert.assertEquals(DetailViewModel.WeatherDetail(weather), values[1])
 ```
 
 <br>
