@@ -8,7 +8,7 @@ Koin is a pragmatic and concise Kotlin dependency injection framework:
 
 - DSL First: describe your app with a Kotlin DSL (compiled directly with your code, refactor friendly) 
 - Lightweight: a small container to run your definitions from everywhere
-- Pragmatic: easy API to understand and use (just few keywords and API functions) 
+- Pragmatic: easy API to understand and use (just a few keywords and API functions) 
 
 Below is a cheatsheet to help you use Koin. You can also check the website for online documentation: [https://insert-koin.io](https://insert-koin.io)
 
