@@ -25,12 +25,10 @@ Convert the `DetailPresenter` into `DetailViewModel`. Update the `getDetail()` f
 
 ### TODO 🎯 - DetailViewModel
 
-Let's rework our Presenter as a ViewModel:
+Let's create our ViewModel:
 
-* Rename `DetailPresenter` class to `DetailViewModel`
-* Remove `DetailContract` and its function overrides
-* `DetailViewModel` must now inherits from `RxViewModel()`
-* We won't use any constructor injection for now, as the default ViewModel factory doesn't allow us to do so (In next exercises, we will use Koin). Then rewrite constructor as `lateinit var` properties:
+* Create class `DetailViewModel` in `detail` package and make it inherits from `RxViewModel()`
+* We won't use any constructor injection for now, as the default ViewModel API doesn't allow us to do so (In next exercises, we will use Koin). Write the following properties:
 
 ```kotlin
 class DetailViewModel : RxViewModel() {
@@ -48,7 +46,7 @@ class DetailViewModel : RxViewModel() {
 data class WeatherDetail(val weather: DailyForecast) : ViewModelState()
 ```
 
-* Replace `view` property with a **LiveData** property called **states** (backend on private `MutableLiveData`): 
+* Add **LiveData** property called **states** (backed by private `MutableLiveData`): 
 
 ```kotlin
 private val _states = MutableLiveData<ViewModelState>()
@@ -56,7 +54,7 @@ val states: LiveData<ViewModelState>
     get() = _states
 ```
 
-* Update the `getDetail()` function to use the `states` property to write `WeatherDetailState`,`LoadingState` and `ErrorState` instead of calling MVP View.
+* Copy the `getDetail()` function from `DetailPresenter` and use the `states` property to write `WeatherDetail`,`IsLoading` and `HasError` instead of calling MVP View.
 
 ```kotlin
 _states.value = IsLoading
@@ -128,6 +126,7 @@ For unit test:
 
 * Comment `DetailPresenterMockTest` test 
 * Uncomment the `DetailViewModelMockTest` OR [write your own DetailViewModelMockTest test](./PartTests#11---detailviewmodelmocktest)
+* You can safely delete `DetailPresenter` class.
 
 <br/>
 
