@@ -15,11 +15,11 @@
 
 ## 1.1 - First ViewModel & LiveData with Weather Detail View
 
-This view simply displays weather detail chosen from weather view. Let's update the `DetailPresenter` class from package `view/detail` to a ViewModel version.
+This view simply displays weather detail chosen from weather view. Let's start our new ViewModel class from the `DetailPresenter` class (package `view/detail`).
 
 ### TL;DR 🚀
 
-Convert the `DetailPresenter` into `DetailViewModel`. Update the `getDetail()` function to push states with `LiveData` (`WeatherDetail`,`IsLoading` and `HasError`).  Update the `DetailActivity` to use the ViewModel instead of Presenter.
+Create the `DetailViewModel` class from the `DetailPresenter` class. Write the `getDetail()` function to push states with `LiveData` (`WeatherDetail`,`IsLoading` and `HasError`).  Update the `DetailActivity` to use the ViewModel instead of Presenter.
 
 <br>
 
