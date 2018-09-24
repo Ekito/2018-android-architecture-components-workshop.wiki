@@ -16,13 +16,15 @@ Migrate our MVP architectured app to MVVM with Android Architecture Components
 
 ## 1.0 - Preparing
 
-This first section describes existing content that can help you later in the next steps. Don"t hesitate to browse the source code 👍
+This first section describes existing content that can help you later in the next steps. Don't hesitate to browse the source code 👍
 
 ### Our domain data
 
-The `DailyForecastModel` is our main domain object, to describe the weather data:
+The `DailyForecast` entity is our main domain object. It describes our weather data to display:
 
 ```kotlin
+// package fr.ekito.myweatherapp.domain.entity 
+
 data class DailyForecastModel(
     val day: String,
     val shortText: String,
@@ -35,18 +37,26 @@ data class DailyForecastModel(
 )
 ```
 
-The `WeatherRepository` is dedicated to request weather data for given location (use RxJava):  
+The `DailyForecastRepository` is dedicated to request DailyForecast data for given location:  
 
 ```kotlin
-interface WeatherRepository {
-    // Get complete weather for location or default one
-    fun getWeather(location: String): Single<List<DailyForecastModel>>
-    // Get weather for given day
-    fun getWeatherDetail(id: String): Single<DailyForecastModel>
+// package fr.ekito.myweatherapp.domain.repository
+
+interface DailyForecastRepository {
+    /**
+     * Get weather from given location
+     * if location is null, get last weather or default
+     */
+    fun getWeather(location: String? = null): Single<List<DailyForecast>>
+
+    /**
+     * Get weather for given id
+     */
+    fun getWeatherDetail(id: String): Single<DailyForecast>
 }
 ```
 
-### Also useful content 
+### Also useful content - Utils 
 
 In Package `util`
 
@@ -63,7 +73,7 @@ In Package `util`
 
 ### Koin for dependency injection
 
-Package `di` contains all the Koin dependency injection configuration. This workshop gives all the necessary steps to configure your components ... and you will see, it's very easy to make dependency injection with Koin.
+Package `di` contains all the Koin dependency injection configuration (Koin modules). This workshop gives all the necessary steps to configure your components ... and you will see, it's very easy to make dependency injection with Koin.
 
 You can also check the [Koin cheat sheet](./koin_cheat_sheet) which gather essentials concepts and snippets.
 
