@@ -95,10 +95,10 @@ open class ViewModelState
 object IsLoading : ViewModelState()
 
 /**
- * Generic Error state
+ * Generic Failure state
  * @param error - caught error
  */
-data class HasError(val error: Throwable) : ViewModelState()
+data class HasFailed(val error: Throwable) : ViewModelState()
 ```
 <br/>
 
