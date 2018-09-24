@@ -108,7 +108,7 @@ detailViewModel.apply {
 ```kotlin
 detailViewModel.states.observe(this, Observer { state ->
 	when (state) {
-            is ErrorState -> showError(state.error)
+            is HasError -> showError(state.error)
 	    is DetailViewModel.WeatherDetail -> showDetail(state.weather)
 	}
 })
