@@ -18,13 +18,13 @@
 The splash view is displayed only once at app start, to preload the weather to display. 
 Let's go with the `SplashPresenter` class from package `view/splash`.
 
-### Why we need events
+### Why do we need events?
 
-We want to reload data during our splash screen, every time we start it. Thus, we can't use LiveData as it will retain the last state of our view. That's why we need a more *transient* way of pushing data with LiveData. **An event** is a represented by a particular LiveData type:  `SingleLiveEvent`. It's a type of stream that doesn't retain the last state.
+We want to reload data during our splash screen, every time we start it. Thus, we can't use LiveData as it will **retain the last state of our view**. That's why we need a more **transient way** of pushing data with LiveData. **An event** is a represented by a particular LiveData type:  `SingleLiveEvent`. It's a type of stream that **doesn't retain the last state**.
 
 ### TL;DR 🚀
 
-Convert the `SplashPresenter` into `SplashViewModel`. Update the `getLastWeather()` function to push events with `SingleLiveEvent` (`LoadingEvent`, `SuccessEvent` and `FailedEvent`).  Update the `SplashActivity` to use the ViewModel instead of Presenter.
+Convert the `SplashPresenter` into `SplashViewModel`. Update the `getLastWeather()` function to push events with `SingleLiveEvent` (`Loading`, `Success` and `Failure` events).  Update the `SplashActivity` to use the ViewModel instead of Presenter.
 
 <br>
 
