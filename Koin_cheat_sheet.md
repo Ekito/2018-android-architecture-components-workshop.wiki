@@ -2,9 +2,9 @@
 
 ## What is Koin?
 
-Koin is a pragmatic and concise Kotlin dependency injection framework.
+![](./img/koin_banner.png)
 
-Koin is: 
+Koin is a pragmatic and concise Kotlin dependency injection framework: 
 
 - DSL First: describe your app with a Kotlin DSL (compiled directly with your code, refactor friendly) 
 - Lightweight: a small container to run your definitions from everywhere
