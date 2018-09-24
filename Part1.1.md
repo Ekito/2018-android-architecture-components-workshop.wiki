@@ -97,13 +97,13 @@ val detailViewModel = ViewModelProviders.of(this).get(DetailViewModel::class.jav
 ```kotlin
 // Apply dependencies "manually"
 detailViewModel.apply {
-            // import org.koin.android.ext.android.get to use the get() function, to retrieve dependencies from an Activity
-            dailyForecastRepository = get()
-            schedulerProvider = get()
-        }
+       // import org.koin.android.ext.android.get to use the get() function, to retrieve dependencies from an Activity
+       dailyForecastRepository = get()
+       schedulerProvider = get()
+    }
 ```    
 
-* And now let's observe our `viewModel` for incoming states. We use the Kotlin `When` pattern matching to bind `HasError` and `WeatherDetail`:
+* And now let's observe our `detailViewModel` for incoming states. We use the Kotlin `When` pattern matching to bind `HasError` and `WeatherDetail`:
 
 ```kotlin
 detailViewModel.states.observe(this, Observer { state ->
