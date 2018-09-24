@@ -7,8 +7,8 @@ Koin is a pragmatic and concise Kotlin dependency injection framework.
 Koin is: 
 
 - DSL First: describe your app with a Kotlin DSL (compiled directly with your code, refactor friendly) 
-- Concise: easy API to learn (few DSL keywords and few key API) 
-- Pragmatic: match developers need in a simple way
+- Lightweight: a small container to run your definitions from everywhere
+- Pragmatic: easy API to understand and use (just few keywords and API functions) 
 
 ## Koin DSL
 
@@ -16,10 +16,10 @@ The first thing to do with Koin is declare the components you want assemble and 
 
 A quick recap of the Koin DSL main keywords:
 
-* `applicationContext` - create a Koin Module
-* `bean` - provide a bean definition
-* `factory` - provide a *factory* bean definition
-* `viewModel` - provide an Android *ViewModel* bean definition
+* `module` - create a Koin Module
+* `single` - define a *singleton* definition
+* `factory` - define a *factory* definition
+* `viewModel` - define an Android *ViewModel* definition
 * `get` - resolve a component dependency
 
 ## Defining your components with modules
@@ -36,14 +36,14 @@ class MyViewModel(val repository : Repository) : ViewModel()
 Let's define a Koin module:
 
 ```kotlin
-val myModule = applicationContext {
+val myModule = module {
 
     // Define a singleton for type  DataRepository
-    bean { DataRepository() }
+    single { DataRepository() }
 
     // Define a factory for type Presenter (create a new instance each time)
     // Resolve constructor dependency with get()
-    factory { MyPresenter(get()) as Presenter}
+    factory<Presenter> { MyPresenter(get()) }
 
     // Define a ViewModel for type MyViewModel
     // Resolve constructor dependency with get() 
@@ -68,19 +68,19 @@ Koin propose you to retrieve your components inside your `Activity` and `Fragmen
 class MyActivity : AppCompatActivity() {
 
     // Lazy injected
-    val presenter by inject<Presenter>()
+    val presenter : Presenter by inject()
 
     // Lazy injected ViewModel
-    val myViewModel by viewModel<MyViewModel>()
+    val myViewModel : MyViewModel by viewModel()
 
     override fun onCreate() {
     	 super.onCreate()
 
     	 // Eager inject
-    	 val presenter = get<Presenter>()
+    	 val presenter : Presenter = get()
 
     	  // eager inject ViewModel
-    	 val myViewModel = getViewModel<MyViewModel>()
+    	 val myViewModel : MyViewModel = getViewModel()
     }
 }
 ```

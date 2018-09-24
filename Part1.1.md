@@ -19,16 +19,19 @@ This view simply displays weather detail chosen from weather view. Let's start o
 
 ### TL;DR 🚀
 
-Create the `DetailViewModel` class from the `DetailPresenter` class. Write the `getDetail()` function to push states with `LiveData` (`WeatherDetail`,`IsLoading` and `HasFailed`).  Update the `DetailActivity` to use the ViewModel instead of Presenter.
+Create the `DetailViewModel` class from the `DetailPresenter` class. Write the `getDetail()` function to push states with `LiveData` (as `WeatherDetail`,`IsLoading` and `HasFailed` states).  Update the `DetailActivity` to use the ViewModel instead of Presenter.
 
 <br>
 
 ### TODO 🎯 - DetailViewModel
 
-Let's create our ViewModel:
+Let's **create our ViewModel class**:
 
 * Create class `DetailViewModel` in `detail` package and make it inherits from `RxViewModel()`
-* We won't use any constructor injection for now, as the default ViewModel API doesn't allow us to do so (In next exercises, we will use Koin). Write the following properties:
+
+We won't use any constructor injection for now, as the default ViewModel API doesn't allow us to do so (In next exercises, we will use Koin). 
+
+* Write the following **properties**:
 
 ```kotlin
 class DetailViewModel : RxViewModel() {
@@ -62,7 +65,7 @@ _states.value = WeatherDetail(...)
 _states.value = HasFailed(...)
 ```
 
-**_Note ⚠️ :_** *LiveData property can be updated with `value` or `postValue`. This last is used when app is in background.*
+**⚠️ _Note_ ⚠️:** *LiveData property can be updated with `value` or `postValue`. This last is used when app is in background.*
 
 <br>
 
@@ -114,7 +117,7 @@ detailViewModel.states.observe(this, Observer { state ->
 
 * Finally, call the `getDetail()` function from `detailViewModel`, with `detailId` property
 
-**Note ⚠️:** *not all states are necessarily bound, it depends on our usage. The view decide to bind what it needs from the given ViewModel _contract_ (the inner State or Event of ViewModel)*
+**⚠️ _Note_ ⚠️:** *not all states are necessarily bound, it depends on our usage. The view decide to bind what it needs from the given ViewModel _contract_ (the inner State or Event of ViewModel)*
 
 <br>
 
