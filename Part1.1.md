@@ -19,7 +19,7 @@ This view simply displays weather detail chosen from weather view. Let's update 
 
 ### TL;DR 🚀
 
-Convert the `DetailPresenter` into `DetailViewModel`. Update the `getDetail()` function to push states with `LiveData` (`WeatherDetailState`,`LoadingState` and `ErrorState`).  Update the `DetailActivity` to use the ViewModel instead of Presenter.
+Convert the `DetailPresenter` into `DetailViewModel`. Update the `getDetail()` function to push states with `LiveData` (`WeatherDetail`,`IsLoading` and `HasError`).  Update the `DetailActivity` to use the ViewModel instead of Presenter.
 
 <br>
 
@@ -28,7 +28,7 @@ Convert the `DetailPresenter` into `DetailViewModel`. Update the `getDetail()` f
 Let's rework our Presenter as a ViewModel:
 
 * Rename `DetailPresenter` class to `DetailViewModel`
-* Remove `DetailContract` and its overrides
+* Remove `DetailContract` and its function overrides
 * `DetailViewModel` must now inherits from `RxViewModel()`
 * We won't use any constructor injection for now, as the default ViewModel factory doesn't allow us to do so (In next exercises, we will use Koin). Then make constructor arguments as `lateinit var` properties:
 
@@ -45,7 +45,7 @@ class DetailViewModel : RxViewModel() {
 * Write a **data class** to represent our view state, at the end of `DetailViewModel` class: 
 
 ```kotlin
-data class WeatherDetailState(val weather: DailyForecast) : ViewModelState()
+data class WeatherDetail(val weather: DailyForecast) : ViewModelState()
 ```
 
 * Replace `view` property with a **LiveData** property called **states** (backend on private `MutableLiveData`): 
@@ -59,9 +59,9 @@ val states: LiveData<ViewModelState>
 * Update the `getDetail()` function to use the `states` property to write `WeatherDetailState`,`LoadingState` and `ErrorState` instead of calling MVP View.
 
 ```kotlin
-_states.value = LoadingState
-_states.value = DetailState(...)
-_states.value = ErrorState(...)
+_states.value = IsLoading
+_states.value = WeatherDetail(...)
+_states.value = HasError(...)
 ```
 
 **_Note ⚠️ :_** *LiveData property can be updated with `value` or `postValue`. This last is used when app is in background.*
@@ -71,7 +71,7 @@ _states.value = ErrorState(...)
 ### TODO 🎯 - Update Koin configuration
 
 Android Architecture ViewModel API is used here without any dependency injection support for this exercise. 
-In `app_module.kt`, delete the presenter declaration:
+In `app_module.kt`, just delete the presenter declaration from Koin:
 
 ```kotlin
 // Delete this
@@ -89,34 +89,32 @@ We need to declare our ViewModel in `DetailActivity.kt` in order to use the `get
 * In `onCreate()` function, declare the `DetailViewModel` ViewModel with `ViewModelProviders`:
 
 ```kotlin
-val viewModel = ViewModelProviders.of(this).get(DetailViewModel::class.java)
+val detailViewModel = ViewModelProviders.of(this).get(DetailViewModel::class.java)
 ```
 
 * Then get dependencies for `DetailViewModel` with Koin:
 
 ```kotlin
 // Apply dependencies "manually"
-viewModel.apply {
-    // Use the Koin org.koin.android.ext.android.get() function to retrieve dependencies from an Activity
-    weatherRepository = get()
-    schedulerProvider = get()
-}
+detailViewModel.apply {
+            // import org.koin.android.ext.android.get to use the get() function, to retrieve dependencies from an Activity
+            dailyForecastRepository = get()
+            schedulerProvider = get()
+        }
 ```    
 
-* And now let's observe our `viewModel` for incoming states. We use the Kotlin `When` pattern matching to bind `ErrorState` and `WeatherDetailState`:
+* And now let's observe our `viewModel` for incoming states. We use the Kotlin `When` pattern matching to bind `HasError` and `WeatherDetail`:
 
 ```kotlin
-viewModel.states.observe(this, Observer { state ->
-	state?.let {
-	    when (state) {
-	        is ErrorState -> showError(state.error)
-	        is DetailViewModel.WeatherDetailState -> showDetail(state.weather)
-	    }
+detailViewModel.states.observe(this, Observer { state ->
+	when (state) {
+            is ErrorState -> showError(state.error)
+	    is DetailViewModel.WeatherDetail -> showDetail(state.weather)
 	}
 })
 ``` 
 
-* Finally, call the `getDetail()` function from `viewModel`, with `detailId` property
+* Finally, call the `getDetail()` function from `detailViewModel`, with `detailId` property
 
 **Note ⚠️:** *not all states are necessarily bound, it depends on our usage. The view decide to bind what it needs from the given ViewModel _contract_ (the inner State or Event of ViewModel)*
 
