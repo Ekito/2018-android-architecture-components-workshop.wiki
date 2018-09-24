@@ -61,8 +61,8 @@ Checkout the `master` branch and synchronize your project to download all needed
 The project contains the following Git branches:
 
 * `master` (start for steps 1.x)
-* `part_2`
-* `end`
+* `end_part1`
+* `end_part2`
 
 One tag per step: `STEP_1.0` ... `STEP_2.3`
 
