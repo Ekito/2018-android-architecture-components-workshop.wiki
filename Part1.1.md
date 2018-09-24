@@ -30,7 +30,7 @@ Let's rework our Presenter as a ViewModel:
 * Rename `DetailPresenter` class to `DetailViewModel`
 * Remove `DetailContract` and its function overrides
 * `DetailViewModel` must now inherits from `RxViewModel()`
-* We won't use any constructor injection for now, as the default ViewModel factory doesn't allow us to do so (In next exercises, we will use Koin). Then make constructor arguments as `lateinit var` properties:
+* We won't use any constructor injection for now, as the default ViewModel factory doesn't allow us to do so (In next exercises, we will use Koin). Then rewrite constructor as `lateinit var` properties:
 
 ```kotlin
 class DetailViewModel : RxViewModel() {
