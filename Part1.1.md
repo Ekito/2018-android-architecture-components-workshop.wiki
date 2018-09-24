@@ -38,14 +38,14 @@ class DetailViewModel : RxViewModel() {
 	/*
 	 * Dependencies out of constructor. Will be filled later by DetailActivity
 	 */
-	lateinit var weatherRepository: WeatherRepository
+	lateinit var dailyForecastRepository: DailyForecastRepository
 	lateinit var schedulerProvider: SchedulerProvider
 ```    
 
 * Write a **data class** to represent our view state, at the end of `DetailViewModel` class: 
 
 ```kotlin
-data class WeatherDetailState(val weather: DailyForecastModel) : ViewModelState()
+data class WeatherDetailState(val weather: DailyForecast) : ViewModelState()
 ```
 
 * Replace `view` property with a **LiveData** property called **states** (backend on private `MutableLiveData`): 
@@ -60,7 +60,7 @@ val states: LiveData<ViewModelState>
 
 ```kotlin
 _states.value = LoadingState
-_states.value = WeatherDetailState(...)
+_states.value = DetailState(...)
 _states.value = ErrorState(...)
 ```
 
@@ -75,9 +75,7 @@ In `app_module.kt`, delete the presenter declaration:
 
 ```kotlin
 // Delete this
-factory {
-    DetailPresenter(get(), get()) as DetailContract.Presenter
-}
+factory<DetailContract.Presenter> { DetailPresenter(get(), get()) }
 ```
 
 <br>
