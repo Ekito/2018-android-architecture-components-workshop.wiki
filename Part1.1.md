@@ -19,7 +19,7 @@ This view simply displays weather detail chosen from weather view. Let's start o
 
 ### TL;DR 🚀
 
-Create the `DetailViewModel` class from the `DetailPresenter` class. Write the `getDetail()` function to push states with `LiveData` (`WeatherDetail`,`IsLoading` and `HasError`).  Update the `DetailActivity` to use the ViewModel instead of Presenter.
+Create the `DetailViewModel` class from the `DetailPresenter` class. Write the `getDetail()` function to push states with `LiveData` (`WeatherDetail`,`IsLoading` and `HasFailed`).  Update the `DetailActivity` to use the ViewModel instead of Presenter.
 
 <br>
 
@@ -54,12 +54,12 @@ val states: LiveData<ViewModelState>
     get() = _states
 ```
 
-* Copy the `getDetail()` function from `DetailPresenter` and use the `states` property to write `WeatherDetail`,`IsLoading` and `HasError` instead of calling MVP View.
+* Copy the `getDetail()` function from `DetailPresenter` and use the `states` property to write `WeatherDetail`,`IsLoading` and `HasFailed` instead of calling MVP View.
 
 ```kotlin
 _states.value = IsLoading
 _states.value = WeatherDetail(...)
-_states.value = HasError(...)
+_states.value = HasFailed(...)
 ```
 
 **_Note ⚠️ :_** *LiveData property can be updated with `value` or `postValue`. This last is used when app is in background.*
@@ -101,12 +101,12 @@ detailViewModel.apply {
     }
 ```    
 
-* And now let's observe our `detailViewModel` for incoming states. We use the Kotlin `When` pattern matching to bind `HasError` and `WeatherDetail`:
+* And now let's observe our `detailViewModel` for incoming states. We use the Kotlin `When` pattern matching to bind `HasFailed` and `WeatherDetail`:
 
 ```kotlin
 detailViewModel.states.observe(this, Observer { state ->
 	when (state) {
-            is HasError -> showError(state.error)
+            is HasFailed -> showError(state.error)
 	    is DetailViewModel.WeatherDetail -> showDetail(state.weather)
 	}
 })
