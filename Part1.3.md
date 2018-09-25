@@ -163,7 +163,7 @@ data class ProceedLocationFail(val location: String, val error: Throwable) : Vie
 	* `ProceedLocationFail` if request failed
 	* `WeatherListLoaded` if request succeed
 
-**⚠️_Note_⚠️:** *You can copy the `getWeather()` function body and don't forget to use <b>the location parameter</b>* 👍
+**⚠️_Note_⚠️:** *You can copy the `getWeather()` function body and don't forget to use <b>the location parameter</b> with the repository to reload a new location: `dailyForecastRepository.getWeather(location)`* 👍
 
 <br/>
 
