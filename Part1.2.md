@@ -61,7 +61,7 @@ data class Fail(val error: Throwable) : ViewModelEvent()
 
 In package `splash`:
 
-* create `SplashViewModel` class and make it inherits from `RxViewModel`
+* **Create `SplashViewModel` class** and make it inherits from `RxViewModel`
 * Use the following **dependencies in constructor**, as we will use Koin to inject it for us.
 
 ```kotlin
@@ -71,7 +71,7 @@ class SplashViewModel(
 ) : RxViewModel() {
 ```
 
-* Write the `events` LiveData property backed by **SingleLiveEvent**: 
+* **Write the `events` LiveData** property backed by **SingleLiveEvent**: 
 
 ```kotlin
 private val _events = SingleLiveEvent<ViewModelEvent>()
@@ -79,13 +79,13 @@ val events: LiveData<ViewModelEvent>
      get() = _events
 ```
 
-* Copy the `getLastWeather()` function from `SplashPresenter`, and use the `events` SingleLiveEvent prooperty with `Pending`, `Success` and `Failed` events instead of View calls (it's the same LiveData API under the hood, reuse `value` or `postValue()`).
+* **Copy the `getLastWeather()` function** from `SplashPresenter`, and use the `events` SingleLiveEvent prooperty with `Pending`, `Success` and `Failed` events instead of View calls (it's the same LiveData API under the hood, reuse `value` or `postValue()`).
 
 <br>
 
 ### TODO 🎯 - Update Koin configuration
 
-In `app_module.kt`, replace the presenter configuration to the ViewModel one:
+In `app_module.kt`, **replace** the Presenter configuration with ViewModel one:
 
 From
 
@@ -104,20 +104,19 @@ viewModel { SplashViewModel(get(), get()) }
 
 ### TODO 🎯 - SplashActivity
 
-Let's setup our ViewModel in the `SplashActivity` to call `getLastWeather()` and listen for incoming events.
+Let's **setup our ViewModel** in the `SplashActivity` to call `getLastWeather()` and listen for incoming events.
 
 * Remove `onStart()`, `onStop()` functions and overrides from Contract
 
-Replace the `presenter` property by our ViewModel. Let's do it with Koin:
+Let's **replace** the `presenter` property by our ViewModel. Let's do it **with Koin**:
 
 * declare `SplashViewModel` with Koin:
 
 ```kotlin
-// Declare SplashViewModel with Koin and allow constructor dependency injection
 private val viewModel : SplashViewModel by viewModel()
 ```
 
-* In `onCreate()` function, listen for incoming events on `viewModel.events`. Bind the 3 used events from the ViewModel as follow:
+* In `onCreate()` function, **listen for incoming events** on `viewModel.events`. Bind the 3 used events from the ViewModel as follow:
 
 ```kotlin
 is Pending -> showIsLoading()
