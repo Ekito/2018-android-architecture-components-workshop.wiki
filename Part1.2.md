@@ -24,7 +24,7 @@ We want to reload data during our splash screen, every time we start it. Thus, w
 
 ### TL;DR 🚀
 
-Convert the `SplashPresenter` into `SplashViewModel`. Update the `getLastWeather()` function to push events with `SingleLiveEvent` (`Loading`, `Success` and `Failure` events).  Update the `SplashActivity` to use the ViewModel instead of Presenter.
+Convert the `SplashPresenter` into `SplashViewModel`. Update the `getLastWeather()` function to push events with `SingleLiveEvent` (`Proceed`, `Success` and `Fail` events).  Update the `SplashActivity` to use the ViewModel instead of Presenter.
 
 <br>
 
@@ -40,19 +40,19 @@ In package `view`, we prepare some generics events for later use. Write the foll
 open class ViewModelEvent
 
 /**
- * Generic Loading Event
+ * Generic Pending Event
  */
-object LoadingEvent : ViewModelEvent()
+object Pending : ViewModelEvent()
 
 /**
  * Generic Success Event
  */
-object SuccessEvent : ViewModelEvent()
+object Success : ViewModelEvent()
 
 /**
  * Generic Failed Event
  */
-data class FailedEvent(val error: Throwable) : ViewModelEvent()
+data class Fail(val error: Throwable) : ViewModelEvent()
 ```
 
 <br>
@@ -61,10 +61,8 @@ data class FailedEvent(val error: Throwable) : ViewModelEvent()
 
 In package `splash`:
 
-* Rename `SplashPresenter` class to `SplashViewModel`
-* Remove `SplashContract` file and overrides
-* Inherits from `RxViewModel()`
-* Keep **dependencies in constructor**, as we will use Koin to inject it for us.
+* create `SplashViewModel` class and make it inherits from `RxViewModel`
+* Use the following **dependencies in constructor**, as we will use Koin to inject it for us.
 
 ```kotlin
 class SplashViewModel(
@@ -73,7 +71,7 @@ class SplashViewModel(
 ) : RxViewModel() {
 ```
 
-* Replace the `view` property with `events` **SingleLiveEvent** property: 
+* Write the `events` LiveData property backed by **SingleLiveEvent**: 
 
 ```kotlin
 private val _events = SingleLiveEvent<ViewModelEvent>()
@@ -81,7 +79,7 @@ val events: LiveData<ViewModelEvent>
      get() = _events
 ```
 
-* Update the `getLastWeather()` function to use the `events` SingleLiveEvent prooperty with `LoadingEvent`, `SuccessEvent` and `FailedEvent` events (it's the same LiveData API under the hood, reuse `value` or `postValue()`).
+* Copy the `getLastWeather()` function from `SplashPresenter`, and use the `events` SingleLiveEvent prooperty with `Pending`, `Success` and `Failed` events instead of View calls (it's the same LiveData API under the hood, reuse `value` or `postValue()`).
 
 <br>
 
@@ -92,10 +90,8 @@ In `app_module.kt`, replace the presenter configuration to the ViewModel one:
 From
 
 ```kotlin
-// Remove SplashPresenter declaration
-factory {
-    SplashPresenter(get(), get()) as SplashContract.Presenter
-}
+// Replace SplashPresenter declaration
+factory<SplashContract.Presenter> { SplashPresenter(get(), get()) }
 ```
 
 to
@@ -108,28 +104,31 @@ viewModel { SplashViewModel(get(), get()) }
 
 ### TODO 🎯 - SplashActivity
 
-Let's use our ViewModel in the `SplashActivity` to call `getLastWeather()` and listen for incoming events.
+Let's setup our ViewModel in the `SplashActivity` to call `getLastWeather()` and listen for incoming events.
 
 * Remove `onStart()`, `onStop()` functions and overrides from Contract
-* Replace the `presenter` property by our ViewModel. Let's do it with Koin:
+
+Replace the `presenter` property by our ViewModel. Let's do it with Koin:
+
+* declare `SplashViewModel` with Koin:
 
 ```kotlin
 // Declare SplashViewModel with Koin and allow constructor dependency injection
-private val viewModel by viewModel<SplashViewModel>()
+private val viewModel : SplashViewModel by viewModel()
 ```
 
 * In `onCreate()` function, listen for incoming events on `viewModel.events`. Bind the 3 used events from the ViewModel as follow:
 
 ```kotlin
-LoadingEvent -> showIsLoading()
-SuccessEvent -> showIsLoaded()
-is FailedEvent -> showError(...)
+is Pending -> showIsLoading()
+is Success -> showIsLoaded()
+is Fail -> showError(...)
 ```    
 
-* And don't forget to call the `viewModel.getLastWeather()` function
+* And don't forget to call the `viewModel.getLastWeather()` function to start loading weather data
 * Fix any use of `presenter` to `viewModel`
 
-**Note ⚠️:** *`by viewModel()` is the equivalent to `ViewModelProviders.of(this).get(...)` but is lazy  and provide constructor dependency injection*
+**⚠️_Note_⚠️:** *`by viewModel()` is the equivalent to `ViewModelProviders.of(this).get(...)` but is lazy  and provide constructor dependency injection*
 
 <br>
 
@@ -141,6 +140,7 @@ For unit test:
 
 * Comment `SplashPresenterMockTest` test 
 * Uncomment the `SplashViewModelMockTest` OR [write your own SplashViewModelMockTest test](./PartTests#12---splashviewmodelmocktest)
+* You can safely remove `SplashPresenter` file
 
 <br/>
 
