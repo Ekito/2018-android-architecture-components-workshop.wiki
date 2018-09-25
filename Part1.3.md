@@ -17,14 +17,14 @@
 
 The weather view displays all the weather data for the current day and for next days. 
 
-We will write a **shared ViewModel** for all the Weather View components (WeatherActivity, WeatherHeaderFragment and WeatherListFragment). For this, we will use states (to display the weather data) and events (to notify about location loading).
+We will write a **shared ViewModel** for all the views (WeatherActivity, WeatherHeaderFragment and WeatherListFragment). For this, we will use states to display the weather data and events to notify about location (re)loading.
 
 ### TL;DR 🚀
 
-- Convert the `WeatherHeaderPresenter` into `WeatherViewModel`. 
-- Update the `getWeatherOfTheDay()`, rename it `getWeather()` and push view states (`LoadingState`,`ErrorState` and `WeatherListState`)
-- Update the `loadNewLocation(...)` function to use events and states (`LoadingLocationEvent`,`LoadLocationFailedEvent` and `WeatherListState`)
-- Update `WeatherActivity`,`WeatherListFragment` and `WeatherHeaderFragment` to use a **shared ViewModel**.
+* From `WeatherHeaderPresenter` class, create the `WeatherViewModel` class. 
+* Update the `getWeatherOfTheDay()`, **rename it `getWeather()`** and push view states (`Loading`,`Failed` and `WeatherListLoaded`)
+* Update the `loadNewLocation(...)` function to use events and states (`ProceedLocationLoad`,`LocationLoadFail` and `WeatherListLoaded` state)
+* Update `WeatherActivity`,`WeatherListFragment` and `WeatherHeaderFragment` to use a **shared ViewModel**.
 
 <br>
 
@@ -32,37 +32,36 @@ We will write a **shared ViewModel** for all the Weather View components (Weathe
 
 ### TODO 🎯 - WeatherViewModel with States
 
-Let's start our WeatherViewModel from `WeatherHeaderPresenter` class:
+Let's create our `WeatherViewModel` class:
 
 * Remove `WeatherListPresenter`,`WeatherListContract` & `WeatherHeaderContract` 
 * Rename `WeatherHeaderPresenter` to `WeatherViewModel`
 * Remove overrides from old contract interface
 * Rename `getWeatherOfTheDay()` to `getWeather()`
-* Add the following `WeatherListState` data class at the end of the ViewModel:
+* Add the following `WeatherListLoaded` data class at the end of the ViewModel class:
 
 ```kotlin
-data class WeatherListState(
+data class WeatherListLoaded (
         val location: String,
-        val first: DailyForecastModel,
-        val lasts: List<DailyForecastModel>
+        val first: DailyForecast,
+        val lasts: List<DailyForecast>
     ) : ViewModelState() {
         companion object {
-            fun from(list: List<DailyForecastModel>): WeatherListState {
+            fun from(list: List<DailyForecast>): WeatherListLoaded {
                 return if (list.isEmpty()) error("weather list should not be empty")
                 else {
                     val first = list.first()
                     val location = first.location
-                    WeatherListState(location, first, list.takeLast(list.size - 1))
+                    WeatherListLoaded(location, first, list.takeLast(list.size - 1))
                 }
             }
         }
     }
 ```  
 
-* Replace `view` property with `states` **LiveData**  property 
-* Empty the `loadNewLocation()` function (we don't need it for now)
-* Update `getWeather()` function to use `states` with `LoadingState`, `WeatherListState` & `ErrorState`
-
+* Replace `view` property with **LiveData** `states` property
+* Comment the `loadNewLocation()` body code (we don't need it for now)
+* Update `getWeather()` function to use `states` with `Loading`, `WeatherListLoaded` & `Failed` (beware to remove the map opreator to have the entire list of weather to give to `WeatherListLoaded.from`)
 
 <br/>
 
@@ -74,19 +73,15 @@ Replace from
 
 ```kotlin
 // Presenter for ResultHeader View
-factory {
-    WeatherHeaderPresenter(get(), get()) as WeatherHeaderContract.Presenter
-}
+factory<WeatherHeaderContract.Presenter> { WeatherViewModel(get(), get()) }
+
 // Presenter for ResultList View
-factory {
-    WeatherListPresenter(get(), get()) as WeatherListContract.Presenter
-}
+factory<WeatherListContract.Presenter> { WeatherListPresenter(get(), get()) }
 ```
 
 to
 
 ```kotlin
-// WeatherViewModel declaration for Weather View components
 viewModel { WeatherViewModel(get(), get()) }
 ```
 
@@ -99,10 +94,10 @@ The `WeatherActivity` is now responsible to launch the first call of `getWeather
 * Declare the `viewModel` property with: 
 
 ```kotlin
-private val viewModel by viewModel<WeatherViewModel>()
+private val viewModel : WeatherViewModel by viewModel()
 ``` 
 
-* Listen for states with from the `viewModel`, and bind the `ErrorState` **only** to `showError()` function
+* Listen for states with from the `viewModel`, and bind the `Failed` state **only** to `showError()` function
 * the `showError()` function can be now private
 * Call the `getWeather()` function from ViewModel
 
@@ -112,18 +107,20 @@ private val viewModel by viewModel<WeatherViewModel>()
 
 The `WeatherListFragment` just need to bind incoming weather data:
 
-* Remove `onResume()`, `onPause()`, `showError()` and overrides
+* Remove functions `onResume()`, `onPause()`, `showError()` and overrides from `WeatherListContract` (if still any)
 * Replace `presenter` property with the **SHARED** ViewModel of `WeatherViewModel` with: 
 
 ```kotlin
-private val viewModel by sharedViewModel<WeatherViewModel>()
+private val viewModel : WeatherViewModel by sharedViewModel()
 ``` 
 
-* In `onViewCreated` function, Listen from `viewModel` states and bind the `WeatherViewModel.WeatherListState` **only** to `showWeatherItemList` function. 
+In `onViewCreated` function:
 
-**Note ⚠️:** *You will need to map incoming list content and just use `lasts` property from `WeatherListState` to `WeatherItem`: `showWeatherItemList(state.lasts.map { ... })`*
+* Listen from `viewModel` states and bind the `WeatherViewModel.WeatherListLoaded` **only** to `showWeatherItemList` function. 
 
-**Note ⚠️:** *by sharedViewModel() is the equivalent to ViewModelProviders.of(this.activity).get(...), is also lazy and provide constructor dependency injection*
+**⚠️_Note_⚠️:** *You will need to map incoming list content and just use `lasts` property from `WeatherListLoaded` to `WeatherItem`: `showWeatherItemList(state.lasts.map { ... })`*
+
+**⚠️_Note_⚠️:** *by sharedViewModel() is the equivalent to ViewModelProviders.of(this.activity).get(...), is also lazy and provide constructor dependency injection. We reuse the parent activity ViewModel instance.*
 
 <br/>
 
@@ -135,11 +132,11 @@ The header part is also bound to the ViewModel as follow:
 * Replace `presenter` property with a **SHARED** `WeatherViewModel` ViewModel with: 
 
 ```kotlin
-private val viewModel by sharedViewModel<WeatherViewModel>()
+private val viewModel : WeatherViewModel by sharedViewModel()
 ``` 
 
-* Create the `onViewCreated` function and listen to `viewModel` states. Bind the `WeatherViewModel.WeatherListState` **only** to `showWeather()`, with `location` and `first`
-* Replace any `presenter` use to `viewModel`
+* Create the `onViewCreated` function and listen to `viewModel` states. Bind the `WeatherViewModel. WeatherListLoaded` **only** to `showWeather()`, with `location` and `first`
+* Fix any `presenter` use with the new `viewModel` property
 
 <br>
 
@@ -153,19 +150,20 @@ We want to notify our UI with events that we are trying to load new weather data
 
 Let's declare our events as follow:
 
-* Update the `WeatherViewModel` to expose a `SingleLiveEvent<Event>` with a `events` property
+* Update the `WeatherViewModel` to expose a `SingleLiveEvent<ViewModelEvent>` as `events` property
 * Add the following events at the end of the `WeatherViewModel` class:
 
 ```kotlin
-data class LoadingLocationEvent(val location: String) : ViewModelEvent()
-data class LoadLocationFailedEvent(val location: String, val error: Throwable) : ViewModelEvent()
+data class ProceedLocation(val location: String) : ViewModelEvent()
+data class ProceedLocationFail(val location: String, val error: Throwable) : ViewModelEvent()
 ```
 
-* Rewrite the `loadNewLocation()` to do the same as `getWeather`, but with events indicators. Load weather data for given location (push result as `WeatherListState`) and notify events:
-	* `LoadingLocationEvent` at beginning of request
-	* `LoadLocationFailedEvent` if request failed
+* Rewrite the `loadNewLocation()` to do the same as `getWeather` (⚠️ if you didn't forget to rename it), but with events and one state. Load weather data for given location (push result as `WeatherListLoaded`) and notify events:
+	* `ProceedLocation` at beginning of request
+	* `ProceedLocationFail` if request failed
+	* `WeatherListLoaded` if request succeed
 
-**Note ⚠️:** *You can copy or reuse the `getWeather()` function with <b>the location parameter</b>* 👍
+**⚠️_Note_⚠️:** *You can copy the `getWeather()` function body and don't forget to use <b>the location parameter</b>* 👍
 
 <br/>
 
@@ -173,11 +171,11 @@ data class LoadLocationFailedEvent(val location: String, val error: Throwable) :
 
 Let's finalize our `WeatherHeaderFragment` with events:
 
-* Remove `showLocationSearchSucceed()` (we won't restart the view anymore)
-* Move Snackbar usage from `promptLocationDialog()` into `showLoadingLocation()` function:
+* Remove `showLocationSearchSucceed()` (we won't nned to restart the view anymore)
+* Move Snackbar usage from `promptLocationDialog()` into the new `showLoadingLocation()` function as below:
 
 ```kotlin
-fun showLoadingLocation(location: String) {
+private fun showLoadingLocation(location: String) {
     Snackbar.make(
         weatherHeader,
         getString(R.string.loading_location) + " $location ...",
@@ -186,10 +184,13 @@ fun showLoadingLocation(location: String) {
         .show()
 }
 ```
-* Listen to events with the `viewModel` (`WeatherViewModel.LoadingLocationEvent` and `WeatherViewModel.LoadLocationFailedEvent` events).
+
+Now let's use our events:
+
+* Listen to events with the `viewModel` (`WeatherViewModel.ProceedLocation` and `WeatherViewModel. ProceedLocationFail` events).
 * Bind events to `showLocationSearchFailed()` and `showLoadingLocation()`
 
-**Note ⚠️:** *the `WeatherListState` is already caught by WeatherActivity*
+The `WeatherListLoaded` is already bound below.
 
 <br/>
 
