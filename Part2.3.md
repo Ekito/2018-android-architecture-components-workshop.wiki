@@ -18,7 +18,7 @@ We are now ready! We can put all the Room components together to write an room v
 
 ### TODO 🎯 - Create the `DailyForecastRepositoryRoomImpl` class
 
-Let's create a new version of the `DailyForecastRepositoryImpl` as a Room version: `DailyForecastRepositoryRoomImpl`. Just copy the  `DailyForecastRepositoryImpl` class and replace the code below, which uses `WeatherDAO` instead of local memory cache.
+Let's create a new version of the `DailyForecastRepositoryImpl` as a Room version: `DailyForecastRepositoryRoomImpl` in package `domain/repository`. Copy the  `DailyForecastRepositoryImpl` class and replace with the code below, which uses `WeatherDAO` instead of local memory cache.
 
 * Write constructor as follow:
 
@@ -26,8 +26,9 @@ Let's create a new version of the `DailyForecastRepositoryImpl` as a Room versio
 class DailyForecastRepositoryRoomImpl(
     private val weatherDatasource: WeatherDataSource,
     private val weatherDAO: WeatherDAO
-) : WeatherRepository {
+) : DailyForecastRepository {
 ```
+
 * Remove `lastLocationFromCache()` function and `weatherCache` property 
 
 Now, we need to rework functions as follow:
@@ -40,7 +41,7 @@ override fun getWeatherDetail(id: String): Single<DailyForecast> =
     weatherDAO.findWeatherById(id).map { DailyForecast.from(it) }
 ```
 
-* Rewrite `getWeather()` as fallow: use 2 functions (`getNewWeather()` and `getWeatherFromLatest()`) and requests last weather or a new one:
+* Rewrite `getWeather()` as follow: use 2 functions (`getNewWeather()` and `getWeatherFromLatest()`) and requests last weather or a new one:
 
 ```kotlin
 // Get weather from latest or default one if the location is null
@@ -58,7 +59,7 @@ override fun getWeather(
 }
 ```
 
-* the fallowing `getNewWeather()` function requests a new weather for location:
+* Add the following `getNewWeather()` function to request a new weather for location:
 
 ```kotlin
 // Get new weather and save it
@@ -74,7 +75,8 @@ private fun getNewWeather(location: String): Single<List<DailyForecast>> {
 }
 ```
 
-* `getWeatherFromLatest()` which requests latest weather data:
+
+* Add the `getWeatherFromLatest()` function which requests latest weather data:
 
 ```kotlin
 // Find latest weather
@@ -84,20 +86,22 @@ private fun getWeatherFromLatest(latest: WeatherEntity): Single<List<DailyForeca
 }
 ```
 
+Now, the `DailyForecastRepositoryRoomImpl` should compile! ✅
+
 <br>
 
 ### TODO 🎯 - Update Koin configuration:
 
-In `app_module.kt`, update the definition for the new `DailyForecastRepositoryRoomImpl` constructor (add an additional `get()` to fill dependency for constructor, else you'll get a compilation error):
+In `room_datasource_module.kt`, add and override the `DailyForecastRepository` definition  for the new `DailyForecastRepositoryRoomImpl` constructor (add an additional `get()` to fill dependency for constructor, else you'll get a compilation error):
 
-Replace the following definition, with new one using `DailyForecastRepositoryRoomImpl`:
+Add the following definition:
 
 ```kotlin
-// Weather Data Repository
-single<DailyForecastRepository> { DailyForecastRepositoryImpl(get()) }
+// Weather Room Data Repository
+single<DailyForecastRepository>(override = true) { DailyForecastRepositoryRoomImpl(get(),get()) }
 ```
 
-to replace with `single<DailyForecastRepository> { DailyForecastRepositoryRoomImpl(...) }`
+**_Note_ 📖:** *We keep both implementation of `DailyForecastRepository` by using moduel configuration change. It also allow us to not break our tests.*
 
 <br>
 
@@ -108,7 +112,7 @@ to replace with `single<DailyForecastRepository> { DailyForecastRepositoryRoomIm
 * Run all tests from Android test `WeatherRepositoryTest`
 * Run the weather app on your device!
 
-Make sure all tests are passing (Unit & Android)
+Make sure all tests are passing (_Unit & Android_)!
 
 <br>
 
