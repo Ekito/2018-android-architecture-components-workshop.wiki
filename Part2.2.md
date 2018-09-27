@@ -54,20 +54,32 @@ abstract class WeatherDatabase : RoomDatabase() {
 
 <br>
 
-### TODO 🎯 - Update Koin dependency injection
+### TODO 🎯 - Create a new Koin module for Room
 
-In `app_module.kt`, add the following instances to `weatherAppModule` configuration (make the needed imports):
+Create the `room_datasource_module.kt` file in `di` package.
+
+* Write the new module definitions as follow:
 
 ```kotlin
-// Room Database
-single {
-    Room.databaseBuilder(androidApplication(), WeatherDatabase::class.java, "weather-db")
-        .build()
-}
+val roomDataSourceModule = module {
+    // Room Database
+    single {
+        Room.databaseBuilder(androidApplication(), WeatherDatabase::class.java, "weather-db")
+            .build()
+    }
 
-// Expose WeatherDAO
-single { get<WeatherDatabase>().weatherDAO() }
+    // Expose WeatherDAO
+    single { get<WeatherDatabase>().weatherDAO() }
+}
 ```
+
+* Update the `app_module.kt` file to add a new property, to declare a new modules configuration:
+
+```kotlin
+val roomWeatherApp = listOf(weatherAppModule, localAndroidDataSourceModule, roomDataSourceModule)
+```
+
+* Updathe the `MainApplication` class to use the `roomWeatherApp` configuration with Koin
 
 **_Note_ 📖:** *This configuration update will bring singleton instances for `WeatherDatabase` and `WeatherDAO`*
 
