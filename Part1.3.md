@@ -155,12 +155,12 @@ Let's declare our events as follow:
 
 ```kotlin
 data class ProceedLocation(val location: String) : ViewModelEvent()
-data class ProceedLocationFail(val location: String, val error: Throwable) : ViewModelEvent()
+data class ProceedLocationError(val location: String, val error: Throwable) : ViewModelEvent()
 ```
 
 * Rewrite the `loadNewLocation()` to do the same as `getWeather` (⚠️ if you didn't forget to rename it), but with events and one state. Load weather data for given location (push result as `WeatherListLoaded`) and notify events:
 	* `ProceedLocation` at beginning of request
-	* `ProceedLocationFail` if request failed
+	* `ProceedLocationError` if request failed
 	* `WeatherListLoaded` if request succeed
 
 **_Warning_ ⚠️:** *You can copy the `getWeather()` function body and don't forget to use <b>the location parameter</b> with the repository to reload a new location: `dailyForecastRepository.getWeather(location)`* 👍
