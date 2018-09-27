@@ -25,7 +25,7 @@ The `DailyForecast` entity is our main domain object. It describes our weather d
 ```kotlin
 // package fr.ekito.myweatherapp.domain.entity 
 
-data class DailyForecastModel(
+data class DailyForecast(
     val day: String,
     val shortText: String,
     val fullText: String,
