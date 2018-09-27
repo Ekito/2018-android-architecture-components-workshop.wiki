@@ -10,9 +10,8 @@
 
 This project contains the following packages:
 
-* `model`-  the weather model
+* `domain`-  gather entity domain & repository
 * `view` - the views of the app
-* `repository` - weather data repository components
 * `data` - contains the datasource of the app (remote web services, database ...)
 * `util` - util classes & extensions
 * `di` - Koin dependency injection definitions
@@ -61,8 +60,8 @@ Checkout the `master` branch and synchronize your project to download all needed
 The project contains the following Git branches:
 
 * `master` (start for steps 1.x)
-* `end_part1`
-* `end_part2`
+* `end_part1` - end of part 1
+* `end_part2` - end of part 2
 
 One tag per step: `STEP_1.0` ... `STEP_2.3`
 
