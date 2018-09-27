@@ -52,7 +52,7 @@ object Success : ViewModelEvent()
 /**
  * Generic Failed Event
  */
-data class Fail(val error: Throwable) : ViewModelEvent()
+data class Error(val error: Throwable) : ViewModelEvent()
 ```
 
 <br>
@@ -121,7 +121,7 @@ private val viewModel : SplashViewModel by viewModel()
 ```kotlin
 is Pending -> showIsLoading()
 is Success -> showIsLoaded()
-is Fail -> showError(...)
+is Error -> showError(...)
 ```    
 
 * And don't forget to call the `viewModel.getLastWeather()` function to start loading weather data
