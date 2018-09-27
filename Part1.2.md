@@ -9,7 +9,7 @@
 
 <br/>
 
-![](./img/splash_mvvm.png)
+![](./img/splash_mvvm.jpeg)
 
 <br/>
 
@@ -24,7 +24,7 @@ We want to reload data during our splash screen, every time we start it. Thus, w
 
 ### TL;DR 🚀
 
-Convert the `SplashPresenter` into `SplashViewModel`. Update the `getLastWeather()` function to push events with `SingleLiveEvent` (`Proceed`, `Success` and `Fail` events).  Update the `SplashActivity` to use the ViewModel instead of Presenter.
+Convert the `SplashPresenter` into `SplashViewModel`. Update the `getLastWeather()` function to push events with `SingleLiveEvent` (`Proceed`, `Success` and `Error` events).  Update the `SplashActivity` to use the ViewModel instead of Presenter.
 
 <br>
 
@@ -50,7 +50,7 @@ object Pending : ViewModelEvent()
 object Success : ViewModelEvent()
 
 /**
- * Generic Failed Event
+ * Generic Error Event
  */
 data class Error(val error: Throwable) : ViewModelEvent()
 ```
@@ -79,7 +79,7 @@ val events: LiveData<ViewModelEvent>
      get() = _events
 ```
 
-* **Copy the `getLastWeather()` function** from `SplashPresenter`, and use the `events` SingleLiveEvent prooperty with `Pending`, `Success` and `Failed` events instead of View calls (it's the same LiveData API under the hood, reuse `value` or `postValue()`).
+* **Copy the `getLastWeather()` function** from `SplashPresenter`, and use the `events` SingleLiveEvent prooperty with `Pending`, `Success` and `Error` events instead of View calls (it's the same LiveData API under the hood, reuse `value` or `postValue()`).
 
 <br>
 

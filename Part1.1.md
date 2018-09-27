@@ -8,7 +8,7 @@
 * [1.3 - Shared ViewModel between Activity/Fragments, with the Weather View](./Part1.3)
 
 
-![](./img/detail_mvvm.png)
+![](./img/detail_mvvm.jpeg)
 
 <br>
 

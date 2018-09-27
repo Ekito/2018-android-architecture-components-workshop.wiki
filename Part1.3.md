@@ -9,7 +9,7 @@
 
 <br/>
 
-![](./img/weather_mvvm.png)
+![](./img/weather_mvvm.jpeg)
 
 <br/>
 
@@ -160,7 +160,7 @@ data class ProceedLocationError(val location: String, val error: Throwable) : Vi
 
 * Rewrite the `loadNewLocation()` to do the same as `getWeather` (⚠️ if you didn't forget to rename it), but with events and one state. Load weather data for given location (push result as `WeatherListLoaded`) and notify events:
 	* `ProceedLocation` at beginning of request
-	* `ProceedLocationError` if request failed
+	* `ProceedLocationError` if request has error
 	* `WeatherListLoaded` if request succeed
 
 **_Warning_ ⚠️:** *You can copy the `getWeather()` function body and don't forget to use <b>the location parameter</b> with the repository to reload a new location: `dailyForecastRepository.getWeather(location)`* 👍
