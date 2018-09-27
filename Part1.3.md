@@ -23,7 +23,7 @@ We will write a **shared ViewModel** for all the views (WeatherActivity, Weather
 
 * From `WeatherHeaderPresenter` class, create the `WeatherViewModel` class. 
 * Update the `getWeatherOfTheDay()`, **rename it `getWeather()`** and push view states (`Loading`,`Failed` and `WeatherListLoaded`)
-* Update the `loadNewLocation(...)` function to use events and states (`ProceedLocationLoad`,`LocationLoadFail` and `WeatherListLoaded` state)
+* Update the `loadNewLocation(...)` function to use events and states (`ProceedLocation`,`ProceedLocationError` and `WeatherListLoaded` state)
 * Update `WeatherActivity`,`WeatherListFragment` and `WeatherHeaderFragment` to use a **shared ViewModel**.
 
 <br>
@@ -187,7 +187,7 @@ private fun showLoadingLocation(location: String) {
 
 Now let's use our events:
 
-* Listen to events with the `viewModel` (`WeatherViewModel.ProceedLocation` and `WeatherViewModel. ProceedLocationFail` events).
+* Listen to events with the `viewModel` (`WeatherViewModel.ProceedLocation` and `WeatherViewModel. ProceedLocationError` events).
 * Bind events to `showLocationSearchFailed()` and `showLoadingLocation()`
 
 The `WeatherListLoaded` is already bound below.
