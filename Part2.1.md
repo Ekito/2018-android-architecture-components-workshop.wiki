@@ -21,7 +21,7 @@ We will write a Room entity to store our weather data.
 
 Let's write the entity:
 
-* Create the `WeatherEntity` **data class** in `data/datasource/room` package 
+* Create the `WeatherEntity` **data class** in `data/room` package 
 
 ```kotlin
 data class WeatherEntity(    
@@ -47,38 +47,39 @@ data class WeatherEntity(
 
 <br>
 
-### TODO 🎯 - Map with WeatherEntity data
+### TODO 🎯 - Mapping WeatherEntity to DailyForecast
 
 We will need to map data:
 
-* Add a mapper function (**in companion object** from `WeatherEntity` class) to map a `DailyForecastModel` instance and a date to a `WeatherEntity`
+* Add a mapper function (**in companion object** from `WeatherEntity` class) to map a `DailyForecast` instance and a date to a `WeatherEntity`
 
 ```kotlin
-data class WeatherEntity(...){
-	companion object {
-			fun from(model: DailyForecastModel, date: Date) = WeatherEntity(
-                            model.id,
-		            model.location,
-		            model.day,
-		            model.shortText,
-		            model.fullText,
-		            model.iconUrl,
-		            model.icon,
-		            model.temperature.low,
-		            model.temperature.high,
-		            model.wind.kph,
-		            model.wind.dir,
-		            model.humidity.humidity,
-		            date
+data class WeatherEntity(...)
+{
+    companion object {
+        fun from(model: DailyForecast, date: Date) = WeatherEntity(
+            model.id,
+            model.location,
+            model.day,
+            model.shortText,
+            model.fullText,
+            model.iconUrl,
+            model.icon,
+            model.temperature.low,
+            model.temperature.high,
+            model.wind.kph,
+            model.wind.dir,
+            model.humidity.humidity,
+            date
         )
-	}
+    }
 }
 ```
 
-* Add a mapper function in `DailyForecastModel` **companion object** section, to transform an `WeatherEntity` into `DailyForecastModel`
+* Add a mapper function in `DailyForecast` **companion object** section, to transform an `WeatherEntity` into `DailyForecastModel`
 
 ```kotlin
-fun from(entity: WeatherEntity) = DailyForecastModel(
+fun from(entity: WeatherEntity) = DailyForecast(
             entity.location,
             entity.day,
             entity.shortText,
@@ -92,7 +93,7 @@ fun from(entity: WeatherEntity) = DailyForecastModel(
         )
 ```
 
-* Create the `Converters` class to help convert Date to Long types:
+* Create the `Converters` class in `data/room` package to help convert Date to Long types:
 
 ```kotlin
 class Converters {
@@ -104,7 +105,7 @@ class Converters {
 }
 ```
 
-**Note ⚠️:** *The `WeatherEntity ` is now complete allow mapping from and to `DailyForecatModel`. Our `Converters` will be used later in our database setup to convert data.*
+**_Note_ 📖:** *The `WeatherEntity` is now complete and allow mapping from and to `DailyForecatModel`. Our `Converters` will be used later in our database setup to convert data.*
 
 <br>
 

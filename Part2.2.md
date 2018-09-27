@@ -19,7 +19,7 @@ Let's write a DAO component to retrieve our `WeatherEntity` data.
 
 ### TODO 🎯 - Create the WeatherDAO
 
-Let's create the new `WeatherDAO` **interface** in our `room` package, with the following code:
+Let's create the new `WeatherDAO` **interface** in our `data/room` package, with the following code:
 
 ```kotlin
 @Dao
@@ -33,13 +33,13 @@ interface WeatherDAO {
 }
 ```
 
-**Note ⚠️:** *We are using RxJava types for our DAO to be directly compatible with existing `WeatherRepository` RxJava streams.*
+**_Note_ 📖:** *We are using RxJava types for our DAO to be directly compatible with existing `WeatherRepository` RxJava streams.*
 
 <br>
 
 ### TODO 🎯 - Create the WeatherDatabase
 
-To setup our Room database and expose our DAO, let's create the following `WeatherDatabase` **abstract class**:  
+To setup our Room database and expose our DAO, let's create the following `WeatherDatabase` **abstract class** in `data/room` package:  
 
 ```kotlin
 @Database(entities = [WeatherEntity::class], version = 1)
@@ -50,26 +50,26 @@ abstract class WeatherDatabase : RoomDatabase() {
 * Add `weatherDAO()` **abstract function** which just returns a `WeatherDAO`. This will expose our DAO
 * Tag the `WeatherDatabase` class with `@TypeConverters` and class `Converters`, to add our data converter
 
-**Note ⚠️:** *The `WeatherDatabase` is an abstract class and expose DAO as abstract functions. Room will create the implementation of these classes for you, at compile time.*
+**_Note_ 📖:** *The `WeatherDatabase` is an abstract class and expose DAO as abstract functions. Room will create the implementation of these classes for you, at compile time.*
 
 <br>
 
-### TODO - Update Koin dependency injection
+### TODO 🎯 - Update Koin dependency injection
 
-In `app_module.kt`, add the following instances to `weatherAppModule` configuration:
+In `app_module.kt`, add the following instances to `weatherAppModule` configuration (make the needed imports):
 
 ```kotlin
-    // Room Database
-    bean {
-        Room.databaseBuilder(androidApplication(), WeatherDatabase::class.java, "weather-db")
-            .build()
-    }
+// Room Database
+single {
+    Room.databaseBuilder(androidApplication(), WeatherDatabase::class.java, "weather-db")
+        .build()
+}
 
-    // Expose WeatherDAO
-    bean { get<WeatherDatabase>().weatherDAO() }
+// Expose WeatherDAO
+single { get<WeatherDatabase>().weatherDAO() }
 ```
 
-**Note ⚠️:** *This configuration update will bring singleton instances for `WeatherDatabase` and `WeatherDAO`*
+**_Note_ 📖:** *This configuration update will bring singleton instances for `WeatherDatabase` and `WeatherDAO`*
 
 <br>
 
@@ -82,7 +82,7 @@ We need to complete our DAO with final functions. In `androidTest` folder:
 * Keep `testFindAllBy()` and `testFindLatest()` tests commented 
 * `testSave()` test should pass
 
-**Note ⚠️:** *For the functions below, we want to request all list result at once and not data one by one. We will use `Single<List<WeatherEntity>>` and not `Flowable<WeatherEntity>`.*
+**_Warning_ ⚠️:** *for the functions below, we want to request all list result at once and not data one by one. We will use `Single<List<WeatherEntity>>` and not `Flowable<WeatherEntity>`.*
 
 Fix the `testFindAllBy()` test:
 
@@ -94,15 +94,15 @@ Fix the `testFindLatest()` test:
 * Uncomment `testFindLatest()`
 * Write the `WeatherDAO.findLatestWeather` function: `fun findLatestWeather(): Single<List<WeatherEntity>>`(@Query - get weather from weathers grouped by date and ordered by latest date)
 
-**Note ⚠️:** *SQL variable affectation is `<column> = :<variable>`*
+**_Warning_ ⚠️:** *SQL variable affectation is `<column> = :<variable>`*
 
 <br>
 
-**Note ⚠️:** *The `KoinTest` interface allows you to use `by inject()` lazy injectors in any Test file. This helps us retrieve easily `WeatherDatabase` and `WeatherDAO` instances from current runtime. We can also override current Koin definitions. i.e: give an in-memory `WeatherDatabase` version for the current test*
+**_Note_ 📖:** *The `KoinTest` interface allows you to use `by inject()` lazy injectors in any Test file. This helps us retrieve easily `WeatherDatabase` and `WeatherDAO` instances from current runtime. We can also override current Koin definitions. i.e: give an in-memory `WeatherDatabase` version for the current test*
 
 <br>
 
-### All Android tests and unit tests should pass 👍
+### All Android tests and unit tests should pass ✅
 
 
 <br>

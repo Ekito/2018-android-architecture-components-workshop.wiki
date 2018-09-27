@@ -14,12 +14,12 @@
 
 Let's update the corresponding unit tests.
 
-* Rename the `DetailPresenterMockTest` to `DetailViewModelMockTest` class
+* Let's create the `DetailViewModelMockTest` from `DetailPresenterMockTest`
 * Your mocked view is now an Android Observer (`android.arch.lifecycle.Observer`) of State:
 
 ```kotlin
 @Mock
-lateinit var view: Observer<State>
+lateinit var view: Observer<ViewModelState>
 ```
 
 * Rename your `presenter` property to `viewModel` and change its type to `DetailViewModel`
@@ -33,15 +33,15 @@ Now update the tests to check that `view` has been notified with an `ArgumentCap
 
 ```kotlin
 // setup ArgumentCaptor
-val arg = ArgumentCaptor.forClass(State::class.java)
+val arg = ArgumentCaptor.forClass(ViewModelState::class.java)
 // Here we expect 2 calls on view.onChanged
 verify(view, times(2)).onChanged(arg.capture())
-	
+
 val values = arg.allValues
 // Test obtained values in order
-Assert.assertEquals(2, values.size)
-Assert.assertEquals(LoadingState, values[0])
-Assert.assertEquals(DetailViewModel.WeatherDetail(weather), values[1])
+assertEquals(2, values.size)
+assertEquals(Loading, values[0])
+assertEquals(DetailViewModel.DetailLoaded(weather), values[1])
 ```
 
 <br>
@@ -50,10 +50,10 @@ Assert.assertEquals(DetailViewModel.WeatherDetail(weather), values[1])
 
 Update the corresponding tests in `SplashViewModelMockTest.kt`:
 
-* Rename `SplashPresenterMockTest` class to `SplashViewModelMockTest`
+* Create `SplashViewModelMockTest` from `SplashPresenterMockTest` class
 * Uncomment `InstantTaskExecutorRule`
 * Rename `presenter` property to `viewModel`
-* Change type of `view` property to `Observer<Event>`
+* Change type of `view` property to `Observer<ViewModelEvent>`
 * Update `before()` function to observe your viewModel
 * Update the tests using `ArgumentCaptor` to check the returned events 
 
@@ -66,8 +66,8 @@ Let's update our tests. From the `WeatherHeaderPresenterMockTest` class:
 * Delete `WeatherListPresenterMockTest`
 * Rename `WeatherHeaderPresenterMockTest` class to `WeatherViewModelMockTest`
 * Rename `presenter` property to `viewModel`
-* Change type of `view` property to `Observer<State>`, and rename it `statesView`
-* Add a new view, `eventsView` of type `Observer<Event>` 
+* Change type of `view` property to `Observer<ViewModelState>`, and rename it `statesView`
+* Add a new view, `eventsView` of type `Observer<ViewModelEvent>` 
 * Uncomment `InstantTaskExecutorRule`
 * Update `before()` function to observe with `statesView` and `eventsView`
 * Update the tests using `ArgumentCaptor` to check the returned states and events (look at the `MockedData` object which contains mocked data)

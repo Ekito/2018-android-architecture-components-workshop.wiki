@@ -12,87 +12,92 @@
 
 ## 2.3 - Update the weather repository and run
 
-We are now ready! We can put all the Room components together to update our `WeatherRepository`
+We are now ready! We can put all the Room components together to write an room version of our `DailyForecastRepository`
 
 <br>
 
-### TODO 🎯 - update the `WeatherRepositoryImpl` class
+### TODO 🎯 - Create the `DailyForecastRepositoryRoomImpl` class
 
-Let's rewrite the `WeatherRepositoryImpl` class. Just replace the class with the code below, which uses `WeatherDAO` instead of local memory cache.
+Let's create a new version of the `DailyForecastRepositoryImpl` as a Room version: `DailyForecastRepositoryRoomImpl`. Just copy the  `DailyForecastRepositoryImpl` class and replace the code below, which uses `WeatherDAO` instead of local memory cache.
 
-* `WeatherRepositoryImpl` constructor is now:
+* Write constructor as follow:
 
 ```kotlin
-class WeatherRepositoryImpl(
-    private val weatherDatasource: WeatherWebDatasource,
+class DailyForecastRepositoryRoomImpl(
+    private val weatherDatasource: WeatherDataSource,
     private val weatherDAO: WeatherDAO
 ) : WeatherRepository {
 ```
-* Remove `lastLocationFromCache()` and `weatherCache` property 
-* `getWeatherDetail` use directly the DAO:
+* Remove `lastLocationFromCache()` function and `weatherCache` property 
+
+Now, we need to rework functions as follow:
+
+* Rewrite `getWeatherDetail()` function to use directly the DAO:
 
 ```kotlin
-	 // Get weather from its id
-    override fun getWeatherDetail(id: String): Single<DailyForecastModel> =
-        weatherDAO.findWeatherById(id).map { DailyForecastModel.from(it) }
+// Get weather from its id
+override fun getWeatherDetail(id: String): Single<DailyForecast> =
+    weatherDAO.findWeatherById(id).map { DailyForecast.from(it) }
 ```
 
-* `getWeather()` is now based on 2 functions (`getNewWeather()` and `getWeatherFromLatest()`) and requests last weather or a new one:
+* Rewrite `getWeather()` as fallow: use 2 functions (`getNewWeather()` and `getWeatherFromLatest()`) and requests last weather or a new one:
 
 ```kotlin
-    // Get weather from latest or default one if the location is null
-    // else get new weather
-    override fun getWeather(
-        location: String?
-    ): Single<List<DailyForecastModel>> {
-        return if (location == null) {
-            weatherDAO.findLatestWeather().flatMap { latest: List<WeatherEntity> ->
-                if (latest.isEmpty()) getNewWeather(DEFAULT_LOCATION) else getWeatherFromLatest(latest.first())
-            }
-        } else {
-            getNewWeather(location)
+// Get weather from latest or default one if the location is null
+// else get new weather
+override fun getWeather(
+    location: String?
+): Single<List<DailyForecast>> {
+    return if (location == null) {
+        weatherDAO.findLatestWeather().flatMap { latest: List<WeatherEntity> ->
+            if (latest.isEmpty()) getNewWeather(DEFAULT_LOCATION) else getWeatherFromLatest(latest.first())
         }
+    } else {
+        getNewWeather(location)
     }
+}
 ```
 
-* the `getNewWeather()` which requests a new weather for location:
+* the fallowing `getNewWeather()` function requests a new weather for location:
 
 ```kotlin
-    // Get new weather and save it
-    private fun getNewWeather(location: String): Single<List<DailyForecastModel>> {
-        val now = Date()
-        return weatherDatasource.geocode(location)
-            .map { it.getLocation() ?: throw IllegalStateException("No Location date") }
-            .flatMap { weatherDatasource.weather(it.lat, it.lng, DEFAULT_LANG) }
-            .map { it.getDailyForecasts(location) }
-            .doOnSuccess { list ->
-                weatherDAO.saveAll(list.map { item -> WeatherEntity.from(item, now) })
-            }
-    }
+// Get new weather and save it
+private fun getNewWeather(location: String): Single<List<DailyForecast>> {
+    val now = Date()
+    return weatherDatasource.geocode(location)
+        .map { it.getLocation() ?: throw IllegalStateException("No Location date") }
+        .flatMap { weatherDatasource.weather(it.lat, it.lng, DEFAULT_LANG) }
+        .map { it.getDailyForecasts(location) }
+        .doOnSuccess { list ->
+            weatherDAO.saveAll(list.map { item -> WeatherEntity.from(item, now) })
+        }
+}
 ```
 
 * `getWeatherFromLatest()` which requests latest weather data:
 
 ```kotlin
-    // Find latest weather
-    private fun getWeatherFromLatest(latest: WeatherEntity): Single<List<DailyForecastModel>> {
-        return weatherDAO.findAllBy(latest.location, latest.date)
-            .map {
-                it.map { DailyForecastModel.from(it) }
-            }
-    }
+// Find latest weather
+private fun getWeatherFromLatest(latest: WeatherEntity): Single<List<DailyForecast>> {
+    return weatherDAO.findAllBy(latest.location, latest.date)
+        .map { list -> list.map { DailyForecast.from(it) } }
+}
 ```
 
 <br>
 
 ### TODO 🎯 - Update Koin configuration:
 
-In `app_module.kt`, update the definition for the new `WeatherRepositoryImpl` constructor (add an additional `get()` to fill dependency for constructor, else you'll get a compilation error):
+In `app_module.kt`, update the definition for the new `DailyForecastRepositoryRoomImpl` constructor (add an additional `get()` to fill dependency for constructor, else you'll get a compilation error):
+
+Replace the following definition, with new one using `DailyForecastRepositoryRoomImpl`:
 
 ```kotlin
-    // Weather Data Repository
-    bean { WeatherRepositoryImpl(get(), get()) as WeatherRepository }
+// Weather Data Repository
+single<DailyForecastRepository> { DailyForecastRepositoryImpl(get()) }
 ```
+
+to replace with `single<DailyForecastRepository> { DailyForecastRepositoryRoomImpl(...) }`
 
 <br>
 

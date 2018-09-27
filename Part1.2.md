@@ -127,7 +127,7 @@ is Fail -> showError(...)
 * And don't forget to call the `viewModel.getLastWeather()` function to start loading weather data
 * Fix any use of `presenter` to `viewModel`
 
-**⚠️_Note_⚠️:** *`by viewModel()` is the equivalent to `ViewModelProviders.of(this).get(...)` but is lazy  and provide constructor dependency injection*
+**_Note_ 📖:** *`by viewModel()` is the equivalent to `ViewModelProviders.of(this).get(...)` but is lazy  and provide constructor dependency injection*
 
 <br>
 

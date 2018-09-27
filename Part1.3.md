@@ -118,9 +118,9 @@ In `onViewCreated` function:
 
 * Listen from `viewModel` states and bind the `WeatherViewModel.WeatherListLoaded` **only** to `showWeatherItemList` function. 
 
-**⚠️_Note_⚠️:** *You will need to map incoming list content and just use `lasts` property from `WeatherListLoaded` to `WeatherItem`: `showWeatherItemList(state.lasts.map { ... })`*
+**_Note_ 📖:** *You will need to map incoming list content and just use `lasts` property from `WeatherListLoaded` to `WeatherItem`: `showWeatherItemList(state.lasts.map { ... })`*
 
-**⚠️_Note_⚠️:** *by sharedViewModel() is the equivalent to ViewModelProviders.of(this.activity).get(...), is also lazy and provide constructor dependency injection. We reuse the parent activity ViewModel instance.*
+**_Note_ 📖:** *by sharedViewModel() is the equivalent to ViewModelProviders.of(this.activity).get(...), is also lazy and provide constructor dependency injection. We reuse the parent activity ViewModel instance.*
 
 <br/>
 
@@ -163,7 +163,7 @@ data class ProceedLocationFail(val location: String, val error: Throwable) : Vie
 	* `ProceedLocationFail` if request failed
 	* `WeatherListLoaded` if request succeed
 
-**⚠️_Note_⚠️:** *You can copy the `getWeather()` function body and don't forget to use <b>the location parameter</b> with the repository to reload a new location: `dailyForecastRepository.getWeather(location)`* 👍
+**_Warning_ ⚠️:** *You can copy the `getWeather()` function body and don't forget to use <b>the location parameter</b> with the repository to reload a new location: `dailyForecastRepository.getWeather(location)`* 👍
 
 <br/>
 

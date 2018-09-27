@@ -65,7 +65,7 @@ _states.value = DetailLoaded(...)
 _states.value = Failed(...)
 ```
 
-**⚠️ _Note_ ⚠️:** *LiveData property can be updated with `value` or `postValue`. This last is used when app is in background.*
+**_Warning_ ⚠️:** *LiveData property can be updated with `value` or `postValue`. This last is used when app is in background.*
 
 <br>
 
@@ -120,7 +120,7 @@ detailViewModel.states.observe(this, Observer { state ->
 
 * Finally, **call the `getDetail()` function** from `detailViewModel`, with `detailId` property
 
-**⚠️ _Note_ ⚠️:** *not all states are necessarily bound, it depends on our usage. The view decide to bind what it needs from the given ViewModel _contract_ (the inner State or Event of ViewModel)*
+**_Warning_ ⚠️:** *not all states are necessarily bound, it depends on our usage. The view decide to bind what it needs from the given ViewModel _contract_ (the inner State or Event of ViewModel)*
 
 <br>
 
