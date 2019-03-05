@@ -118,7 +118,7 @@ In `onViewCreated` function:
 
 * Listen from `viewModel` states and bind the `WeatherViewModel.WeatherListLoaded` **only** to `showWeatherItemList` function. 
 
-**_Note_ 📖:** *You will need to map incoming list content and just use `lasts` property from `WeatherListLoaded` to `WeatherItem`: `showWeatherItemList(state.lasts.map { ... })`*
+**_Note_ 📖:** *You will need to map incoming list content and just use `lasts` property from `WeatherListLoaded` to `WeatherItem`: `showWeatherItemList(state.lasts.map { ... })`* and `WeatherItem.from`
 
 **_Note_ 📖:** *by sharedViewModel() is the equivalent to ViewModelProviders.of(this.activity).get(...), is also lazy and provide constructor dependency injection. We reuse the parent activity ViewModel instance.*
 
