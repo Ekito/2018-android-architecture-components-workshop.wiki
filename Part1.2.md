@@ -66,8 +66,8 @@ In package `splash`:
 
 ```kotlin
 class SplashViewModel(
-    private val weatherRepository: WeatherRepository,
-    private val schedulerProvider: SchedulerProvider
+   private val dailyForecastRepository: DailyForecastRepository,
+   private val schedulerProvider: SchedulerProvider
 ) : RxViewModel() {
 ```
 
